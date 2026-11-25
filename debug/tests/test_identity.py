@@ -12,7 +12,7 @@ import unittest
 
 from asn1_value import ROOT, encode_value, parse_value, resolve_type
 from generator import main
-from generator_pkg.bridge import Bridge
+from generator_pkg.bridge import Bridge, native_executable
 from generator_pkg.downlink import assignment, unwrap_payload, wrap_file, wrap_payload
 from generator_pkg.identity import validate_imsi, with_imsi
 from generator_pkg.profiles import Builder
@@ -163,7 +163,7 @@ class IdentityTests(unittest.TestCase):
         self.assertEqual(source.read_bytes(), original)
 
     def test_original_c_value_frontend_accepts_imsi(self):
-        native = ROOT / 'build/ninja/asn1_value.exe'
+        native = native_executable('asn1_value')
         if not native.is_file():
             self.skipTest('Build the original C value frontend first')
         source = PRODUCT / 'examples/fdd/normal/RRCConnectionSetup.asn1'

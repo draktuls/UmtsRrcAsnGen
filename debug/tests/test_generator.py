@@ -2,6 +2,7 @@
 import copy
 import json
 from pathlib import Path
+import sys
 import unittest
 
 from asn1_value import ROOT, parse_value, resolve_type, encode_value
@@ -51,7 +52,9 @@ class GeneratorTests(unittest.TestCase):
                 except Exception as error:
                     known_findings.append({'path': row['path'], 'type': row['type'], 'error': str(error)})
         self.assertTrue(all(r['type'] == 'SysInfoType15' for r in known_findings), known_findings)
-        folder = ROOT / 'generator/docs'
+        # The packaged report records Windows ABI results. Keep host-specific
+        # findings from other test runs with their local build products.
+        folder = ROOT / ('generator/docs' if sys.platform == 'win32' else 'build')
         folder.mkdir(exist_ok=True)
         (folder / 'ASN1C-DER-FINDINGS.json').write_text(json.dumps({
             'note': 'UPER encoder bytes agree. The unmodified Windows asn1c NativeInteger DER export '

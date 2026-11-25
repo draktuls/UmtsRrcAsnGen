@@ -2,38 +2,62 @@
 import argparse
 import difflib
 import hashlib
+import io
 import json
 from pathlib import Path
 import re
 import subprocess
 import sys
+import tarfile
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / '.deps'))
+sys.path[:0] = [str(ROOT / '.deps'), str(ROOT / 'src')]
+R19 = ROOT / 'src/asn1'
+CODEC_SHA256 = '2b61ce3c275b377f1118cf5b67114bfed1b97f1346827260e94b802a8228cd04'
+
+
+def unpack_codec(destination, schema_hash):
+    bundle = (R19 / 'rrcR19.codec.tar.gz').read_bytes()
+    if hashlib.sha256(bundle).hexdigest() != CODEC_SHA256:
+        raise ValueError('Bundled R19 codec archive SHA-256 mismatch')
+    with tarfile.open(fileobj=io.BytesIO(bundle), mode='r:gz') as archive:
+        manifest = json.load(archive.extractfile('manifest.json'))
+        inputs = manifest['inputs']
+        if inputs['schema_lf_sha256'] != schema_hash:
+            raise ValueError('R19 schema does not match the bundled C codec')
+        destination.mkdir(parents=True, exist_ok=True)
+        stale = {p.name for p in destination.iterdir() if p.suffix in ('.c', '.h')} - manifest['files'].keys()
+        if stale:
+            raise ValueError(f'Stale generated codec files in {destination}: {sorted(stale)}')
+        for member in archive:
+            if not member.isfile() or Path(member.name).name != member.name:
+                raise ValueError(f'Unexpected codec archive member: {member.name}')
+            data = archive.extractfile(member).read()
+            path = destination / member.name
+            if not path.is_file() or path.read_bytes() != data:
+                path.write_bytes(data)
+    return inputs
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--source', type=Path, default=ROOT.parent / 'OpenBTS-UMTS-Reloaded')
-    args = parser.parse_args()
-    source = args.source.resolve()
-    schema = source / 'src/asn1/rrcR19.asn1'
+    argparse.ArgumentParser(description=__doc__).parse_args()
+    schema = R19 / 'rrcR19.asn1'
     build = ROOT / 'build'
     build.mkdir(exist_ok=True)
-    subprocess.run([sys.executable, str(source / 'tools/asn1/codec.py'), 'extract',
-                    '--output', str(build / 'asn1c')], check=True)
-    schema_hash = hashlib.sha256(schema.read_text(encoding='utf-8-sig').encode()).hexdigest()
+    schema_text = schema.read_text(encoding='utf-8-sig')
+    schema_hash = hashlib.sha256(schema_text.encode()).hexdigest()
+    codec = build / 'asn1c'
+    inputs = unpack_codec(codec, schema_hash)
     stamp = build / 'schema.sha256'
     if not (build / 'rrc_r19.py').is_file() or not stamp.exists() or stamp.read_text().strip() != schema_hash:
         from pycrate_asn1c.asnproc import compile_text, generate_modules, PycrateGenerator
-        compile_text(schema.read_text(encoding='utf-8-sig'))
+        compile_text(schema_text)
         generate_modules(PycrateGenerator, str(build / 'rrc_r19.py'))
         stamp.write_text(schema_hash + '\n')
     for release in ('r3', 'r11', 'r14'):
         subprocess.run([sys.executable, str(ROOT / 'scripts/prepare_r3.py'), '--release', release], check=True)
     # Include every locally generated header/source reachable from the SIB5 type.
     # Runtime files are added explicitly: their descriptors use function pointers.
-    codec = build / 'asn1c'
     catalog = ['MasterInformationBlock', 'SysInfoTypeSB1', 'SysInfoTypeSB2', 'SysInfoTypeSB3',
                'RRCConnectionSetup', 'RadioBearerSetup',
                'BCCH-BCH-Message', 'BCCH-BCH2-Message', 'SystemInformation-BCH', 'SystemInformation2-BCH']
@@ -64,8 +88,8 @@ def main():
     sources = sorted(name for name in visited if name.endswith('.c'))
     (build / 'sources.cmake').write_text('set(ASN1_SOURCES\n' + ''.join(
         '  "${CMAKE_SOURCE_DIR}/build/asn1c/' + name + '"\n' for name in sources) + ')\n')
-    metadata = {'schema': str(schema), 'schema_lf_sha256': schema_hash,
-                'asn1c': json.loads((codec / 'manifest.json').read_text())['inputs'],
+    metadata = {'schema': schema.relative_to(ROOT).as_posix(), 'schema_lf_sha256': schema_hash,
+                'asn1c': inputs,
                 'c_source_count': len(sources)}
     (build / 'provenance.json').write_text(json.dumps(metadata, indent=2) + '\n')
     # Keep the reference codec byte-for-byte intact; build the decoder-only

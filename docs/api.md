@@ -51,7 +51,9 @@ Pass `rrc_release='r14'` to `encode_value`, `decode_value`, `wrap_payload`, `wra
 
 For the [Release 19 HSPA setup](../generator/hspa-examples/README.md), pass `rrc_release='r19'` to `encode_value` and `wrap_payload` for the connection setup. This selects the schema for the supplied critical extension. Both companion `RadioBearerSetup` messages use the regular R19 message encoder.
 
-Use 64-bit CPython in the source tree after the [codecs-only build](build.md#build-the-codecs-for-python-or-native-use). From the source root, make the modules importable in the current PowerShell session.
+After the [Linux source build](build.md#build-and-test-on-linux), start Python from the source root with `PYTHONPATH=src python3`. To run the round-trip example directly, use `PYTHONPATH=src python3 docs/examples/sib5_roundtrip.py`.
+
+On Windows, use 64-bit CPython after the [codecs-only build](build.md#build-the-codecs-for-python-or-native-use). From the source root, make the modules importable in the current PowerShell session.
 
 ```powershell
 $env:PYTHONPATH = (Resolve-Path .\src).Path

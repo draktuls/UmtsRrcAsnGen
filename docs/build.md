@@ -1,8 +1,41 @@
-# Build, test and package UMTS RRC Codec on Windows x64
+# Build and test UMTS RRC Codec
 
 Use the source build when you need Python imports, native development or a new portable release. To run the shipped CLI, use the [portable installation](usage.md#install-on-windows-x64).
 
-## Get the source and tools
+## Build and test on Linux
+
+Use Python 3.11 or newer with pip, a C11 compiler, CMake 3.20+ and Ninja. On Debian or Ubuntu the corresponding packages are `python3`, `python3-pip`, `build-essential`, `cmake` and `ninja-build`.
+
+Start in the repository root. Both platforms use the checked-in inputs under `src/asn1/`. PyCrate compiles `rrcR19.asn1` for Python. CMake compiles the matching asn1c-generated C sources from `rrcR19.codec.tar.gz`. Preparation checks the archive's SHA-256 and verifies that its recorded schema hash matches the local schema.
+
+```sh
+bash scripts/build_linux.sh
+python3 src/generator.py encode docs/examples/transport-blocks.asn1 --format hex -o build/blocks.uper
+python3 src/generator.py decode build/blocks.uper --type NumberOfTransportBlocks
+```
+
+Expect `fdc0` and a decoded assignment containing `large : 512`. The build installs pinned PyCrate under `.deps/` when needed, prepares the R19 and historical schemas under `build/`, and builds the native frontends and both shared libraries in `build/ninja-linux/`. Set `PYTHON` to select another Python interpreter and `CMAKE_BUILD_PARALLEL_LEVEL` to limit concurrent compilation jobs.
+
+To run regression tests and validate the shipped catalog from a checkout, use the same Python interpreter that ran the build.
+
+```sh
+PYTHONPATH=src:scripts python3 -m unittest discover -s debug/tests -v
+python3 src/generator.py validate --all
+```
+
+The source ZIP includes only a subset of the catalog. To populate it before running the full suite in an extracted source tree, run the example and audit generators in order.
+
+```bash
+export PYTHONPATH="$PWD/src:$PWD/scripts"
+python3 scripts/build_generator_examples.py &&
+    python3 scripts/build_bcch_examples.py &&
+    python3 scripts/build_downlink_examples.py &&
+    python3 scripts/build_post_setup_examples.py &&
+    python3 debug/scripts/build_r3_audit.py &&
+    python3 debug/scripts/build_transport_audit.py
+```
+
+## Get the Windows source and tools
 
 The portable release contains `generator/source.zip`. From the directory containing `generator.exe`, extract the source into a fresh sibling directory.
 
@@ -30,7 +63,7 @@ python .\src\generator.py --version
 python .\src\generator.py encode .\docs\examples\transport-blocks.asn1 --engine compare --format hex
 ```
 
-Expected hex is `fdc0`. The script reads the R19 inputs from `vendor/OpenBTS-UMTS-Reloaded` in the extracted source archive, or a sibling `../OpenBTS-UMTS-Reloaded` checkout. Supply `-Source` to select another copy. It must contain the matching `src/asn1/rrcR19.asn1`, `src/asn1/rrcR19.codec.tar.gz`, `tools/asn1/{codec,portability}.py` and `third_party/asn1c/asn1c-0.9.29.tar.gz`. The preparer checks the codec bundle, compiles the pinned R3, R11 and R14 reference schemas and writes the generated Python modules under `build/`. CMake builds the native bridge and frontends under `build/ninja/`.
+Expected hex is `fdc0`. The script prepares the bundled R19 codec and the pinned R3, R11 and R14 reference schemas under `build/`. CMake builds the native bridge and frontends under `build/ninja/`.
 
 ## Build and verify the portable release
 
@@ -51,13 +84,13 @@ python -m unittest discover -s debug/tests -p test_asn1_value.py -v
 .\generator\generator.exe validate --all
 ```
 
-For the original differential comparison, run `.\debug\scripts\run.ps1`. It accepts the same `-Source` and `-Python` overrides and writes results under `debug/results/`. See the [comparison guide](../debug/comparison.txt) and [recorded findings](../debug/results/REPORT.txt).
+For the original differential comparison, run `.\debug\scripts\run.ps1`. It accepts the same `-Python` override and writes results under `debug/results/`. See the [comparison guide](../debug/comparison.txt) and [recorded findings](../debug/results/REPORT.txt).
 
 ## Build errors
 
 | Symptom | Resolution |
 | --- | --- |
-| The upstream input path cannot be resolved | Extract the complete source ZIP or pass `-Source` pointing to its vendored input directory. |
+| The R19 archive or schema fails its hash check | Restore the matching pair of files under `src/asn1/` from the same revision. |
 | Python cannot import `asn1_value` | Add the absolute `src` directory to this session's `PYTHONPATH`, as in the [API guide](api.md). |
 | Python cannot import `rrc_r19`, or compare cannot load `codec_bridge.dll` | Run the codecs-only build in this source tree and use a 64-bit interpreter. |
 | CMake reports a cache created in a different source directory | Use a fresh source extraction and rebuild there. |

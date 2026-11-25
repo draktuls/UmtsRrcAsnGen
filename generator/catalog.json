@@ -3,7 +3,7 @@
   "version": "1.7.0",
   "specification": "3GPP TS 25.331 V19.0.1",
   "provenance": {
-    "schema": "C:\\Projects\\Cellular\\OpenBTS-UMTS-Reloaded\\src\\asn1\\rrcR19.asn1",
+    "schema": "src/asn1/rrcR19.asn1",
     "schema_lf_sha256": "62ca4c285fcd069d7a3f7036d06a91bb9cdb9ff46b400baf6c51064ebbf62b24",
     "asn1c": {
       "compiler": "asn1c 0.9.29",

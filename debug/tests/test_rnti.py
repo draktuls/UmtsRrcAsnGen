@@ -12,7 +12,7 @@ import unittest
 
 from asn1_value import ROOT, decode_value, encode_value, parse_value, resolve_type
 from generator import main
-from generator_pkg.bridge import Bridge
+from generator_pkg.bridge import Bridge, native_executable
 from generator_pkg.downlink import assignment, unwrap_payload, wrap_file, wrap_payload
 from generator_pkg.identity import normalize_rntis, unsigned_identifier, with_rntis, with_transaction_id
 from generator_pkg.profiles import Builder
@@ -172,7 +172,7 @@ class RNTITests(unittest.TestCase):
             self.assertEqual(len(body['srb-InformationSetupList']), 4)
             data = (folder / 'ccch/DL-CCCH-Message.bin').read_bytes()
             self.assertEqual(unwrap_payload(data, 'ccch')[0], (folder / 'raw/RRCConnectionSetup.bin').read_bytes())
-            native = ROOT / 'build/ninja/asn1_value.exe'
+            native = native_executable('asn1_value')
             if native.is_file():
                 run = subprocess.run([str(native), 'encode', str(source), *options, '--engine', 'compare', '-o', str(folder / 'native.uper')],
                     env={**os.environ, 'SIB5_PYTHON': sys.executable}, capture_output=True, text=True, timeout=60)

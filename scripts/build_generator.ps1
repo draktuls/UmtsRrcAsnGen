@@ -1,17 +1,9 @@
 param(
     [string]$Python = 'python',
-    [string]$Source,
     [switch]$CodecsOnly
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-if (!$Source) {
-    $Source = Join-Path $root 'vendor\OpenBTS-UMTS-Reloaded'
-    if (!(Test-Path -LiteralPath $Source)) {
-        $Source = Join-Path $root '..\OpenBTS-UMTS-Reloaded'
-    }
-}
-$Source = (Resolve-Path -LiteralPath $Source).Path
 $interpreter = & $Python -c 'import sys; print(sys.executable)'
 if ($LASTEXITCODE -ne 0 -or !(Test-Path -LiteralPath "$interpreter" -PathType Leaf)) {
     throw 'Pass -Python with the path to a working 64-bit Python interpreter.'
@@ -25,7 +17,7 @@ try {
         & $Python -m pip install --target .deps -r requirements.txt
         if ($LASTEXITCODE -ne 0) { throw 'PyCrate installation failed.' }
     }
-    & $Python scripts/prepare.py --source $Source
+    & $Python scripts/prepare.py
     if ($LASTEXITCODE -ne 0) { throw 'Schema preparation failed.' }
     & .\scripts\build.cmd $Python
     if ($LASTEXITCODE -ne 0) { throw 'Native codec build failed.' }

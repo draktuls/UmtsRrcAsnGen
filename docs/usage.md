@@ -2,6 +2,10 @@
 
 UMTS RRC Codec encodes and decodes Radio Resource Control (RRC) messages for UMTS networks. It converts between ASN.1 value notation and binary Unaligned Packed Encoding Rules (UPER). The Windows x64 release includes two encoders, a decoder, channel wrappers and 475 editable examples. By default, `generator.exe encode` checks that PyCrate and asn1c produce identical bytes **and** meaningful bit counts before exporting a value.
 
+## Run on Linux
+
+Follow the [Linux source build](build.md#build-and-test-on-linux). From the project root run `python3 src/generator.py --help`. For the PowerShell examples below, start in `generator/`, use `python3 ../src/generator.py` in place of `.\generator.exe`, and write paths with forward slashes. Each channel wrapper also has a Python entry point, for example `python3 ../src/ccch_wrapper.py --help`.
+
 ## Install on Windows x64
 
 1. Get `umts-rrc-codec-windows-x64.zip` from a [portable release build](build.md#build-and-verify-the-portable-release). The archive includes its runtime. PowerShell and a writable directory are all you need to run it.

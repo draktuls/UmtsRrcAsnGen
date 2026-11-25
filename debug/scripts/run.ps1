@@ -1,7 +1,7 @@
-param([string]$Python = 'python', [string]$Source)
+param([string]$Python = 'python')
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-& "$root\scripts\build_generator.ps1" -Python $Python -Source $Source -CodecsOnly
+& "$root\scripts\build_generator.ps1" -Python $Python -CodecsOnly
 $interpreter = & $Python -c 'import sys; print(sys.executable)'
 
 $oldPythonPath = $env:PYTHONPATH

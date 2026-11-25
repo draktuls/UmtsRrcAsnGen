@@ -6,6 +6,7 @@ import tempfile
 import unittest
 
 from asn1_value import ROOT, encode_value, decode_value
+from generator_pkg.bridge import native_executable
 from debug.scripts.compare import LABELS
 
 
@@ -59,7 +60,7 @@ class ValueNotationTests(unittest.TestCase):
                 decode_value(data, 'NumberOfTransportBlocks')
 
     def test_native_cli_handles_paths_with_spaces_and_preserves_output_on_error(self):
-        exe = ROOT / 'build/ninja/asn1_value.exe'
+        exe = native_executable('asn1_value')
         with tempfile.TemporaryDirectory(dir=ROOT / 'debug', prefix='text codec ') as directory:
             folder = Path(directory)
             source, output = folder / 'input message.asn1', folder / 'output bytes.uper'

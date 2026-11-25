@@ -6,7 +6,6 @@ import os
 from pathlib import Path
 import shutil
 import sys
-import tarfile
 import tempfile
 import zipfile
 
@@ -49,17 +48,11 @@ def sources():
         shutil.copyfile(python_license, licenses / 'Python.txt')
     pyinstaller_license = ROOT / '.build-deps/pyinstaller-6.22.3.dist-info/licenses/COPYING.txt'
     shutil.copyfile(pyinstaller_license, licenses / 'PyInstaller.txt')
-    provenance = json.loads((ROOT / 'build/provenance.json').read_text())
-    vendor = Path(provenance['schema']).parents[2]
-    compiler_archive = vendor / 'third_party/asn1c/asn1c-0.9.29.tar.gz'
-    with tarfile.open(compiler_archive) as archive:
-        member = next(m for m in archive.getmembers() if m.name.endswith(('/COPYING', '/LICENSE')))
-        (licenses / 'asn1c.txt').write_bytes(archive.extractfile(member).read())
     own = ['README.md', 'CMakeLists.txt', 'requirements.txt', 'requirements-build.txt',
            'src', 'scripts', 'docs', 'debug/comparison.txt', 'debug/scripts', 'debug/tests',
            'debug/results', 'debug/patches',
            'generator/README.md', 'generator/README.txt', 'generator/docs', 'generator/post-setup-examples',
-           'generator/hspa-examples', 'generator/examples/fdd/normal/SysInfoType5.asn1',
+           'generator/hspa-examples', 'generator/licenses/asn1c.txt', 'generator/examples/fdd/normal/SysInfoType5.asn1',
            '.deps/pycrate_asn1dir/__init__.py', '.deps/pycrate_asn1dir/RRC3G.py']
     with zipfile.ZipFile(PRODUCT / 'source.zip', 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for name in own:
@@ -73,10 +66,6 @@ def sources():
             for file in (ROOT / '.deps' / pkg).rglob('*'):
                 if file.is_file() and '__pycache__' not in file.parts:
                     z.write(file, file.relative_to(ROOT).as_posix())
-        for name in ['src/asn1/rrcR19.asn1', 'src/asn1/rrcR19.codec.tar.gz',
-                     'tools/asn1/codec.py', 'tools/asn1/portability.py',
-                     'third_party/asn1c/asn1c-0.9.29.tar.gz']:
-            z.write(vendor / name, 'vendor/OpenBTS-UMTS-Reloaded/' + name)
         for name in ('rrc_r19.py', 'schema.sha256', 'rrc_r3_ref.py', 'r3-reference.sha256',
                      'rrc_r11_ref.py', 'r11-reference.sha256', 'rrc_r14_ref.py', 'r14-reference.sha256'):
             z.write(ROOT / 'build' / name, 'build/' + name)

@@ -43,13 +43,13 @@ BUILD AND ORIGINAL COMPARISON
 Run from PowerShell:
     .\debug\scripts\run.ps1
 
-Optional interpreter/source overrides:
-    .\debug\scripts\run.ps1 -Python C:\path\to\python.exe -Source C:\path\to\OpenBTS-UMTS-Reloaded
+Optional interpreter override:
+    .\debug\scripts\run.ps1 -Python C:\path\to\python.exe
 
 Requires Python 3, CMake, Ninja and Visual Studio 2022 with its C/C++
 toolchain. scripts/build.cmd initializes the installed VS environment and uses clang-cl.
 The pinned PyCrate 0.8.1 dependency is installed under .deps, not system-wide.
-The source repository is read-only; all preparation and patches are local here.
+Preparation reads the R19 inputs from src/asn1 in this project.
 
 Results:
     debug/results/REPORT.txt        Readable findings, exact bits and limitations.
