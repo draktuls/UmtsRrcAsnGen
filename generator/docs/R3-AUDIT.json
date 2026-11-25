@@ -1,0 +1,842 @@
+{
+  "standard": "3GPP TS 25.331 V3.21.0 Release 1999",
+  "source": {
+    "standard": "3GPP TS 25.331 V3.21.0 Release 1999 (2004-12)",
+    "url": "https://www.etsi.org/deliver/etsi_ts/125300_125399/125331/03.21.00_60/ts_125331v032100p.pdf",
+    "pdf_sha256": "fe0a606835706db30a3e59d82feadaba1801e0be11a6a6c2c5eb61d81b143c09",
+    "asn1_lf_sha256": "ec45eea627d1636aee0bf2697386cf3388dc640b6a629b1d62426e34e3df6741",
+    "extraction": "Five ASN.1 modules from section 11; PDF headers/footers removed and two hyphenated identifier line wraps joined. ECN modules excluded.",
+    "modules": [
+      "Class-definitions",
+      "PDU-definitions",
+      "InformationElements",
+      "Constant-definitions",
+      "Internode-definitions"
+    ],
+    "runtime_namespace_prefix": "R3Ref-; module names only, no wire-type/value changes"
+  },
+  "setup_payloads": 12,
+  "setup_and_ccch_examples_checked": 24,
+  "transmitted_nodes_reviewed": 7976,
+  "all_three_encodings_match": true,
+  "examples": [
+    {
+      "path": "examples/fdd/minimal/RRCConnectionSetup.asn1",
+      "bits": 678,
+      "hex": "17f120020200000000020008000080008d0348d000840042c6eaa4a80d0029400c4c6eaa4a80d004a40110200802000412c1117fb20401004000104b0445fed985a9cc8ea600080091a3fe419aa000103200000d00",
+      "r19_pycrate_asn1c_match": true,
+      "standard": "3GPP TS 25.331 V3.21.0 Release 1999",
+      "release": "r3",
+      "later_extensions": false,
+      "reference_uper_match": true,
+      "reference_bits": 678,
+      "enhanced_dtx_drx": "absent (R7 feature)",
+      "basic_utran_drx_coefficient": 6,
+      "conditional_rules": [
+        "no setup integrity protection",
+        "no R4+ noncritical extensions",
+        "no R3 DL rate-matching restriction",
+        "consistent explicit initial DPCH timing"
+      ],
+      "scope": "Historical ASN.1/wire and listed presence rules; UE/RF/context interoperability is not asserted",
+      "transport_config_audit": {
+        "status": "pass",
+        "sections": [
+          "8.6.4.8",
+          "8.6.5.1"
+        ],
+        "uplink_rb_tfs_pairs_checked": 3,
+        "stored_or_broadcast_tfs_dependencies": 0,
+        "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+      }
+    },
+    {
+      "path": "examples/fdd/minimal/DL-CCCH-Message.asn1",
+      "bits": 682,
+      "hex": "317f120020200000000020008000080008d0348d000840042c6eaa4a80d0029400c4c6eaa4a80d004a40110200802000412c1117fb20401004000104b0445fed985a9cc8ea600080091a3fe419aa000103200000d000",
+      "r19_pycrate_asn1c_match": true,
+      "standard": "3GPP TS 25.331 V3.21.0 Release 1999",
+      "release": "r3",
+      "later_extensions": false,
+      "reference_uper_match": true,
+      "reference_bits": 682,
+      "enhanced_dtx_drx": "absent (R7 feature)",
+      "basic_utran_drx_coefficient": 6,
+      "conditional_rules": [
+        "no setup integrity protection",
+        "no R4+ noncritical extensions",
+        "no R3 DL rate-matching restriction",
+        "consistent explicit initial DPCH timing"
+      ],
+      "scope": "Historical ASN.1/wire and listed presence rules; UE/RF/context interoperability is not asserted",
+      "transport_config_audit": {
+        "status": "pass",
+        "sections": [
+          "8.6.4.8",
+          "8.6.5.1"
+        ],
+        "uplink_rb_tfs_pairs_checked": 3,
+        "stored_or_broadcast_tfs_dependencies": 0,
+        "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+      }
+    },
+    {
+      "path": "examples/fdd/normal/RRCConnectionSetup.asn1",
+      "bits": 678,
+      "hex": "17f120020200000000020008000080008d0348d000840042c6eaa4a80d0029400c4c6eaa4a80d004a40110200802000412c1117fb20401004000104b0445fed985a9cc8ea600080091a3fe419aa000103200000d00",
+      "r19_pycrate_asn1c_match": true,
+      "standard": "3GPP TS 25.331 V3.21.0 Release 1999",
+      "release": "r3",
+      "later_extensions": false,
+      "reference_uper_match": true,
+      "reference_bits": 678,
+      "enhanced_dtx_drx": "absent (R7 feature)",
+      "basic_utran_drx_coefficient": 6,
+      "conditional_rules": [
+        "no setup integrity protection",
+        "no R4+ noncritical extensions",
+        "no R3 DL rate-matching restriction",
+        "consistent explicit initial DPCH timing"
+      ],
+      "scope": "Historical ASN.1/wire and listed presence rules; UE/RF/context interoperability is not asserted",
+      "transport_config_audit": {
+        "status": "pass",
+        "sections": [
+          "8.6.4.8",
+          "8.6.5.1"
+        ],
+        "uplink_rb_tfs_pairs_checked": 3,
+        "stored_or_broadcast_tfs_dependencies": 0,
+        "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+      }
+    },
+    {
+      "path": "examples/fdd/normal/DL-CCCH-Message.asn1",
+      "bits": 682,
+      "hex": "317f120020200000000020008000080008d0348d000840042c6eaa4a80d0029400c4c6eaa4a80d004a40110200802000412c1117fb20401004000104b0445fed985a9cc8ea600080091a3fe419aa000103200000d000",
+      "r19_pycrate_asn1c_match": true,
+      "standard": "3GPP TS 25.331 V3.21.0 Release 1999",
+      "release": "r3",
+      "later_extensions": false,
+      "reference_uper_match": true,
+      "reference_bits": 682,
+      "enhanced_dtx_drx": "absent (R7 feature)",
+      "basic_utran_drx_coefficient": 6,
+      "conditional_rules": [
+        "no setup integrity protection",
+        "no R4+ noncritical extensions",
+        "no R3 DL rate-matching restriction",
+        "consistent explicit initial DPCH timing"
+      ],
+      "scope": "Historical ASN.1/wire and listed presence rules; UE/RF/context interoperability is not asserted",
+      "transport_config_audit": {
+        "status": "pass",
+        "sections": [
+          "8.6.4.8",
+          "8.6.5.1"
+        ],
+        "uplink_rb_tfs_pairs_checked": 3,
+        "stored_or_broadcast_tfs_dependencies": 0,
+        "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+      }
+    },
+    {
+      "path": "examples/fdd/extreme/RRCConnectionSetup.asn1",
+      "bits": 1191,
+      "hex": "17f120020200000000020008000080008f0348d000840042c6eaa4a80d0229408c4c6eaa4a80d044a41146c6eaa4a80d066b419902078022190a63a12a5b1ae78c0104b0445fec1104b0445fec2104b0445fec3104b0445fec8103c0110c8531d0952d8d73c600104b0445fec042096088bfd810412c1117fb0308258222ff6cc2d4e6475300040048d1ff20cd5000081900000680",
+      "r19_pycrate_asn1c_match": true,
+      "standard": "3GPP TS 25.331 V3.21.0 Release 1999",
+      "release": "r3",
+      "later_extensions": false,
+      "reference_uper_match": true,
+      "reference_bits": 1191,
+      "enhanced_dtx_drx": "absent (R7 feature)",
+      "basic_utran_drx_coefficient": 6,
+      "conditional_rules": [
+        "no setup integrity protection",
+        "no R4+ noncritical extensions",
+        "no R3 DL rate-matching restriction",
+        "consistent explicit initial DPCH timing"
+      ],
+      "scope": "Historical ASN.1/wire and listed presence rules; UE/RF/context interoperability is not asserted",
+      "transport_config_audit": {
+        "status": "pass",
+        "sections": [
+          "8.6.4.8",
+          "8.6.5.1"
+        ],
+        "uplink_rb_tfs_pairs_checked": 4,
+        "stored_or_broadcast_tfs_dependencies": 0,
+        "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+      }
+    },
+    {
+      "path": "examples/fdd/extreme/DL-CCCH-Message.asn1",
+      "bits": 1195,
+      "hex": "317f120020200000000020008000080008f0348d000840042c6eaa4a80d0229408c4c6eaa4a80d044a41146c6eaa4a80d066b419902078022190a63a12a5b1ae78c0104b0445fec1104b0445fec2104b0445fec3104b0445fec8103c0110c8531d0952d8d73c600104b0445fec042096088bfd810412c1117fb0308258222ff6cc2d4e6475300040048d1ff20cd50000819000006800",
+      "r19_pycrate_asn1c_match": true,
+      "standard": "3GPP TS 25.331 V3.21.0 Release 1999",
+      "release": "r3",
+      "later_extensions": false,
+      "reference_uper_match": true,
+      "reference_bits": 1195,
+      "enhanced_dtx_drx": "absent (R7 feature)",
+      "basic_utran_drx_coefficient": 6,
+      "conditional_rules": [
+        "no setup integrity protection",
+        "no R4+ noncritical extensions",
+        "no R3 DL rate-matching restriction",
+        "consistent explicit initial DPCH timing"
+      ],
+      "scope": "Historical ASN.1/wire and listed presence rules; UE/RF/context interoperability is not asserted",
+      "transport_config_audit": {
+        "status": "pass",
+        "sections": [
+          "8.6.4.8",
+          "8.6.5.1"
+        ],
+        "uplink_rb_tfs_pairs_checked": 4,
+        "stored_or_broadcast_tfs_dependencies": 0,
+        "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+      }
+    },
+    {
+      "path": "examples/tdd/minimal/RRCConnectionSetup.asn1",
+      "bits": 622,
+      "hex": "167120020200000000020008000080008d0348d000840042c6eaa4a80d0029400c4c6eaa4a80d004a4011c0080200c0002096088bfdb001004010000412c1117fb283000e1887981630603c443b8",
+      "r19_pycrate_asn1c_match": true,
+      "standard": "3GPP TS 25.331 V3.21.0 Release 1999",
+      "release": "r3",
+      "later_extensions": false,
+      "reference_uper_match": true,
+      "reference_bits": 622,
+      "enhanced_dtx_drx": "absent (R7 feature)",
+      "basic_utran_drx_coefficient": 6,
+      "conditional_rules": [
+        "no setup integrity protection",
+        "no R4+ noncritical extensions",
+        "no R3 DL rate-matching restriction",
+        "consistent explicit initial DPCH timing"
+      ],
+      "scope": "Historical ASN.1/wire and listed presence rules; UE/RF/context interoperability is not asserted",
+      "transport_config_audit": {
+        "status": "pass",
+        "sections": [
+          "8.6.4.8",
+          "8.6.5.1"
+        ],
+        "uplink_rb_tfs_pairs_checked": 3,
+        "stored_or_broadcast_tfs_dependencies": 0,
+        "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+      }
+    },
+    {
+      "path": "examples/tdd/minimal/DL-CCCH-Message.asn1",
+      "bits": 626,
+      "hex": "3167120020200000000020008000080008d0348d000840042c6eaa4a80d0029400c4c6eaa4a80d004a4011c0080200c0002096088bfdb001004010000412c1117fb283000e1887981630603c443b80",
+      "r19_pycrate_asn1c_match": true,
+      "standard": "3GPP TS 25.331 V3.21.0 Release 1999",
+      "release": "r3",
+      "later_extensions": false,
+      "reference_uper_match": true,
+      "reference_bits": 626,
+      "enhanced_dtx_drx": "absent (R7 feature)",
+      "basic_utran_drx_coefficient": 6,
+      "conditional_rules": [
+        "no setup integrity protection",
+        "no R4+ noncritical extensions",
+        "no R3 DL rate-matching restriction",
+        "consistent explicit initial DPCH timing"
+      ],
+      "scope": "Historical ASN.1/wire and listed presence rules; UE/RF/context interoperability is not asserted",
+      "transport_config_audit": {
+        "status": "pass",
+        "sections": [
+          "8.6.4.8",
+          "8.6.5.1"
+        ],
+        "uplink_rb_tfs_pairs_checked": 3,
+        "stored_or_broadcast_tfs_dependencies": 0,
+        "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+      }
+    },
+    {
+      "path": "examples/tdd/normal/RRCConnectionSetup.asn1",
+      "bits": 622,
+      "hex": "167120020200000000020008000080008d0348d000840042c6eaa4a80d0029400c4c6eaa4a80d004a4011c0080200c0002096088bfdb001004010000412c1117fb283000e1887981630603c443b8",
+      "r19_pycrate_asn1c_match": true,
+      "standard": "3GPP TS 25.331 V3.21.0 Release 1999",
+      "release": "r3",
+      "later_extensions": false,
+      "reference_uper_match": true,
+      "reference_bits": 622,
+      "enhanced_dtx_drx": "absent (R7 feature)",
+      "basic_utran_drx_coefficient": 6,
+      "conditional_rules": [
+        "no setup integrity protection",
+        "no R4+ noncritical extensions",
+        "no R3 DL rate-matching restriction",
+        "consistent explicit initial DPCH timing"
+      ],
+      "scope": "Historical ASN.1/wire and listed presence rules; UE/RF/context interoperability is not asserted",
+      "transport_config_audit": {
+        "status": "pass",
+        "sections": [
+          "8.6.4.8",
+          "8.6.5.1"
+        ],
+        "uplink_rb_tfs_pairs_checked": 3,
+        "stored_or_broadcast_tfs_dependencies": 0,
+        "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+      }
+    },
+    {
+      "path": "examples/tdd/normal/DL-CCCH-Message.asn1",
+      "bits": 626,
+      "hex": "3167120020200000000020008000080008d0348d000840042c6eaa4a80d0029400c4c6eaa4a80d004a4011c0080200c0002096088bfdb001004010000412c1117fb283000e1887981630603c443b80",
+      "r19_pycrate_asn1c_match": true,
+      "standard": "3GPP TS 25.331 V3.21.0 Release 1999",
+      "release": "r3",
+      "later_extensions": false,
+      "reference_uper_match": true,
+      "reference_bits": 626,
+      "enhanced_dtx_drx": "absent (R7 feature)",
+      "basic_utran_drx_coefficient": 6,
+      "conditional_rules": [
+        "no setup integrity protection",
+        "no R4+ noncritical extensions",
+        "no R3 DL rate-matching restriction",
+        "consistent explicit initial DPCH timing"
+      ],
+      "scope": "Historical ASN.1/wire and listed presence rules; UE/RF/context interoperability is not asserted",
+      "transport_config_audit": {
+        "status": "pass",
+        "sections": [
+          "8.6.4.8",
+          "8.6.5.1"
+        ],
+        "uplink_rb_tfs_pairs_checked": 3,
+        "stored_or_broadcast_tfs_dependencies": 0,
+        "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+      }
+    },
+    {
+      "path": "examples/tdd/extreme/RRCConnectionSetup.asn1",
+      "bits": 1135,
+      "hex": "167120020200000000020008000080008f0348d000840042c6eaa4a80d0229408c4c6eaa4a80d044a41146c6eaa4a80d066b4199c0081e008864298e84a96c6b9f06008258222ff6088258222ff6108258222ff6188258222ff6c0040f00443214c74254b635cf1800412c1117fb0108258222ff604104b0445fec0c2096088bfd94180070c43cc0b18301e221dc",
+      "r19_pycrate_asn1c_match": true,
+      "standard": "3GPP TS 25.331 V3.21.0 Release 1999",
+      "release": "r3",
+      "later_extensions": false,
+      "reference_uper_match": true,
+      "reference_bits": 1135,
+      "enhanced_dtx_drx": "absent (R7 feature)",
+      "basic_utran_drx_coefficient": 6,
+      "conditional_rules": [
+        "no setup integrity protection",
+        "no R4+ noncritical extensions",
+        "no R3 DL rate-matching restriction",
+        "consistent explicit initial DPCH timing"
+      ],
+      "scope": "Historical ASN.1/wire and listed presence rules; UE/RF/context interoperability is not asserted",
+      "transport_config_audit": {
+        "status": "pass",
+        "sections": [
+          "8.6.4.8",
+          "8.6.5.1"
+        ],
+        "uplink_rb_tfs_pairs_checked": 4,
+        "stored_or_broadcast_tfs_dependencies": 0,
+        "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+      }
+    },
+    {
+      "path": "examples/tdd/extreme/DL-CCCH-Message.asn1",
+      "bits": 1139,
+      "hex": "3167120020200000000020008000080008f0348d000840042c6eaa4a80d0229408c4c6eaa4a80d044a41146c6eaa4a80d066b4199c0081e008864298e84a96c6b9f06008258222ff6088258222ff6108258222ff6188258222ff6c0040f00443214c74254b635cf1800412c1117fb0108258222ff604104b0445fec0c2096088bfd94180070c43cc0b18301e221dc0",
+      "r19_pycrate_asn1c_match": true,
+      "standard": "3GPP TS 25.331 V3.21.0 Release 1999",
+      "release": "r3",
+      "later_extensions": false,
+      "reference_uper_match": true,
+      "reference_bits": 1139,
+      "enhanced_dtx_drx": "absent (R7 feature)",
+      "basic_utran_drx_coefficient": 6,
+      "conditional_rules": [
+        "no setup integrity protection",
+        "no R4+ noncritical extensions",
+        "no R3 DL rate-matching restriction",
+        "consistent explicit initial DPCH timing"
+      ],
+      "scope": "Historical ASN.1/wire and listed presence rules; UE/RF/context interoperability is not asserted",
+      "transport_config_audit": {
+        "status": "pass",
+        "sections": [
+          "8.6.4.8",
+          "8.6.5.1"
+        ],
+        "uplink_rb_tfs_pairs_checked": 4,
+        "stored_or_broadcast_tfs_dependencies": 0,
+        "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+      }
+    },
+    {
+      "path": "examples/mixed/minimal/RRCConnectionSetup-fdd.asn1",
+      "bits": 678,
+      "hex": "17f120020200000000020008000080008d0348d000840042c6eaa4a80d0029400c4c6eaa4a80d004a40110200802000412c1117fb20401004000104b0445fed985a9cc8ea600080091a3fe419aa000103200000d00",
+      "r19_pycrate_asn1c_match": true,
+      "standard": "3GPP TS 25.331 V3.21.0 Release 1999",
+      "release": "r3",
+      "later_extensions": false,
+      "reference_uper_match": true,
+      "reference_bits": 678,
+      "enhanced_dtx_drx": "absent (R7 feature)",
+      "basic_utran_drx_coefficient": 6,
+      "conditional_rules": [
+        "no setup integrity protection",
+        "no R4+ noncritical extensions",
+        "no R3 DL rate-matching restriction",
+        "consistent explicit initial DPCH timing"
+      ],
+      "scope": "Historical ASN.1/wire and listed presence rules; UE/RF/context interoperability is not asserted",
+      "transport_config_audit": {
+        "status": "pass",
+        "sections": [
+          "8.6.4.8",
+          "8.6.5.1"
+        ],
+        "uplink_rb_tfs_pairs_checked": 3,
+        "stored_or_broadcast_tfs_dependencies": 0,
+        "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+      }
+    },
+    {
+      "path": "examples/mixed/minimal/RRCConnectionSetup-tdd.asn1",
+      "bits": 622,
+      "hex": "167120020200000000020008000080008d0348d000840042c6eaa4a80d0029400c4c6eaa4a80d004a4011c0080200c0002096088bfdb001004010000412c1117fb283000e1887981630603c443b8",
+      "r19_pycrate_asn1c_match": true,
+      "standard": "3GPP TS 25.331 V3.21.0 Release 1999",
+      "release": "r3",
+      "later_extensions": false,
+      "reference_uper_match": true,
+      "reference_bits": 622,
+      "enhanced_dtx_drx": "absent (R7 feature)",
+      "basic_utran_drx_coefficient": 6,
+      "conditional_rules": [
+        "no setup integrity protection",
+        "no R4+ noncritical extensions",
+        "no R3 DL rate-matching restriction",
+        "consistent explicit initial DPCH timing"
+      ],
+      "scope": "Historical ASN.1/wire and listed presence rules; UE/RF/context interoperability is not asserted",
+      "transport_config_audit": {
+        "status": "pass",
+        "sections": [
+          "8.6.4.8",
+          "8.6.5.1"
+        ],
+        "uplink_rb_tfs_pairs_checked": 3,
+        "stored_or_broadcast_tfs_dependencies": 0,
+        "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+      }
+    },
+    {
+      "path": "examples/mixed/minimal/DL-CCCH-Message-fdd.asn1",
+      "bits": 682,
+      "hex": "317f120020200000000020008000080008d0348d000840042c6eaa4a80d0029400c4c6eaa4a80d004a40110200802000412c1117fb20401004000104b0445fed985a9cc8ea600080091a3fe419aa000103200000d000",
+      "r19_pycrate_asn1c_match": true,
+      "standard": "3GPP TS 25.331 V3.21.0 Release 1999",
+      "release": "r3",
+      "later_extensions": false,
+      "reference_uper_match": true,
+      "reference_bits": 682,
+      "enhanced_dtx_drx": "absent (R7 feature)",
+      "basic_utran_drx_coefficient": 6,
+      "conditional_rules": [
+        "no setup integrity protection",
+        "no R4+ noncritical extensions",
+        "no R3 DL rate-matching restriction",
+        "consistent explicit initial DPCH timing"
+      ],
+      "scope": "Historical ASN.1/wire and listed presence rules; UE/RF/context interoperability is not asserted",
+      "transport_config_audit": {
+        "status": "pass",
+        "sections": [
+          "8.6.4.8",
+          "8.6.5.1"
+        ],
+        "uplink_rb_tfs_pairs_checked": 3,
+        "stored_or_broadcast_tfs_dependencies": 0,
+        "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+      }
+    },
+    {
+      "path": "examples/mixed/minimal/DL-CCCH-Message-tdd.asn1",
+      "bits": 626,
+      "hex": "3167120020200000000020008000080008d0348d000840042c6eaa4a80d0029400c4c6eaa4a80d004a4011c0080200c0002096088bfdb001004010000412c1117fb283000e1887981630603c443b80",
+      "r19_pycrate_asn1c_match": true,
+      "standard": "3GPP TS 25.331 V3.21.0 Release 1999",
+      "release": "r3",
+      "later_extensions": false,
+      "reference_uper_match": true,
+      "reference_bits": 626,
+      "enhanced_dtx_drx": "absent (R7 feature)",
+      "basic_utran_drx_coefficient": 6,
+      "conditional_rules": [
+        "no setup integrity protection",
+        "no R4+ noncritical extensions",
+        "no R3 DL rate-matching restriction",
+        "consistent explicit initial DPCH timing"
+      ],
+      "scope": "Historical ASN.1/wire and listed presence rules; UE/RF/context interoperability is not asserted",
+      "transport_config_audit": {
+        "status": "pass",
+        "sections": [
+          "8.6.4.8",
+          "8.6.5.1"
+        ],
+        "uplink_rb_tfs_pairs_checked": 3,
+        "stored_or_broadcast_tfs_dependencies": 0,
+        "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+      }
+    },
+    {
+      "path": "examples/mixed/normal/RRCConnectionSetup-fdd.asn1",
+      "bits": 678,
+      "hex": "17f120020200000000020008000080008d0348d000840042c6eaa4a80d0029400c4c6eaa4a80d004a40110200802000412c1117fb20401004000104b0445fed985a9cc8ea600080091a3fe419aa000103200000d00",
+      "r19_pycrate_asn1c_match": true,
+      "standard": "3GPP TS 25.331 V3.21.0 Release 1999",
+      "release": "r3",
+      "later_extensions": false,
+      "reference_uper_match": true,
+      "reference_bits": 678,
+      "enhanced_dtx_drx": "absent (R7 feature)",
+      "basic_utran_drx_coefficient": 6,
+      "conditional_rules": [
+        "no setup integrity protection",
+        "no R4+ noncritical extensions",
+        "no R3 DL rate-matching restriction",
+        "consistent explicit initial DPCH timing"
+      ],
+      "scope": "Historical ASN.1/wire and listed presence rules; UE/RF/context interoperability is not asserted",
+      "transport_config_audit": {
+        "status": "pass",
+        "sections": [
+          "8.6.4.8",
+          "8.6.5.1"
+        ],
+        "uplink_rb_tfs_pairs_checked": 3,
+        "stored_or_broadcast_tfs_dependencies": 0,
+        "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+      }
+    },
+    {
+      "path": "examples/mixed/normal/RRCConnectionSetup-tdd.asn1",
+      "bits": 622,
+      "hex": "167120020200000000020008000080008d0348d000840042c6eaa4a80d0029400c4c6eaa4a80d004a4011c0080200c0002096088bfdb001004010000412c1117fb283000e1887981630603c443b8",
+      "r19_pycrate_asn1c_match": true,
+      "standard": "3GPP TS 25.331 V3.21.0 Release 1999",
+      "release": "r3",
+      "later_extensions": false,
+      "reference_uper_match": true,
+      "reference_bits": 622,
+      "enhanced_dtx_drx": "absent (R7 feature)",
+      "basic_utran_drx_coefficient": 6,
+      "conditional_rules": [
+        "no setup integrity protection",
+        "no R4+ noncritical extensions",
+        "no R3 DL rate-matching restriction",
+        "consistent explicit initial DPCH timing"
+      ],
+      "scope": "Historical ASN.1/wire and listed presence rules; UE/RF/context interoperability is not asserted",
+      "transport_config_audit": {
+        "status": "pass",
+        "sections": [
+          "8.6.4.8",
+          "8.6.5.1"
+        ],
+        "uplink_rb_tfs_pairs_checked": 3,
+        "stored_or_broadcast_tfs_dependencies": 0,
+        "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+      }
+    },
+    {
+      "path": "examples/mixed/normal/DL-CCCH-Message-fdd.asn1",
+      "bits": 682,
+      "hex": "317f120020200000000020008000080008d0348d000840042c6eaa4a80d0029400c4c6eaa4a80d004a40110200802000412c1117fb20401004000104b0445fed985a9cc8ea600080091a3fe419aa000103200000d000",
+      "r19_pycrate_asn1c_match": true,
+      "standard": "3GPP TS 25.331 V3.21.0 Release 1999",
+      "release": "r3",
+      "later_extensions": false,
+      "reference_uper_match": true,
+      "reference_bits": 682,
+      "enhanced_dtx_drx": "absent (R7 feature)",
+      "basic_utran_drx_coefficient": 6,
+      "conditional_rules": [
+        "no setup integrity protection",
+        "no R4+ noncritical extensions",
+        "no R3 DL rate-matching restriction",
+        "consistent explicit initial DPCH timing"
+      ],
+      "scope": "Historical ASN.1/wire and listed presence rules; UE/RF/context interoperability is not asserted",
+      "transport_config_audit": {
+        "status": "pass",
+        "sections": [
+          "8.6.4.8",
+          "8.6.5.1"
+        ],
+        "uplink_rb_tfs_pairs_checked": 3,
+        "stored_or_broadcast_tfs_dependencies": 0,
+        "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+      }
+    },
+    {
+      "path": "examples/mixed/normal/DL-CCCH-Message-tdd.asn1",
+      "bits": 626,
+      "hex": "3167120020200000000020008000080008d0348d000840042c6eaa4a80d0029400c4c6eaa4a80d004a4011c0080200c0002096088bfdb001004010000412c1117fb283000e1887981630603c443b80",
+      "r19_pycrate_asn1c_match": true,
+      "standard": "3GPP TS 25.331 V3.21.0 Release 1999",
+      "release": "r3",
+      "later_extensions": false,
+      "reference_uper_match": true,
+      "reference_bits": 626,
+      "enhanced_dtx_drx": "absent (R7 feature)",
+      "basic_utran_drx_coefficient": 6,
+      "conditional_rules": [
+        "no setup integrity protection",
+        "no R4+ noncritical extensions",
+        "no R3 DL rate-matching restriction",
+        "consistent explicit initial DPCH timing"
+      ],
+      "scope": "Historical ASN.1/wire and listed presence rules; UE/RF/context interoperability is not asserted",
+      "transport_config_audit": {
+        "status": "pass",
+        "sections": [
+          "8.6.4.8",
+          "8.6.5.1"
+        ],
+        "uplink_rb_tfs_pairs_checked": 3,
+        "stored_or_broadcast_tfs_dependencies": 0,
+        "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+      }
+    },
+    {
+      "path": "examples/mixed/extreme/RRCConnectionSetup-fdd.asn1",
+      "bits": 1191,
+      "hex": "17f120020200000000020008000080008f0348d000840042c6eaa4a80d0229408c4c6eaa4a80d044a41146c6eaa4a80d066b419902078022190a63a12a5b1ae78c0104b0445fec1104b0445fec2104b0445fec3104b0445fec8103c0110c8531d0952d8d73c600104b0445fec042096088bfd810412c1117fb0308258222ff6cc2d4e6475300040048d1ff20cd5000081900000680",
+      "r19_pycrate_asn1c_match": true,
+      "standard": "3GPP TS 25.331 V3.21.0 Release 1999",
+      "release": "r3",
+      "later_extensions": false,
+      "reference_uper_match": true,
+      "reference_bits": 1191,
+      "enhanced_dtx_drx": "absent (R7 feature)",
+      "basic_utran_drx_coefficient": 6,
+      "conditional_rules": [
+        "no setup integrity protection",
+        "no R4+ noncritical extensions",
+        "no R3 DL rate-matching restriction",
+        "consistent explicit initial DPCH timing"
+      ],
+      "scope": "Historical ASN.1/wire and listed presence rules; UE/RF/context interoperability is not asserted",
+      "transport_config_audit": {
+        "status": "pass",
+        "sections": [
+          "8.6.4.8",
+          "8.6.5.1"
+        ],
+        "uplink_rb_tfs_pairs_checked": 4,
+        "stored_or_broadcast_tfs_dependencies": 0,
+        "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+      }
+    },
+    {
+      "path": "examples/mixed/extreme/RRCConnectionSetup-tdd.asn1",
+      "bits": 1135,
+      "hex": "167120020200000000020008000080008f0348d000840042c6eaa4a80d0229408c4c6eaa4a80d044a41146c6eaa4a80d066b4199c0081e008864298e84a96c6b9f06008258222ff6088258222ff6108258222ff6188258222ff6c0040f00443214c74254b635cf1800412c1117fb0108258222ff604104b0445fec0c2096088bfd94180070c43cc0b18301e221dc",
+      "r19_pycrate_asn1c_match": true,
+      "standard": "3GPP TS 25.331 V3.21.0 Release 1999",
+      "release": "r3",
+      "later_extensions": false,
+      "reference_uper_match": true,
+      "reference_bits": 1135,
+      "enhanced_dtx_drx": "absent (R7 feature)",
+      "basic_utran_drx_coefficient": 6,
+      "conditional_rules": [
+        "no setup integrity protection",
+        "no R4+ noncritical extensions",
+        "no R3 DL rate-matching restriction",
+        "consistent explicit initial DPCH timing"
+      ],
+      "scope": "Historical ASN.1/wire and listed presence rules; UE/RF/context interoperability is not asserted",
+      "transport_config_audit": {
+        "status": "pass",
+        "sections": [
+          "8.6.4.8",
+          "8.6.5.1"
+        ],
+        "uplink_rb_tfs_pairs_checked": 4,
+        "stored_or_broadcast_tfs_dependencies": 0,
+        "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+      }
+    },
+    {
+      "path": "examples/mixed/extreme/DL-CCCH-Message-fdd.asn1",
+      "bits": 1195,
+      "hex": "317f120020200000000020008000080008f0348d000840042c6eaa4a80d0229408c4c6eaa4a80d044a41146c6eaa4a80d066b419902078022190a63a12a5b1ae78c0104b0445fec1104b0445fec2104b0445fec3104b0445fec8103c0110c8531d0952d8d73c600104b0445fec042096088bfd810412c1117fb0308258222ff6cc2d4e6475300040048d1ff20cd50000819000006800",
+      "r19_pycrate_asn1c_match": true,
+      "standard": "3GPP TS 25.331 V3.21.0 Release 1999",
+      "release": "r3",
+      "later_extensions": false,
+      "reference_uper_match": true,
+      "reference_bits": 1195,
+      "enhanced_dtx_drx": "absent (R7 feature)",
+      "basic_utran_drx_coefficient": 6,
+      "conditional_rules": [
+        "no setup integrity protection",
+        "no R4+ noncritical extensions",
+        "no R3 DL rate-matching restriction",
+        "consistent explicit initial DPCH timing"
+      ],
+      "scope": "Historical ASN.1/wire and listed presence rules; UE/RF/context interoperability is not asserted",
+      "transport_config_audit": {
+        "status": "pass",
+        "sections": [
+          "8.6.4.8",
+          "8.6.5.1"
+        ],
+        "uplink_rb_tfs_pairs_checked": 4,
+        "stored_or_broadcast_tfs_dependencies": 0,
+        "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+      }
+    },
+    {
+      "path": "examples/mixed/extreme/DL-CCCH-Message-tdd.asn1",
+      "bits": 1139,
+      "hex": "3167120020200000000020008000080008f0348d000840042c6eaa4a80d0229408c4c6eaa4a80d044a41146c6eaa4a80d066b4199c0081e008864298e84a96c6b9f06008258222ff6088258222ff6108258222ff6188258222ff6c0040f00443214c74254b635cf1800412c1117fb0108258222ff604104b0445fec0c2096088bfd94180070c43cc0b18301e221dc0",
+      "r19_pycrate_asn1c_match": true,
+      "standard": "3GPP TS 25.331 V3.21.0 Release 1999",
+      "release": "r3",
+      "later_extensions": false,
+      "reference_uper_match": true,
+      "reference_bits": 1139,
+      "enhanced_dtx_drx": "absent (R7 feature)",
+      "basic_utran_drx_coefficient": 6,
+      "conditional_rules": [
+        "no setup integrity protection",
+        "no R4+ noncritical extensions",
+        "no R3 DL rate-matching restriction",
+        "consistent explicit initial DPCH timing"
+      ],
+      "scope": "Historical ASN.1/wire and listed presence rules; UE/RF/context interoperability is not asserted",
+      "transport_config_audit": {
+        "status": "pass",
+        "sections": [
+          "8.6.4.8",
+          "8.6.5.1"
+        ],
+        "uplink_rb_tfs_pairs_checked": 4,
+        "stored_or_broadcast_tfs_dependencies": 0,
+        "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+      }
+    }
+  ],
+  "presence_rules": [
+    {
+      "group": "Initial UE identity / transaction / New U-RNTI / state / basic DRX coefficient",
+      "need": "MP",
+      "action": "explicit R3 values; IMSI and transaction/RNTIs configurable",
+      "section": "10.2.40"
+    },
+    {
+      "group": "New C-RNTI",
+      "need": "OP in table; UE context dependent",
+      "action": "explicit 1 in every authored initial setup; avoid relying on a previously stored identity",
+      "section": "8.1.3.7; 10.2.40"
+    },
+    {
+      "group": "Activation time",
+      "need": "MD (default now)",
+      "action": "omitted for immediate initial setup; no arbitrary future CFN",
+      "section": "10.2.40"
+    },
+    {
+      "group": "Capability update requirement",
+      "need": "MD",
+      "action": "omitted; standard default applies rather than inventing UE capability requests",
+      "section": "10.3.3.2; 10.2.40"
+    },
+    {
+      "group": "SRBs and UL/DL transport list",
+      "need": "MP",
+      "action": "three or four explicit SRBs, matched IDs/mappings, complete TFS and TFCS",
+      "section": "10.2.40; 10.3.4.24"
+    },
+    {
+      "group": "UL RB RLC size list versus transport logical channel list",
+      "need": "cross-field procedure rule",
+      "action": "configured RB size lists paired with allSizes TFS logical lists; invalid all/all and configured/configured combinations rejected",
+      "section": "8.6.4.8; 8.6.5.1"
+    },
+    {
+      "group": "DL rate matching restriction",
+      "need": "ASN.1 OPTIONAL but forbidden by R99 UE action",
+      "action": "absent and rejected on input",
+      "section": "8.6.6.28"
+    },
+    {
+      "group": "DL spreading factor / pilot choice",
+      "need": "MP / conditional choice",
+      "action": "SF32 and matching sf32 OVSF code; no SF128/SF256 pilot choice mismatch",
+      "section": "10.3.6.18"
+    },
+    {
+      "group": "Timing and default DPCH offset",
+      "need": "initial CELL_DCH timing condition",
+      "action": "explicit zero DOFF and matching first RL offset; proper 512/256-chip units",
+      "section": "8.6.6.14; 8.5.15"
+    },
+    {
+      "group": "DL power control",
+      "need": "OP group, MP mode if included",
+      "action": "explicit FDD singleTPC",
+      "section": "10.3.6.23"
+    },
+    {
+      "group": "UL power control TPC step",
+      "need": "CV-algo",
+      "action": "algorithm1 with one-dB step represented by ASN.1 index 0",
+      "section": "10.3.6.91"
+    },
+    {
+      "group": "Transmit diversity / closed-loop timing / compressed mode / SSDT",
+      "need": "feature and deployment dependent",
+      "action": "noDiversity; no unrelated compressed-mode, SSDT, secondary CPICH or closed-loop timing groups",
+      "section": "10.3.6.18; 10.3.6.21; 10.3.6.24"
+    },
+    {
+      "group": "Per-radio-link cell identity",
+      "need": "not a base R3 setup field",
+      "action": "no v4b0 extension; cell identity must come from the broadcast serving-cell context",
+      "section": "R3 ASN.1 DL-InformationPerRL"
+    },
+    {
+      "group": "Enhanced DTX/DRX, HSPA/CPC, R4+ setup extensions",
+      "need": "not R3",
+      "action": "absent; later setup branches/extensions rejected by generation",
+      "section": "original R99 schema"
+    },
+    {
+      "group": "Setup integrity protection",
+      "need": "shall not be performed",
+      "action": "outer integrityCheckInfo absent",
+      "section": "RRCConnectionSetup-r3-IEs tabular instruction"
+    }
+  ],
+  "limits": [
+    "ASN.1 OPTIONAL is not a full procedure presence rule.",
+    "RF parameters must match the actual NodeB and UE capabilities.",
+    "The logged R7 getter warnings alone do not establish that R7 IEs were received.",
+    "No final rejection/failure is shown in the latest log excerpt."
+  ]
+}

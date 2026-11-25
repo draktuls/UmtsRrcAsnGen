@@ -1,0 +1,336 @@
+{
+  "ccch_example_count": 12,
+  "dcch_example_count": 9,
+  "all_examples_match_both_encoders": true,
+  "all_payloads_recovered_exactly": true,
+  "active_ccch_choices": 5,
+  "active_dcch_choices": 31,
+  "every_active_choice_cross_encoded_and_c_decoded": true,
+  "choice_tests": [
+    {
+      "channel": "ccch",
+      "payload_type": "CellUpdateConfirm-CCCH",
+      "choice": "cellUpdateConfirm",
+      "payload_bits": 68,
+      "pdu_bits": 72,
+      "encoders_match": true,
+      "independent_c_decode": true
+    },
+    {
+      "channel": "ccch",
+      "payload_type": "RRCConnectionReject",
+      "choice": "rrcConnectionReject",
+      "payload_bits": 41,
+      "pdu_bits": 45,
+      "encoders_match": true,
+      "independent_c_decode": true
+    },
+    {
+      "channel": "ccch",
+      "payload_type": "RRCConnectionRelease-CCCH",
+      "choice": "rrcConnectionRelease",
+      "payload_bits": 41,
+      "pdu_bits": 45,
+      "encoders_match": true,
+      "independent_c_decode": true
+    },
+    {
+      "channel": "ccch",
+      "payload_type": "RRCConnectionSetup",
+      "choice": "rrcConnectionSetup",
+      "payload_bits": 678,
+      "pdu_bits": 682,
+      "encoders_match": true,
+      "independent_c_decode": true
+    },
+    {
+      "channel": "ccch",
+      "payload_type": "URAUpdateConfirm-CCCH",
+      "choice": "uraUpdateConfirm",
+      "payload_bits": 46,
+      "pdu_bits": 50,
+      "encoders_match": true,
+      "independent_c_decode": true
+    },
+    {
+      "channel": "dcch",
+      "payload_type": "ActiveSetUpdate",
+      "choice": "activeSetUpdate",
+      "payload_bits": 15,
+      "pdu_bits": 21,
+      "encoders_match": true,
+      "independent_c_decode": true
+    },
+    {
+      "channel": "dcch",
+      "payload_type": "AssistanceDataDelivery",
+      "choice": "assistanceDataDelivery",
+      "payload_bits": 6,
+      "pdu_bits": 12,
+      "encoders_match": true,
+      "independent_c_decode": true
+    },
+    {
+      "channel": "dcch",
+      "payload_type": "CellChangeOrderFromUTRAN",
+      "choice": "cellChangeOrderFromUTRAN",
+      "payload_bits": 27,
+      "pdu_bits": 33,
+      "encoders_match": true,
+      "independent_c_decode": true
+    },
+    {
+      "channel": "dcch",
+      "payload_type": "CellUpdateConfirm",
+      "choice": "cellUpdateConfirm",
+      "payload_bits": 36,
+      "pdu_bits": 42,
+      "encoders_match": true,
+      "independent_c_decode": true
+    },
+    {
+      "channel": "dcch",
+      "payload_type": "CounterCheck",
+      "choice": "counterCheck",
+      "payload_bits": 64,
+      "pdu_bits": 70,
+      "encoders_match": true,
+      "independent_c_decode": true
+    },
+    {
+      "channel": "dcch",
+      "payload_type": "DownlinkDirectTransfer",
+      "choice": "downlinkDirectTransfer",
+      "payload_bits": 25,
+      "pdu_bits": 31,
+      "encoders_match": true,
+      "independent_c_decode": true
+    },
+    {
+      "channel": "dcch",
+      "payload_type": "HandoverFromUTRANCommand-GSM",
+      "choice": "handoverFromUTRANCommand-GSM",
+      "payload_bits": 8,
+      "pdu_bits": 14,
+      "encoders_match": true,
+      "independent_c_decode": true
+    },
+    {
+      "channel": "dcch",
+      "payload_type": "HandoverFromUTRANCommand-CDMA2000",
+      "choice": "handoverFromUTRANCommand-CDMA2000",
+      "payload_bits": 26,
+      "pdu_bits": 32,
+      "encoders_match": true,
+      "independent_c_decode": true
+    },
+    {
+      "channel": "dcch",
+      "payload_type": "MeasurementControl",
+      "choice": "measurementControl",
+      "payload_bits": 21,
+      "pdu_bits": 27,
+      "encoders_match": true,
+      "independent_c_decode": true
+    },
+    {
+      "channel": "dcch",
+      "payload_type": "PagingType2",
+      "choice": "pagingType2",
+      "payload_bits": 9,
+      "pdu_bits": 15,
+      "encoders_match": true,
+      "independent_c_decode": true
+    },
+    {
+      "channel": "dcch",
+      "payload_type": "PhysicalChannelReconfiguration",
+      "choice": "physicalChannelReconfiguration",
+      "payload_bits": 22,
+      "pdu_bits": 28,
+      "encoders_match": true,
+      "independent_c_decode": true
+    },
+    {
+      "channel": "dcch",
+      "payload_type": "PhysicalSharedChannelAllocation",
+      "choice": "physicalSharedChannelAllocation",
+      "payload_bits": 12,
+      "pdu_bits": 18,
+      "encoders_match": true,
+      "independent_c_decode": true
+    },
+    {
+      "channel": "dcch",
+      "payload_type": "RadioBearerReconfiguration",
+      "choice": "radioBearerReconfiguration",
+      "payload_bits": 61,
+      "pdu_bits": 67,
+      "encoders_match": true,
+      "independent_c_decode": true
+    },
+    {
+      "channel": "dcch",
+      "payload_type": "RadioBearerRelease",
+      "choice": "radioBearerRelease",
+      "payload_bits": 42,
+      "pdu_bits": 48,
+      "encoders_match": true,
+      "independent_c_decode": true
+    },
+    {
+      "channel": "dcch",
+      "payload_type": "RadioBearerSetup",
+      "choice": "radioBearerSetup",
+      "payload_bits": 32,
+      "pdu_bits": 38,
+      "encoders_match": true,
+      "independent_c_decode": true
+    },
+    {
+      "channel": "dcch",
+      "payload_type": "RRCConnectionRelease",
+      "choice": "rrcConnectionRelease",
+      "payload_bits": 9,
+      "pdu_bits": 15,
+      "encoders_match": true,
+      "independent_c_decode": true
+    },
+    {
+      "channel": "dcch",
+      "payload_type": "SecurityModeCommand",
+      "choice": "securityModeCommand",
+      "payload_bits": 40,
+      "pdu_bits": 46,
+      "encoders_match": true,
+      "independent_c_decode": true
+    },
+    {
+      "channel": "dcch",
+      "payload_type": "SignallingConnectionRelease",
+      "choice": "signallingConnectionRelease",
+      "payload_bits": 5,
+      "pdu_bits": 11,
+      "encoders_match": true,
+      "independent_c_decode": true
+    },
+    {
+      "channel": "dcch",
+      "payload_type": "TransportChannelReconfiguration",
+      "choice": "transportChannelReconfiguration",
+      "payload_bits": 27,
+      "pdu_bits": 33,
+      "encoders_match": true,
+      "independent_c_decode": true
+    },
+    {
+      "channel": "dcch",
+      "payload_type": "TransportFormatCombinationControl",
+      "choice": "transportFormatCombinationControl",
+      "payload_bits": 18,
+      "pdu_bits": 24,
+      "encoders_match": true,
+      "independent_c_decode": true
+    },
+    {
+      "channel": "dcch",
+      "payload_type": "UECapabilityEnquiry",
+      "choice": "ueCapabilityEnquiry",
+      "payload_bits": 7,
+      "pdu_bits": 13,
+      "encoders_match": true,
+      "independent_c_decode": true
+    },
+    {
+      "channel": "dcch",
+      "payload_type": "UECapabilityInformationConfirm",
+      "choice": "ueCapabilityInformationConfirm",
+      "payload_bits": 4,
+      "pdu_bits": 10,
+      "encoders_match": true,
+      "independent_c_decode": true
+    },
+    {
+      "channel": "dcch",
+      "payload_type": "UplinkPhysicalChannelControl",
+      "choice": "uplinkPhysicalChannelControl",
+      "payload_bits": 10,
+      "pdu_bits": 16,
+      "encoders_match": true,
+      "independent_c_decode": true
+    },
+    {
+      "channel": "dcch",
+      "payload_type": "URAUpdateConfirm",
+      "choice": "uraUpdateConfirm",
+      "payload_bits": 14,
+      "pdu_bits": 20,
+      "encoders_match": true,
+      "independent_c_decode": true
+    },
+    {
+      "channel": "dcch",
+      "payload_type": "UTRANMobilityInformation",
+      "choice": "utranMobilityInformation",
+      "payload_bits": 13,
+      "pdu_bits": 19,
+      "encoders_match": true,
+      "independent_c_decode": true
+    },
+    {
+      "channel": "dcch",
+      "payload_type": "HandoverFromUTRANCommand-GERANIu",
+      "choice": "handoverFromUTRANCommand-GERANIu",
+      "payload_bits": 7,
+      "pdu_bits": 13,
+      "encoders_match": true,
+      "independent_c_decode": true
+    },
+    {
+      "channel": "dcch",
+      "payload_type": "MBMSModifiedServicesInformation",
+      "choice": "mbmsModifiedServicesInformation",
+      "payload_bits": 13,
+      "pdu_bits": 19,
+      "encoders_match": true,
+      "independent_c_decode": true
+    },
+    {
+      "channel": "dcch",
+      "payload_type": "ETWSPrimaryNotificationWithSecurity",
+      "choice": "etwsPrimaryNotificationWithSecurity",
+      "payload_bits": 43,
+      "pdu_bits": 49,
+      "encoders_match": true,
+      "independent_c_decode": true
+    },
+    {
+      "channel": "dcch",
+      "payload_type": "HandoverFromUTRANCommand-EUTRA",
+      "choice": "handoverFromUTRANCommand-EUTRA",
+      "payload_bits": 15,
+      "pdu_bits": 21,
+      "encoders_match": true,
+      "independent_c_decode": true
+    },
+    {
+      "channel": "dcch",
+      "payload_type": "UEInformationRequest",
+      "choice": "ueInformationRequest",
+      "payload_bits": 7,
+      "pdu_bits": 13,
+      "encoders_match": true,
+      "independent_c_decode": true
+    },
+    {
+      "channel": "dcch",
+      "payload_type": "LoggingMeasurementConfiguration",
+      "choice": "loggingMeasurementConfiguration",
+      "payload_bits": 7,
+      "pdu_bits": 13,
+      "encoders_match": true,
+      "independent_c_decode": true
+    }
+  ],
+  "integrity_example": "Field serialization only; MAC 89abcdef is a test value, not an authenticated MAC."
+}

@@ -1,0 +1,11 @@
+message PDU-definitions.SecurityModeComplete ::= {
+  rrc-TransactionIdentifier 1,
+  ul-IntegProtActivationInfo {
+    rrc-MessageSequenceNumberList {
+      0,
+      0,
+      0,
+      0
+    }
+  }
+}

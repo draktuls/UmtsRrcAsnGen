@@ -1,0 +1,125 @@
+-- UMTS RRC Codec: SysInfoTypeSB1; schedule; fdd.
+-- R19 ASN.1 checked; UPER compared with PyCrate and asn1c.
+-- Extreme means populated selected branches, mixed scalar boundaries, lists up to 8.
+-- Fixed-size/minimum-size vectors retain their required length. CHOICE alternatives are exclusive.
+-- RRC setup recipes have at most 4 SRBs/DCHs; TFCS combinations may require 16 entries.
+-- Examples are codec/lab inputs; UE/PHY interoperability is not asserted.
+message InformationElements.SysInfoTypeSB1 ::= {
+  sib-ReferenceList {
+    {
+      sib-Type sysInfoType7 : NULL,
+      scheduling {
+        scheduling {
+          sib-Pos rep1024 : 23
+        }
+      }
+    },
+    {
+      sib-Type sysInfoType11 : 1,
+      scheduling {
+        scheduling {
+          sib-Pos rep1024 : 26
+        }
+      }
+    },
+    {
+      sib-Type sysInfoType12 : 1,
+      scheduling {
+        scheduling {
+          sib-Pos rep1024 : 31
+        }
+      }
+    },
+    {
+      sib-Type sysInfoType13 : 1,
+      scheduling {
+        scheduling {
+          sib-Pos rep1024 : 34
+        }
+      }
+    },
+    {
+      sib-Type sysInfoType13-1 : 1,
+      scheduling {
+        scheduling {
+          sib-Pos rep1024 : 35
+        }
+      }
+    },
+    {
+      sib-Type sysInfoType13-2 : 1,
+      scheduling {
+        scheduling {
+          sib-Pos rep1024 : 38
+        }
+      }
+    },
+    {
+      sib-Type sysInfoType13-3 : 1,
+      scheduling {
+        scheduling {
+          sib-Pos rep1024 : 39
+        }
+      }
+    },
+    {
+      sib-Type sysInfoType13-4 : 1,
+      scheduling {
+        scheduling {
+          sib-Pos rep1024 : 42
+        }
+      }
+    }
+  },
+  v6b0NonCriticalExtensions {
+    sysInfoTypeSB1-v6b0ext {
+      extSIBTypeInfoSchedulingInfo-List {
+        {
+          extensionSIB-Type systemInfoType11bis : NULL,
+          schedulingInfo {
+            scheduling {
+              sib-Pos rep1024 : 27
+            }
+          },
+          valueTagInfo cellValueTag : 1
+        },
+        {
+          extensionSIB-Type systemInfoType15bis : NULL,
+          schedulingInfo {
+            scheduling {
+              sib-Pos rep1024 : 46
+            }
+          },
+          valueTagInfo cellValueTag : 1
+        },
+        {
+          extensionSIB-Type systemInfoType15-6 : NULL,
+          schedulingInfo {
+            scheduling {
+              sib-Pos rep1024 : 62
+            }
+          },
+          valueTagInfo cellValueTag : 1
+        },
+        {
+          extensionSIB-Type systemInfoType15-7 : NULL,
+          schedulingInfo {
+            scheduling {
+              sib-Pos rep1024 : 63
+            }
+          },
+          valueTagInfo cellValueTag : 1
+        },
+        {
+          extensionSIB-Type systemInfoType15-8 : NULL,
+          schedulingInfo {
+            scheduling {
+              sib-Pos rep1024 : 66
+            }
+          },
+          valueTagInfo cellValueTag : 1
+        }
+      }
+    }
+  }
+}

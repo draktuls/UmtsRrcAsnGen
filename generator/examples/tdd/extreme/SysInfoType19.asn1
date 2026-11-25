@@ -1,0 +1,772 @@
+-- UMTS RRC Codec: SysInfoType19; extreme; tdd.
+-- R19 ASN.1 checked; UPER compared with PyCrate and asn1c.
+-- Extreme means populated selected branches, mixed scalar boundaries, lists up to 8.
+-- Fixed-size/minimum-size vectors retain their required length. CHOICE alternatives are exclusive.
+-- RRC setup recipes have at most 4 SRBs/DCHs; TFCS combinations may require 16 entries.
+-- Examples are codec/lab inputs; UE/PHY interoperability is not asserted.
+message InformationElements.SysInfoType19 ::= {
+  utra-PriorityInfoList {
+    utra-ServingCell {
+      priority 6,
+      s-PrioritySearch1 0,
+      s-PrioritySearch2 1,
+      threshServingLow 15
+    },
+    utran-FDD-FrequencyList {
+      {
+        uarfcn 16383,
+        priority 1,
+        threshXhigh 15,
+        threshXlow 31,
+        qQualMinFDD 0,
+        qRxLevMinFDD -49
+      },
+      {
+        uarfcn 8191,
+        priority 5,
+        threshXhigh 1,
+        threshXlow 15,
+        qQualMinFDD -12,
+        qRxLevMinFDD -25
+      },
+      {
+        uarfcn 1,
+        priority 2,
+        threshXhigh 30,
+        threshXlow 1,
+        qQualMinFDD -23,
+        qRxLevMinFDD -45
+      },
+      {
+        uarfcn 16382,
+        priority 0,
+        threshXhigh 7,
+        threshXlow 30,
+        qQualMinFDD -1,
+        qRxLevMinFDD -60
+      },
+      {
+        uarfcn 4095,
+        priority 7,
+        threshXhigh 23,
+        threshXlow 7,
+        qQualMinFDD -18,
+        qRxLevMinFDD -13
+      },
+      {
+        uarfcn 12287,
+        priority 3,
+        threshXhigh 10,
+        threshXlow 23,
+        qQualMinFDD -6,
+        qRxLevMinFDD -37
+      },
+      {
+        uarfcn 5461,
+        priority 1,
+        threshXhigh 0,
+        threshXlow 10,
+        qQualMinFDD -16,
+        qRxLevMinFDD -59
+      },
+      {
+        uarfcn 0,
+        priority 6,
+        threshXhigh 31,
+        threshXlow 0,
+        qQualMinFDD -24,
+        qRxLevMinFDD -14
+      }
+    },
+    utran-TDD-FrequencyList {
+      {
+        uarfcn 5461,
+        priority 3,
+        threshXhigh 7,
+        threshXlow 23,
+        qRxLevMinTDD -60
+      },
+      {
+        uarfcn 0,
+        priority 1,
+        threshXhigh 23,
+        threshXlow 10,
+        qRxLevMinTDD -13
+      }
+    }
+  },
+  gsm-PriorityInfoList {
+    {
+      gsmCellGroup {
+        startingARFCN 0,
+        bandIndicator dcs1800,
+        followingARFCNs equallySpacedARFCNs : {
+          arfcn-Spacing 3,
+          numberOfFollowingARFCNs 23
+        }
+      },
+      priority 6,
+      qRxLevMinGSM -43,
+      threshXhigh 15,
+      threshXlow 7
+    },
+    {
+      gsmCellGroup {
+        startingARFCN 1023,
+        bandIndicator pcs1900,
+        followingARFCNs equallySpacedARFCNs : {
+          arfcn-Spacing 1,
+          numberOfFollowingARFCNs 10
+        }
+      },
+      priority 1,
+      qRxLevMinGSM -58,
+      threshXhigh 1,
+      threshXlow 23
+    }
+  },
+  eutra-FrequencyAndPriorityInfoList {
+    {
+      earfcn 49151,
+      measurementBandwidth mbw15,
+      priority 6,
+      qRxLevMinEUTRA -58,
+      threshXhigh 10,
+      threshXlow 15,
+      eutra-exclude-ListedCellList {
+        {
+          physicalCellIdentity 125
+        },
+        {
+          physicalCellIdentity 377
+        },
+        {
+          physicalCellIdentity 167
+        },
+        {
+          physicalCellIdentity 0
+        },
+        {
+          physicalCellIdentity 503
+        },
+        {
+          physicalCellIdentity 251
+        },
+        {
+          physicalCellIdentity 1
+        },
+        {
+          physicalCellIdentity 502
+        }
+      },
+      eutraDetection FALSE
+    },
+    {
+      earfcn 21845,
+      measurementBandwidth mbw50,
+      priority 1,
+      qRxLevMinEUTRA -34,
+      threshXhigh 0,
+      threshXlow 1,
+      eutra-exclude-ListedCellList {
+        {
+          physicalCellIdentity 125
+        },
+        {
+          physicalCellIdentity 377
+        },
+        {
+          physicalCellIdentity 167
+        },
+        {
+          physicalCellIdentity 0
+        }
+      },
+      eutraDetection TRUE
+    },
+    {
+      earfcn 0,
+      measurementBandwidth mbw15,
+      priority 5,
+      qRxLevMinEUTRA -54,
+      threshXhigh 31,
+      threshXlow 30,
+      eutra-exclude-ListedCellList {
+        {
+          physicalCellIdentity 125
+        },
+        {
+          physicalCellIdentity 377
+        }
+      },
+      eutraDetection FALSE
+    },
+    {
+      earfcn 65535,
+      measurementBandwidth mbw6,
+      priority 2,
+      qRxLevMinEUTRA -70,
+      threshXhigh 15,
+      threshXlow 7,
+      eutra-exclude-ListedCellList {
+        {
+          physicalCellIdentity 125
+        },
+        {
+          physicalCellIdentity 377
+        },
+        {
+          physicalCellIdentity 167
+        },
+        {
+          physicalCellIdentity 0
+        },
+        {
+          physicalCellIdentity 503
+        },
+        {
+          physicalCellIdentity 251
+        },
+        {
+          physicalCellIdentity 1
+        }
+      },
+      eutraDetection TRUE
+    },
+    {
+      earfcn 32767,
+      measurementBandwidth mbw100,
+      priority 0,
+      qRxLevMinEUTRA -22,
+      threshXhigh 1,
+      threshXlow 23,
+      eutra-exclude-ListedCellList {
+        {
+          physicalCellIdentity 125
+        },
+        {
+          physicalCellIdentity 377
+        }
+      },
+      eutraDetection FALSE
+    },
+    {
+      earfcn 1,
+      measurementBandwidth mbw25,
+      priority 7,
+      qRxLevMinEUTRA -46,
+      threshXhigh 30,
+      threshXlow 10,
+      eutra-exclude-ListedCellList {
+        {
+          physicalCellIdentity 125
+        },
+        {
+          physicalCellIdentity 377
+        },
+        {
+          physicalCellIdentity 167
+        },
+        {
+          physicalCellIdentity 0
+        },
+        {
+          physicalCellIdentity 503
+        },
+        {
+          physicalCellIdentity 251
+        }
+      },
+      eutraDetection FALSE
+    },
+    {
+      earfcn 65534,
+      measurementBandwidth mbw15,
+      priority 3,
+      qRxLevMinEUTRA -69,
+      threshXhigh 7,
+      threshXlow 0,
+      eutra-exclude-ListedCellList {
+        {
+          physicalCellIdentity 125
+        },
+        {
+          physicalCellIdentity 377
+        },
+        {
+          physicalCellIdentity 167
+        }
+      },
+      eutraDetection FALSE
+    },
+    {
+      earfcn 16383,
+      measurementBandwidth mbw75,
+      priority 1,
+      qRxLevMinEUTRA -23,
+      threshXhigh 23,
+      threshXlow 31,
+      eutra-exclude-ListedCellList {
+        {
+          physicalCellIdentity 125
+        }
+      },
+      eutraDetection FALSE
+    }
+  },
+  v920NonCriticalExtensions {
+    sysInfoType19-v920ext {
+      utra-PriorityInfoList-v920ext {
+        threshServingLow2 7
+      },
+      eutra-FrequencyAndPriorityInfoList-v920ext {
+        {
+          qqualMinEUTRA -34,
+          threshXhigh2 0,
+          threshXlow2 0
+        },
+        {
+          qqualMinEUTRA -3,
+          threshXhigh2 31,
+          threshXlow2 31
+        },
+        {
+          qqualMinEUTRA -19,
+          threshXhigh2 15,
+          threshXlow2 15
+        },
+        {
+          qqualMinEUTRA -33,
+          threshXhigh2 1,
+          threshXlow2 1
+        },
+        {
+          qqualMinEUTRA -4,
+          threshXhigh2 30,
+          threshXlow2 30
+        },
+        {
+          qqualMinEUTRA -27,
+          threshXhigh2 7,
+          threshXlow2 7
+        },
+        {
+          qqualMinEUTRA -11,
+          threshXhigh2 23,
+          threshXlow2 23
+        },
+        {
+          qqualMinEUTRA -24,
+          threshXhigh2 10,
+          threshXlow2 10
+        }
+      }
+    },
+    va80NonCriticalExtensions {
+      sysInfoType19-va80ext {
+        multipleEutraFrequencyInfoList {
+          {
+            multipleEUTRAFrequencyBandIndicatorlist {
+              48,
+              22,
+              1,
+              64,
+              32,
+              2,
+              63,
+              16
+            }
+          }
+        }
+      },
+      vb30NonCriticalExtensions {
+        sysInfoType19-vb30ext {
+          cell-fach-meas-ind high-priority-layers
+        },
+        vb50NonCriticalExtensions {
+          sysInfoType19-vb50ext {
+            gsmTreselectionScalingFactor 6,
+            eutraTreselectionScalingFactor 8,
+            numberOfApplicableEARFCN 1,
+            eutra-FrequencyAndPriorityInfoList-vb50ext {
+              {
+                qqualMinEUTRA-WB -19
+              },
+              {
+                qqualMinEUTRA-WB -33
+              }
+            },
+            eutra-FrequencyAndPriorityInfoExtensionList {
+              {
+                earfcn 114687,
+                measurementBandwidth mbw15,
+                priority 1,
+                qRxLevMinEUTRA -70,
+                threshXhigh 7,
+                threshXlow 0,
+                qqualMinEUTRA -3,
+                threshXhigh2 30,
+                threshXlow2 1,
+                eutra-exclude-listedCellList {
+                  {
+                    physicalCellIdentity 251
+                  },
+                  {
+                    physicalCellIdentity 1
+                  },
+                  {
+                    physicalCellIdentity 502
+                  },
+                  {
+                    physicalCellIdentity 125
+                  },
+                  {
+                    physicalCellIdentity 377
+                  },
+                  {
+                    physicalCellIdentity 167
+                  },
+                  {
+                    physicalCellIdentity 0
+                  },
+                  {
+                    physicalCellIdentity 503
+                  }
+                },
+                eutraDetection FALSE
+              },
+              {
+                earfcn 212991,
+                measurementBandwidth mbw75,
+                priority 5,
+                qRxLevMinEUTRA -22,
+                threshXhigh 23,
+                threshXlow 31,
+                qqualMinEUTRA -19,
+                threshXhigh2 7,
+                threshXlow2 30,
+                eutra-exclude-listedCellList {
+                  {
+                    physicalCellIdentity 251
+                  },
+                  {
+                    physicalCellIdentity 1
+                  },
+                  {
+                    physicalCellIdentity 502
+                  },
+                  {
+                    physicalCellIdentity 125
+                  }
+                },
+                eutraDetection TRUE
+              },
+              {
+                earfcn 131071,
+                measurementBandwidth mbw15,
+                priority 2,
+                qRxLevMinEUTRA -46,
+                threshXhigh 10,
+                threshXlow 15,
+                qqualMinEUTRA -33,
+                threshXhigh2 23,
+                threshXlow2 7,
+                eutra-exclude-listedCellList {
+                  {
+                    physicalCellIdentity 251
+                  },
+                  {
+                    physicalCellIdentity 1
+                  }
+                },
+                eutraDetection FALSE
+              },
+              {
+                earfcn 65536,
+                measurementBandwidth mbw50,
+                priority 0,
+                qRxLevMinEUTRA -69,
+                threshXhigh 0,
+                threshXlow 1,
+                qqualMinEUTRA -4,
+                threshXhigh2 10,
+                threshXlow2 23,
+                eutra-exclude-listedCellList {
+                  {
+                    physicalCellIdentity 251
+                  },
+                  {
+                    physicalCellIdentity 1
+                  },
+                  {
+                    physicalCellIdentity 502
+                  },
+                  {
+                    physicalCellIdentity 125
+                  },
+                  {
+                    physicalCellIdentity 377
+                  },
+                  {
+                    physicalCellIdentity 167
+                  },
+                  {
+                    physicalCellIdentity 0
+                  }
+                },
+                eutraDetection TRUE
+              },
+              {
+                earfcn 262143,
+                measurementBandwidth mbw15,
+                priority 7,
+                qRxLevMinEUTRA -23,
+                threshXhigh 31,
+                threshXlow 30,
+                qqualMinEUTRA -27,
+                threshXhigh2 0,
+                threshXlow2 10,
+                eutra-exclude-listedCellList {
+                  {
+                    physicalCellIdentity 251
+                  },
+                  {
+                    physicalCellIdentity 1
+                  }
+                },
+                eutraDetection FALSE
+              },
+              {
+                earfcn 163839,
+                measurementBandwidth mbw6,
+                priority 3,
+                qRxLevMinEUTRA -58,
+                threshXhigh 15,
+                threshXlow 7,
+                qqualMinEUTRA -11,
+                threshXhigh2 31,
+                threshXlow2 0,
+                eutra-exclude-listedCellList {
+                  {
+                    physicalCellIdentity 251
+                  },
+                  {
+                    physicalCellIdentity 1
+                  },
+                  {
+                    physicalCellIdentity 502
+                  },
+                  {
+                    physicalCellIdentity 125
+                  },
+                  {
+                    physicalCellIdentity 377
+                  },
+                  {
+                    physicalCellIdentity 167
+                  }
+                },
+                eutraDetection FALSE
+              },
+              {
+                earfcn 65537,
+                measurementBandwidth mbw100,
+                priority 1,
+                qRxLevMinEUTRA -34,
+                threshXhigh 1,
+                threshXlow 23,
+                qqualMinEUTRA -24,
+                threshXhigh2 15,
+                threshXlow2 31,
+                eutra-exclude-listedCellList {
+                  {
+                    physicalCellIdentity 251
+                  },
+                  {
+                    physicalCellIdentity 1
+                  },
+                  {
+                    physicalCellIdentity 502
+                  }
+                },
+                eutraDetection FALSE
+              },
+              {
+                earfcn 262142,
+                measurementBandwidth mbw25,
+                priority 6,
+                qRxLevMinEUTRA -54,
+                threshXhigh 30,
+                threshXlow 10,
+                qqualMinEUTRA -34,
+                threshXhigh2 1,
+                threshXlow2 15,
+                eutra-exclude-listedCellList {
+                  {
+                    physicalCellIdentity 251
+                  }
+                },
+                eutraDetection FALSE
+              }
+            },
+            multipleEutraFrequencyInfoExtensionList {
+              {
+                multipleEUTRAFrequencyBandIndicatorlist {
+                  255,
+                  112,
+                  208,
+                  128,
+                  65,
+                  256,
+                  160,
+                  66
+                }
+              }
+            },
+            eutra-FrequencyRACHReportingInfo {
+              eutra-FrequencyListIndicator 'FF'H,
+              eutra-FrequencyRepQuantityRACH rsrp,
+              eutra-FrequencyRACHReportingThreshold 1,
+              rachReportingPriority interEUTRAIntra
+            }
+          },
+          vb80NonCriticalExtensions {
+            sysInfoType19-vb80ext {
+              eutra-FrequencyAndPriorityInfoExtensionList-vb80ext {
+                {
+                  qqualMinEUTRA-WB -34
+                },
+                {
+                  qqualMinEUTRA-WB -3
+                },
+                {
+                  qqualMinEUTRA-WB -19
+                },
+                {
+                  qqualMinEUTRA-WB -33
+                },
+                {
+                  qqualMinEUTRA-WB -4
+                },
+                {
+                  qqualMinEUTRA-WB -27
+                },
+                {
+                  qqualMinEUTRA-WB -11
+                },
+                {
+                  qqualMinEUTRA-WB -24
+                }
+              }
+            },
+            vc50NonCriticalExtensions {
+              sysInfoType19-vc50ext {
+                eutra-FrequencyRACHReportingInfo-vc50ext {
+                  eutra-FrequencyListIndicator 'AA'H,
+                  eutra-FrequencyRACHReportingThresholdExtension -21
+                },
+                eutra-FrequencyAndPriorityInfoList-vc50ext {
+                  {
+                    qqualMinRSRQ-OnAllSymbols -4,
+                    reducedMeasurementPerformance true
+                  },
+                  {
+                    qqualMinRSRQ-OnAllSymbols -27,
+                    reducedMeasurementPerformance true
+                  },
+                  {
+                    qqualMinRSRQ-OnAllSymbols -11,
+                    reducedMeasurementPerformance true
+                  },
+                  {
+                    qqualMinRSRQ-OnAllSymbols -24,
+                    reducedMeasurementPerformance true
+                  },
+                  {
+                    qqualMinRSRQ-OnAllSymbols -34,
+                    reducedMeasurementPerformance true
+                  },
+                  {
+                    qqualMinRSRQ-OnAllSymbols -3,
+                    reducedMeasurementPerformance true
+                  },
+                  {
+                    qqualMinRSRQ-OnAllSymbols -19,
+                    reducedMeasurementPerformance true
+                  }
+                },
+                eutra-FrequencyAndPriorityInfoExtensionList-vc50ext {
+                  {
+                    qqualMinRSRQ-OnAllSymbols -3,
+                    reducedMeasurementPerformance true
+                  },
+                  {
+                    qqualMinRSRQ-OnAllSymbols -19,
+                    reducedMeasurementPerformance true
+                  },
+                  {
+                    qqualMinRSRQ-OnAllSymbols -33,
+                    reducedMeasurementPerformance true
+                  },
+                  {
+                    qqualMinRSRQ-OnAllSymbols -4,
+                    reducedMeasurementPerformance true
+                  },
+                  {
+                    qqualMinRSRQ-OnAllSymbols -27,
+                    reducedMeasurementPerformance true
+                  },
+                  {
+                    qqualMinRSRQ-OnAllSymbols -11,
+                    reducedMeasurementPerformance true
+                  },
+                  {
+                    qqualMinRSRQ-OnAllSymbols -24,
+                    reducedMeasurementPerformance true
+                  },
+                  {
+                    qqualMinRSRQ-OnAllSymbols -34,
+                    reducedMeasurementPerformance true
+                  }
+                }
+              },
+              vd20NonCriticalExtensions {
+                sysInfoType19-vd20ext {
+                  eutra-FrequencyAndPriorityInfoList-vd20ext {
+                    {
+                      subpriority oDot2
+                    },
+                    {
+                      subpriority oDot8
+                    }
+                  },
+                  eutra-FrequencyAndPriorityInfoExtensionList-vd20ext {
+                    {
+                      subpriority oDot4
+                    },
+                    {
+                      subpriority oDot2
+                    },
+                    {
+                      subpriority oDot8
+                    },
+                    {
+                      subpriority oDot4
+                    },
+                    {
+                      subpriority oDot4
+                    },
+                    {
+                      subpriority oDot6
+                    }
+                  }
+                },
+                nonCriticalExtensions { }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

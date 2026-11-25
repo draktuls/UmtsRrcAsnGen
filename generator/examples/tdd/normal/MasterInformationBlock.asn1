@@ -1,0 +1,113 @@
+-- UMTS RRC Codec: MasterInformationBlock; normal; tdd.
+-- R19 ASN.1 checked; UPER compared with PyCrate and asn1c.
+-- Extreme means populated selected branches, mixed scalar boundaries, lists up to 8.
+-- Fixed-size/minimum-size vectors retain their required length. CHOICE alternatives are exclusive.
+-- RRC setup recipes have at most 4 SRBs/DCHs; TFCS combinations may require 16 entries.
+-- Examples are codec/lab inputs; UE/PHY interoperability is not asserted.
+message InformationElements.MasterInformationBlock ::= {
+  mib-ValueTag 1,
+  plmn-Type gsm-MAP : {
+    plmn-Identity {
+      mcc {
+        0,
+        0,
+        1
+      },
+      mnc {
+        0,
+        1
+      }
+    }
+  },
+  sibSb-ReferenceList {
+    {
+      sibSb-Type sysInfoType1 : 1,
+      scheduling {
+        scheduling {
+          sib-Pos rep1024 : 10
+        }
+      }
+    },
+    {
+      sibSb-Type sysInfoType2 : 1,
+      scheduling {
+        scheduling {
+          sib-Pos rep1024 : 11
+        }
+      }
+    },
+    {
+      sibSb-Type sysInfoType3 : 1,
+      scheduling {
+        scheduling {
+          sib-Pos rep1024 : 14
+        }
+      }
+    },
+    {
+      sibSb-Type sysInfoType4 : 1,
+      scheduling {
+        scheduling {
+          sib-Pos rep1024 : 15
+        }
+      }
+    },
+    {
+      sibSb-Type sysInfoType5 : 1,
+      scheduling {
+        scheduling {
+          sib-Pos rep1024 : 18
+        }
+      }
+    },
+    {
+      sibSb-Type sysInfoType5bis : 1,
+      scheduling {
+        scheduling {
+          sib-Pos rep1024 : 19
+        }
+      }
+    },
+    {
+      sibSb-Type sysInfoTypeSB1 : 1,
+      scheduling {
+        scheduling {
+          segCount 2,
+          sib-Pos rep1024 : 2,
+          sib-PosOffsetInfo {
+            so2
+          }
+        }
+      }
+    },
+    {
+      sibSb-Type sysInfoTypeSB2 : 1,
+      scheduling {
+        scheduling {
+          segCount 2,
+          sib-Pos rep1024 : 6,
+          sib-PosOffsetInfo {
+            so2
+          }
+        }
+      }
+    }
+  },
+  v690NonCriticalExtensions {
+    masterInformationBlock-v690ext { },
+    v6b0NonCriticalExtensions {
+      masterInformationBlock-v6b0ext { },
+      v860NonCriticalExtensions {
+        masterInformationBlock-v860ext { },
+        vc50NonCriticalExtensions {
+          masterInformationBlock-vc50ext {
+            sb3-Information {
+              sb3-Sib-Rep frame-64,
+              second-BCH-Channelizationcode 16
+            }
+          }
+        }
+      }
+    }
+  }
+}

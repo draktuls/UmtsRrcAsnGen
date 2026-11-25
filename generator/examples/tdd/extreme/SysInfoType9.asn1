@@ -1,0 +1,78 @@
+-- UMTS RRC Codec: SysInfoType9; extreme; tdd.
+-- R19 ASN.1 checked; UPER compared with PyCrate and asn1c.
+-- Extreme means populated selected branches, mixed scalar boundaries, lists up to 8.
+-- Fixed-size/minimum-size vectors retain their required length. CHOICE alternatives are exclusive.
+-- RRC setup recipes have at most 4 SRBs/DCHs; TFCS combinations may require 16 entries.
+-- Examples are codec/lab inputs; UE/PHY interoperability is not asserted.
+-- Legacy payload: R19 scheduling dummy alternatives must not be transmitted.
+message InformationElements.SysInfoType9 ::= {
+  dummy {
+    {
+      cpch-SetID 1,
+      dynamicPersistenceLevelTF-List {
+        6,
+        3,
+        1,
+        8,
+        4,
+        2,
+        7
+      }
+    },
+    {
+      cpch-SetID 16,
+      dynamicPersistenceLevelTF-List {
+        6,
+        3
+      }
+    },
+    {
+      cpch-SetID 8,
+      dynamicPersistenceLevelTF-List {
+        6,
+        3,
+        1,
+        8,
+        4,
+        2
+      }
+    },
+    {
+      cpch-SetID 2,
+      dynamicPersistenceLevelTF-List {
+        6,
+        3,
+        1
+      }
+    },
+    {
+      cpch-SetID 15,
+      dynamicPersistenceLevelTF-List {
+        6
+      }
+    },
+    {
+      cpch-SetID 4,
+      dynamicPersistenceLevelTF-List {
+        6,
+        3,
+        1,
+        8,
+        4,
+        2,
+        7,
+        2
+      }
+    },
+    {
+      cpch-SetID 12,
+      dynamicPersistenceLevelTF-List {
+        6,
+        3,
+        1,
+        8
+      }
+    }
+  },
+  nonCriticalExtensions { }
+}

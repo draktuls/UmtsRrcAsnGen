@@ -1,0 +1,568 @@
+-- Mixed set: this payload has the same encoding under both mode policies; applicability notes still apply.
+-- UMTS RRC Codec: SysInfoTypeSB1; extreme; fdd.
+-- R19 ASN.1 checked; UPER compared with PyCrate and asn1c.
+-- Extreme means populated selected branches, mixed scalar boundaries, lists up to 8.
+-- Fixed-size/minimum-size vectors retain their required length. CHOICE alternatives are exclusive.
+-- RRC setup recipes have at most 4 SRBs/DCHs; TFCS combinations may require 16 entries.
+-- Examples are codec/lab inputs; UE/PHY interoperability is not asserted.
+message InformationElements.SysInfoTypeSB1 ::= {
+  sib-ReferenceList {
+    {
+      sib-Type sysInfoType16 : {
+        predefinedConfigIdentity 0,
+        predefinedConfigValueTag 1
+      },
+      scheduling {
+        scheduling {
+          segCount 15,
+          sib-Pos rep4 : 1,
+          sib-PosOffsetInfo {
+            so8,
+            so24
+          }
+        }
+      }
+    },
+    {
+      sib-Type sysInfoType16 : {
+        predefinedConfigIdentity 15,
+        predefinedConfigValueTag 14
+      },
+      scheduling {
+        scheduling {
+          segCount 4,
+          sib-Pos rep4 : 0,
+          sib-PosOffsetInfo {
+            so8,
+            so24,
+            so12,
+            so2,
+            so32,
+            so16
+          }
+        }
+      }
+    },
+    {
+      sib-Type sysInfoType16 : {
+        predefinedConfigIdentity 7,
+        predefinedConfigValueTag 3
+      },
+      scheduling {
+        scheduling {
+          segCount 12,
+          sib-Pos rep4 : 1,
+          sib-PosOffsetInfo {
+            so8,
+            so24,
+            so12
+          }
+        }
+      }
+    },
+    {
+      sib-Type sysInfoType16 : {
+        predefinedConfigIdentity 1,
+        predefinedConfigValueTag 11
+      },
+      scheduling {
+        scheduling {
+          segCount 6,
+          sib-Pos rep4 : 0,
+          sib-PosOffsetInfo {
+            so8
+          }
+        }
+      }
+    },
+    {
+      sib-Type sysInfoType16 : {
+        predefinedConfigIdentity 14,
+        predefinedConfigValueTag 5
+      },
+      scheduling {
+        scheduling {
+          segCount 1,
+          sib-Pos rep4 : 0,
+          sib-PosOffsetInfo {
+            so8,
+            so24,
+            so12,
+            so2,
+            so32,
+            so16,
+            so4,
+            so30
+          }
+        }
+      }
+    },
+    {
+      sib-Type sysInfoType16 : {
+        predefinedConfigIdentity 3,
+        predefinedConfigValueTag 0
+      },
+      scheduling {
+        scheduling {
+          segCount 16,
+          sib-Pos rep4 : 0,
+          sib-PosOffsetInfo {
+            so8,
+            so24,
+            so12,
+            so2
+          }
+        }
+      }
+    },
+    {
+      sib-Type sysInfoType16 : {
+        predefinedConfigIdentity 11,
+        predefinedConfigValueTag 15
+      },
+      scheduling {
+        scheduling {
+          segCount 8,
+          sib-Pos rep4 : 0,
+          sib-PosOffsetInfo {
+            so8,
+            so24
+          }
+        }
+      }
+    }
+  },
+  v6b0NonCriticalExtensions {
+    sysInfoTypeSB1-v6b0ext {
+      extSIBTypeInfoSchedulingInfo-List {
+        {
+          extensionSIB-Type systemInfoType11bis : NULL,
+          schedulingInfo {
+            scheduling {
+              segCount 6,
+              sib-Pos rep4 : 0,
+              sib-PosOffsetInfo {
+                so2,
+                so32,
+                so16
+              }
+            }
+          },
+          valueTagInfo sIBOccurrenceIdentityAndValueTag : {
+            sibOccurIdentity 5,
+            sibOccurValueTag 3
+          }
+        }
+      }
+    },
+    v860NonCriticalExtensions {
+      sysInfoTypeSB1-v860ext {
+        extSIBTypeInfoSchedulingInfo-List {
+          {
+            extensionSIB-Type2 systemInfoType19 : NULL,
+            schedulingInfo {
+              scheduling {
+                segCount 8,
+                sib-Pos rep4 : 0,
+                sib-PosOffsetInfo {
+                  so16,
+                  so4,
+                  so30
+                }
+              }
+            },
+            valueTagInfo sIBOccurrenceIdentityAndValueTag : {
+              sibOccurIdentity 3,
+              sibOccurValueTag 11
+            }
+          },
+          {
+            extensionSIB-Type2 systemInfoType19 : NULL,
+            schedulingInfo {
+              scheduling {
+                segCount 2,
+                sib-Pos rep4 : 0,
+                sib-PosOffsetInfo {
+                  so16
+                }
+              }
+            },
+            valueTagInfo sIBOccurrenceIdentityAndValueTag : {
+              sibOccurIdentity 11,
+              sibOccurValueTag 5
+            }
+          },
+          {
+            extensionSIB-Type2 systemInfoType19 : NULL,
+            schedulingInfo {
+              scheduling {
+                segCount 15,
+                sib-Pos rep4 : 0,
+                sib-PosOffsetInfo {
+                  so16,
+                  so4,
+                  so30,
+                  so8,
+                  so24,
+                  so12,
+                  so2,
+                  so32
+                }
+              }
+            },
+            valueTagInfo sIBOccurrenceIdentityAndValueTag : {
+              sibOccurIdentity 5,
+              sibOccurValueTag 0
+            }
+          }
+        },
+        extGANSS-SIBTypeInfoSchedulingInfoList {
+          {
+            ganssID 6,
+            sbasID msas,
+            ganssScheduling {
+              {
+                extensionGANSS-SIBType systemInfoType15-1bis : NULL,
+                schedulingInfo {
+                  scheduling {
+                    segCount 12,
+                    sib-Pos rep4 : 0,
+                    sib-PosOffsetInfo {
+                      so24,
+                      so12,
+                      so2
+                    }
+                  }
+                },
+                valueTagInfo sIBOccurrenceIdentityAndValueTag : {
+                  sibOccurIdentity 3,
+                  sibOccurValueTag 0
+                }
+              },
+              {
+                extensionGANSS-SIBType systemInfoType15-1bis : NULL,
+                schedulingInfo {
+                  scheduling {
+                    segCount 6,
+                    sib-Pos rep4 : 0,
+                    sib-PosOffsetInfo {
+                      so24
+                    }
+                  }
+                },
+                valueTagInfo sIBOccurrenceIdentityAndValueTag : {
+                  sibOccurIdentity 11,
+                  sibOccurValueTag 15
+                }
+              },
+              {
+                extensionGANSS-SIBType systemInfoType15-1bis : NULL,
+                schedulingInfo {
+                  scheduling {
+                    segCount 1,
+                    sib-Pos rep4 : 0,
+                    sib-PosOffsetInfo {
+                      so24,
+                      so12,
+                      so2,
+                      so32,
+                      so16,
+                      so4,
+                      so30,
+                      so8
+                    }
+                  }
+                },
+                valueTagInfo sIBOccurrenceIdentityAndValueTag : {
+                  sibOccurIdentity 5,
+                  sibOccurValueTag 7
+                }
+              },
+              {
+                extensionGANSS-SIBType systemInfoType15-1bis : NULL,
+                schedulingInfo {
+                  scheduling {
+                    segCount 16,
+                    sib-Pos rep4 : 0,
+                    sib-PosOffsetInfo {
+                      so24,
+                      so12,
+                      so2,
+                      so32
+                    }
+                  }
+                },
+                valueTagInfo sIBOccurrenceIdentityAndValueTag : {
+                  sibOccurIdentity 0,
+                  sibOccurValueTag 1
+                }
+              }
+            }
+          },
+          {
+            ganssID 1,
+            sbasID egnos,
+            ganssScheduling {
+              {
+                extensionGANSS-SIBType systemInfoType15-1bis : NULL,
+                schedulingInfo {
+                  scheduling {
+                    segCount 12,
+                    sib-Pos rep4 : 0,
+                    sib-PosOffsetInfo {
+                      so24,
+                      so12,
+                      so2
+                    }
+                  }
+                },
+                valueTagInfo sIBOccurrenceIdentityAndValueTag : {
+                  sibOccurIdentity 3,
+                  sibOccurValueTag 0
+                }
+              },
+              {
+                extensionGANSS-SIBType systemInfoType15-1bis : NULL,
+                schedulingInfo {
+                  scheduling {
+                    segCount 6,
+                    sib-Pos rep4 : 0,
+                    sib-PosOffsetInfo {
+                      so24
+                    }
+                  }
+                },
+                valueTagInfo sIBOccurrenceIdentityAndValueTag : {
+                  sibOccurIdentity 11,
+                  sibOccurValueTag 15
+                }
+              }
+            }
+          },
+          {
+            ganssID 5,
+            sbasID waas,
+            ganssScheduling {
+              {
+                extensionGANSS-SIBType systemInfoType15-1bis : NULL,
+                schedulingInfo {
+                  scheduling {
+                    segCount 12,
+                    sib-Pos rep4 : 0,
+                    sib-PosOffsetInfo {
+                      so24,
+                      so12,
+                      so2
+                    }
+                  }
+                },
+                valueTagInfo sIBOccurrenceIdentityAndValueTag : {
+                  sibOccurIdentity 3,
+                  sibOccurValueTag 0
+                }
+              },
+              {
+                extensionGANSS-SIBType systemInfoType15-1bis : NULL,
+                schedulingInfo {
+                  scheduling {
+                    segCount 6,
+                    sib-Pos rep4 : 0,
+                    sib-PosOffsetInfo {
+                      so24
+                    }
+                  }
+                },
+                valueTagInfo sIBOccurrenceIdentityAndValueTag : {
+                  sibOccurIdentity 11,
+                  sibOccurValueTag 15
+                }
+              },
+              {
+                extensionGANSS-SIBType systemInfoType15-1bis : NULL,
+                schedulingInfo {
+                  scheduling {
+                    segCount 1,
+                    sib-Pos rep4 : 0,
+                    sib-PosOffsetInfo {
+                      so24,
+                      so12,
+                      so2,
+                      so32,
+                      so16,
+                      so4,
+                      so30,
+                      so8
+                    }
+                  }
+                },
+                valueTagInfo sIBOccurrenceIdentityAndValueTag : {
+                  sibOccurIdentity 5,
+                  sibOccurValueTag 7
+                }
+              },
+              {
+                extensionGANSS-SIBType systemInfoType15-1bis : NULL,
+                schedulingInfo {
+                  scheduling {
+                    segCount 16,
+                    sib-Pos rep4 : 0,
+                    sib-PosOffsetInfo {
+                      so24,
+                      so12,
+                      so2,
+                      so32
+                    }
+                  }
+                },
+                valueTagInfo sIBOccurrenceIdentityAndValueTag : {
+                  sibOccurIdentity 0,
+                  sibOccurValueTag 1
+                }
+              },
+              {
+                extensionGANSS-SIBType systemInfoType15-1bis : NULL,
+                schedulingInfo {
+                  scheduling {
+                    segCount 8,
+                    sib-Pos rep4 : 1,
+                    sib-PosOffsetInfo {
+                      so24,
+                      so12
+                    }
+                  }
+                },
+                valueTagInfo sIBOccurrenceIdentityAndValueTag : {
+                  sibOccurIdentity 15,
+                  sibOccurValueTag 14
+                }
+              },
+              {
+                extensionGANSS-SIBType systemInfoType15-1bis : NULL,
+                schedulingInfo {
+                  scheduling {
+                    segCount 2,
+                    sib-Pos rep4 : 0,
+                    sib-PosOffsetInfo {
+                      so24,
+                      so12,
+                      so2,
+                      so32,
+                      so16,
+                      so4,
+                      so30
+                    }
+                  }
+                },
+                valueTagInfo sIBOccurrenceIdentityAndValueTag : {
+                  sibOccurIdentity 7,
+                  sibOccurValueTag 3
+                }
+              },
+              {
+                extensionGANSS-SIBType systemInfoType15-1bis : NULL,
+                schedulingInfo {
+                  scheduling {
+                    segCount 15,
+                    sib-Pos rep4 : 1,
+                    sib-PosOffsetInfo {
+                      so24,
+                      so12
+                    }
+                  }
+                },
+                valueTagInfo sIBOccurrenceIdentityAndValueTag : {
+                  sibOccurIdentity 1,
+                  sibOccurValueTag 11
+                }
+              }
+            }
+          }
+        }
+      },
+      vc50NonCriticalExtensions {
+        sysInfoTypeSB1-vc50ext {
+          sib-ReferenceList {
+            {
+              sibSb-Type sysInfoType3 : 0
+            },
+            {
+              sibSb-Type sysInfoType3 : 2
+            }
+          },
+          extSIBTypeInfoSchedulingInfo-List {
+            {
+              extensionSIB-Type3 systemInfoType11ter : NULL,
+              schedulingInfo scheduling : {
+                segCount 6,
+                sib-Pos rep4 : 0,
+                sib-PosOffsetInfo {
+                  {
+                    sibOFF so12
+                  },
+                  {
+                    sibOFF so2
+                  },
+                  {
+                    sibOFF so32
+                  },
+                  {
+                    sibOFF so16
+                  }
+                }
+              },
+              valueTagInfo cellValueTag : 2
+            },
+            {
+              extensionSIB-Type3 systemInfoType11ter : NULL,
+              schedulingInfo scheduling : {
+                segCount 1,
+                sib-Pos rep4 : 1,
+                sib-PosOffsetInfo {
+                  {
+                    sibOFF so12
+                  },
+                  {
+                    sibOFF so2
+                  }
+                }
+              },
+              valueTagInfo cellValueTag : 15
+            },
+            {
+              extensionSIB-Type3 systemInfoType11ter : NULL,
+              schedulingInfo scheduling : {
+                segCount 16,
+                sib-Pos rep4 : 0,
+                sib-PosOffsetInfo {
+                  {
+                    sibOFF so12
+                  },
+                  {
+                    sibOFF so2
+                  },
+                  {
+                    sibOFF so32
+                  },
+                  {
+                    sibOFF so16
+                  },
+                  {
+                    sibOFF so4
+                  },
+                  {
+                    sibOFF so30
+                  },
+                  {
+                    sibOFF so8
+                  }
+                }
+              },
+              valueTagInfo cellValueTag : 4
+            }
+          }
+        },
+        nonCriticalExtensions { }
+      }
+    }
+  }
+}

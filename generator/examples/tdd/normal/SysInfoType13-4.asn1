@@ -1,0 +1,9 @@
+-- UMTS RRC Codec: SysInfoType13-4; normal; tdd.
+-- R19 ASN.1 checked; UPER compared with PyCrate and asn1c.
+-- Extreme means populated selected branches, mixed scalar boundaries, lists up to 8.
+-- Fixed-size/minimum-size vectors retain their required length. CHOICE alternatives are exclusive.
+-- RRC setup recipes have at most 4 SRBs/DCHs; TFCS combinations may require 16 entries.
+-- Examples are codec/lab inputs; UE/PHY interoperability is not asserted.
+message InformationElements.SysInfoType13-4 ::= {
+  ansi-41-GlobalServiceRedirectInfo '0'B
+}

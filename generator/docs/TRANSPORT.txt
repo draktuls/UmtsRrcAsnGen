@@ -1,0 +1,86 @@
+Logical channel / transport format consistency - UMTS RRC Codec 1.7.0
+
+Both the old setup and normal FDD SIB5 had a configuration error. The ASN.1
+was encodable and both UPER implementations agreed; the combinations violated
+procedure rules in TS 25.331 sections 8.6.4.8 and 8.6.5.1. Schema/byte equality
+alone cannot validate these relationships. SIB7 has no logical-channel list.
+
+Corrected authored recipes
+
+    Setup UL RB mapping rlc-SizeList             configured : NULL
+    Setup DCH TFS logicalChannelList             allSizes : NULL
+    SIB5/6 RACH TFS logicalChannelList            configured : NULL
+    SIB5/6 downlink FACH/PCH logicalChannelList    allSizes : NULL
+
+The setup correction applies to all minimal/normal/extreme FDD/TDD recipes,
+their mixed counterparts, CCCH containers and add-srb output. The shared
+data-bearer helper now also uses configured RLC size lists, consistent with the
+authored DCH TFS. RadioBearerSetup can depend on a TFS already stored in the
+UE; that dependency is reported rather than guessed by the tool.
+
+SIB5 and SIB6 example generation applies the common-channel rules, including
+nested extension TFSs. Fields absent from a codec example are not invented.
+The other cell/resource/capability rules still require the deployment context.
+
+Why allSizes / allSizes was invalid
+
+There are two complementary places to specify the association:
+
+    The RB's rlc-SizeList can identify applicable RLC sizes; then the TFS
+    logicalChannelList must select configured.
+
+    Alternatively, the TFS can identify applicable logical channels, using
+    allSizes or an explicit logical list; then the RB's size list selects
+    configured. The new setup recipes use this alternative.
+
+allSizes / allSizes is not a way to request an unrestricted configuration.
+configured / configured also leaves the association unresolved and is invalid.
+Changing just the UL RB rlc-SizeList to configured repairs the authored setup;
+leave its DCH logicalChannelList as allSizes. Do not globally replace allSizes
+in every ASN.1 field: RACH and downlink broadcast TFSs have different rules.
+
+Validation
+
+encode, validate and add-srb run the local cross-field checks. CCCH generation
+checks its final payload/container after identity and timing edits. SIB5/SIB6
+BCCH inputs are decoded and checked for ASN.1, binary and hex input, including
+when --bits or sidecar JSON metadata is present. Invalid inputs fail before
+output folders/files are created, and existing output files are preserved.
+
+The checks include all/all and configured/configured conflicts, mixed TFS list
+modes, missing explicit RB/logical references, out-of-range RLC size indices,
+and missing initial DCH references. Only associations present in the supplied
+message can be checked; stored/broadcast TFS dependencies are reported.
+
+Encoding and downlink JSON include transport_config_audit. TRANSPORT-AUDIT.json records all
+affected catalog examples and reproduces rejection of both old mistakes.
+debug/tests/test_transport.py and the frozen-executable verifier cover negative cases.
+
+decode and downlink-unwrap still permit inspection/extraction of invalid
+captures. There is no CLI option that disables generation validation. Internal
+codec-only regression fixtures retain their original historical bytes.
+The low-level Python wrap_block API is an opaque bit-framing primitive; the
+CLI's load_block path performs the SIB semantic check before framing.
+
+Migrating edited files / applying on a live cell
+
+For an older setup, change each applicable UL RB mapping to:
+
+    rlc-SizeList configured : NULL
+
+For the RACH TFS in an older SIB5, change each dynamic entry to:
+
+    logicalChannelList configured : NULL
+
+Retain allSizes in FACH/PCH TFSs. Run generator.exe validate on each edited file,
+then encode/wrap with the actual UE identities and radio-resource values.
+
+The normal FDD SIB5 remains 398 bits and still needs two BCCH messages. The
+packaged FDD SIB5 reference value tag and parent MIB tag advance from 1 to 2.
+Rebroadcast the matching updated MIB/SBs and SIB5 buffers. For your live cell,
+manage value tags/modification timing or force fresh system-information
+acquisition; changing bytes alone does not clear the UE's broadcast cache.
+The tool does not manage a running RNC's system-information update procedure.
+
+Reference: TS 25.331 V3.21.0 Release 1999, 8.6.4.8 and 8.6.5.1.
+https://www.etsi.org/deliver/etsi_ts/125300_125399/125331/03.21.00_60/ts_125331v032100p.pdf

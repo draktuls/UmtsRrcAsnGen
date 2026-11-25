@@ -1,0 +1,141 @@
+SRNC, RNTIs and RRC transaction identifiers - UMTS RRC Codec 1.7.0
+
+Quick start for SRNC=1, S-RNTI=1 and transaction ID=0
+
+From the generator directory, if the allocated C-RNTI is also 1:
+
+    .\ccch_wrapper.exe examples\fdd\normal\RRCConnectionSetup.asn1 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --out-dir output-ccch-ids
+
+Append --imsi with the actual initial identity from the UE's connection request
+if the template's IMSI differs. All overrides can be combined. FDD, TDD and
+mixed R3 setup examples accept the same options. Use --rrc-release r19 with the HSPA setup.
+
+For raw RRCConnectionSetup output instead of a complete CCCH container:
+
+    .\generator.exe encode examples\fdd\normal\RRCConnectionSetup.asn1 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --out-dir output-setup-ids
+
+The resulting setup contains:
+
+    rrc-TransactionIdentifier 0,
+    new-U-RNTI {
+        srnc-Identity '001'H,
+        s-RNTI '00001'H
+    },
+    new-c-RNTI '0001'H
+
+IMSI, SRNC/S-RNTI, C-RNTI and the transaction ID are independent fields.
+Changing any one of them does not infer the others or edit the source file.
+
+Options
+
+    --srnc-identity / --srnc-id    12 bits: 0..4095
+    --s-rnti                     20 bits: 0..1048575
+    --u-rnti                     32 bits: 0..4294967295
+    --c-rnti                     16 bits: 0..65535
+    --address-u-rnti             32 bits: 0..4294967295
+    --transaction-id / --rrc-transaction-id
+                                  2 bits: 0..3
+
+All numeric arguments accept decimal or 0x-prefixed hexadecimal. Leading zeros
+in decimal numbers remain decimal, so 0001 means 1. Values outside their bit
+widths are rejected; they are never truncated or masked into range. A value of
+zero is encodable, although an RNC may reserve it as an unallocated sentinel.
+
+Use the same flags with generator.exe encode, generator.exe ccch / dcch, the
+standalone ccch_wrapper.exe / dcch_wrapper.exe, and generator.exe add-srb. The
+original asn1_value.exe encode C frontend accepts them too. A particular flag
+requires a matching field in the selected message; it is not silently ignored.
+
+New allocations versus current addressing
+
+--srnc-identity and --s-rnti update new-U-RNTI. Either component can be changed
+individually if new-U-RNTI is already present; the other component is preserved.
+If optional new-U-RNTI is absent, supply both components or a complete --u-rnti
+so no unspecified half has to be invented.
+
+U-RNTI = (SRNC identity << 20) | S-RNTI
+
+For SRNC=1 and S-RNTI=1, U-RNTI is 0x00100001 (decimal 1048577), not integer 1.
+The equivalent command is:
+
+    .\ccch_wrapper.exe examples\fdd\normal\RRCConnectionSetup.asn1 --u-rnti 0x00100001 --c-rnti 1 --transaction-id 0 --out-dir output-combined-id
+
+Do not supply --u-rnti together with --srnc-identity/--s-rnti. This combination
+is rejected rather than resolving conflicting values implicitly.
+
+--c-rnti sets new-c-RNTI (spelled new-C-RNTI in some messages such as
+RadioBearerSetup). It adds that optional leaf field if its containing sequence
+exists. It does not change H-RNTI/E-RNTI or other physical-channel identifiers.
+
+CellUpdateConfirm, URAUpdateConfirm and CCCH RRCConnectionRelease can carry a
+current u-RNTI that addresses the existing UE. Set that with --address-u-rnti.
+The newly allocated U-RNTI and the addressing U-RNTI are kept separate. For
+example, on a CellUpdateConfirm payload, --address-u-rnti 0x00100001 identifies
+the old UE context while --u-rnti 0x00200003 assigns SRNC=2, S-RNTI=3. Allocation
+options never overwrite the current addressing field automatically.
+
+The tool visits only the selected release/CHOICE path. It does not select a
+different release or create absent extension parents. Ambiguous multiple target
+fields are rejected. Transaction ID=0 is applied explicitly; it is not treated
+as an omitted argument.
+
+Input forms, metadata and verification
+
+ASN.1, raw UPER and hex payload inputs to the wrappers accept these overrides.
+--bits describes the original input length. Adding an optional C-RNTI can change
+the encoded length; payload and outer-container bit counts are recalculated.
+An existing ASN.1 DL-CCCH-Message can be edited with generator.exe encode using
+the same flags. All raw/hex/C/Python representations describe the updated PDU.
+
+JSON output includes:
+    rnti_overrides       Requested numeric values
+    rnti_values          Actual assigned components/composite IDs
+    rnti_fields          ASN.1 paths that were modified
+    transaction_id       Applied RRC transaction identifier
+    transaction_id_fields
+                         Its modified ASN.1 path
+
+Wrapper metadata retains source_payload_hex/source_payload_bits for the input
+and payload_hex/payload_bits for the modified payload. Unwrap recovers the
+modified payload. Both UPER encoders compare the complete updated message.
+
+Inspect the ASN.1 container or decode the bytes after generating it:
+
+    .\generator.exe decode output-ccch-ids\DL-CCCH-Message.bin --type DL-CCCH-Message
+    .\generator.exe downlink-unwrap output-ccch-ids\DL-CCCH-Message.bin --channel ccch --out-dir recovered-ids
+
+Investigating a UE rejection
+
+The shipped normal setup already uses SRNC=1 and S-RNTI=1. Its C-RNTI is the
+now 1 and its RRC transaction ID is 0. Supplying SRNC=1/S-RNTI=1
+alone therefore leaves those two values unchanged. Explicit transaction ID=0
+and the actual allocated C-RNTI can be set with the quick-start command above.
+
+In OpenBTS-UMTS-Reloaded, src/ran/l3/rrc/URRC.h, Rrc::newRNTI() allocates the
+same UE number for C-RNTI and the S-RNTI portion of U-RNTI. It obtains SRNC from
+UMTS.SRNC_ID. If that code allocated S-RNTI=1, C-RNTI is normally 1 too. Check
+the live UE context rather than assuming an arbitrary replacement is valid.
+
+The encoder does not create/update an OpenBTS UE context or outstanding RRC
+transaction. The RNC must recognize the assigned identifiers and transaction
+when the UE replies. The initial UE identity must match RRCConnectionRequest;
+--imsi explicitly selects IMSI, so retain a requested temporary identity where
+that was the UE's initial identity choice.
+
+Also inspect the actual broadcast PLMN and SIB3 cellIdentity. OpenBTS broadcasts
+UMTS.Identity.CI as a 28-bit cell identity, separately from UMTS.SRNC_ID. These
+identities and any serving/drift-RNC configuration need to be coherent with the
+network. RNTI overrides do not modify MIB/SIB values, MAC addressing, scrambling
+codes, PHY allocations, RLC setup or security state.
+
+An unspecified "rejected" result does not prove an SRNC/RNTI mismatch. Matching
+PyCrate/asn1c bytes confirms serialization, not successful UE interoperability.
+An exact cause/diagnostic or decoded request/setup exchange is needed to identify
+the remaining failure if using the actual network/context values does not help.
+
+References
+
+Supplied TS 25.331 V19.0.1 ASN.1: U-RNTI, SRNC-Identity, S-RNTI, C-RNTI,
+RRC-TransactionIdentifier and the selected message definitions.
+TS 25.401 section 6.1.7 describes U-RNTI/S-RNTI/C-RNTI and allocation scope:
+https://www.etsi.org/deliver/etsi_ts/125400_125499/125401/12.00.00_60/ts_125401v120000p.pdf

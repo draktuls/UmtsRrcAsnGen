@@ -1,0 +1,955 @@
+-- UMTS RRC Codec: SysInfoType8; extreme; tdd.
+-- R19 ASN.1 checked; UPER compared with PyCrate and asn1c.
+-- Extreme means populated selected branches, mixed scalar boundaries, lists up to 8.
+-- Fixed-size/minimum-size vectors retain their required length. CHOICE alternatives are exclusive.
+-- RRC setup recipes have at most 4 SRBs/DCHs; TFCS combinations may require 16 entries.
+-- Examples are codec/lab inputs; UE/PHY interoperability is not asserted.
+-- Legacy payload: R19 scheduling dummy alternatives must not be transmitted.
+message InformationElements.SysInfoType8 ::= {
+  dummy1 {
+    initialPriorityDelayList {
+      27,
+      7
+    },
+    backoffControlParams {
+      n-AP-RetransMax 48,
+      n-AccessFails 64,
+      nf-BO-NoAICH 31,
+      ns-BO-Busy 62,
+      nf-BO-AllBusy 30,
+      nf-BO-Mismatch 42,
+      t-CPCH ct0
+    },
+    powerControlAlgorithm algorithm1 : 0,
+    dl-DPCCH-BER 31
+  },
+  dummy2 {
+    {
+      cpch-SetID 8,
+      transportFormatSet dedicatedTransChTFS : {
+        tti tti10 : {
+          {
+            rlc-Size bitMode : sizeType2 : {
+              part1 7,
+              part2 3
+            },
+            numberOfTbSizeList {
+              small : 9,
+              small : 3,
+              small : 16,
+              small : 5,
+              small : 13,
+              small : 7,
+              small : 2
+            },
+            logicalChannelList explicitList : {
+              {
+                rb-Identity 11,
+                logChOfRb 0
+              },
+              {
+                rb-Identity 1,
+                logChOfRb 0
+              },
+              {
+                rb-Identity 32,
+                logChOfRb 0
+              },
+              {
+                rb-Identity 16,
+                logChOfRb 1
+              }
+            }
+          },
+          {
+            rlc-Size bitMode : sizeType2 : {
+              part1 1,
+              part2 1
+            },
+            numberOfTbSizeList {
+              small : 9,
+              small : 3
+            },
+            logicalChannelList explicitList : {
+              {
+                rb-Identity 11,
+                logChOfRb 0
+              },
+              {
+                rb-Identity 1,
+                logChOfRb 0
+              }
+            }
+          },
+          {
+            rlc-Size bitMode : sizeType2 : {
+              part1 14,
+              part2 7
+            },
+            numberOfTbSizeList {
+              small : 9,
+              small : 3,
+              small : 16,
+              small : 5,
+              small : 13,
+              small : 7
+            },
+            logicalChannelList explicitList : {
+              {
+                rb-Identity 11,
+                logChOfRb 0
+              },
+              {
+                rb-Identity 1,
+                logChOfRb 0
+              },
+              {
+                rb-Identity 32,
+                logChOfRb 0
+              },
+              {
+                rb-Identity 16,
+                logChOfRb 1
+              },
+              {
+                rb-Identity 2,
+                logChOfRb 0
+              },
+              {
+                rb-Identity 31,
+                logChOfRb 1
+              },
+              {
+                rb-Identity 8,
+                logChOfRb 0
+              }
+            }
+          },
+          {
+            rlc-Size bitMode : sizeType2 : {
+              part1 3,
+              part2 4
+            },
+            numberOfTbSizeList {
+              small : 9,
+              small : 3,
+              small : 16
+            },
+            logicalChannelList explicitList : {
+              {
+                rb-Identity 11,
+                logChOfRb 0
+              },
+              {
+                rb-Identity 1,
+                logChOfRb 0
+              }
+            }
+          }
+        },
+        semistaticTF-Information {
+          channelCodingType convolutional : half,
+          rateMatchingAttribute 192,
+          crc-Size crc8
+        }
+      },
+      tfcs normalTFCI-Signalling : complete : {
+        ctfcSize ctfc2Bit : {
+          {
+            ctfc2 3,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo tdd : NULL,
+                gainFactorBetaD 0,
+                referenceTFC-ID 1
+              },
+              powerOffsetPp-m 0
+            }
+          }
+        }
+      },
+      ap-PreambleScramblingCode 39,
+      ap-AICH-ChannelisationCode 0,
+      cd-PreambleScramblingCode 1,
+      cd-CA-ICH-ChannelisationCode 127,
+      cd-AccessSlotSubchannelList {
+        0,
+        11,
+        5,
+        1,
+        10,
+        2,
+        8,
+        3
+      },
+      cd-SignatureCodeList {
+        0,
+        15,
+        7,
+        1,
+        14,
+        3,
+        11
+      },
+      deltaPp-m 0,
+      ul-DPCCH-SlotFormat slf0,
+      n-StartMessage 2,
+      n-EOT 7,
+      channelAssignmentActive isActive : {
+        {
+          minimumSpreadingFactor sf32,
+          nf-Max 2,
+          maxAvailablePCPCH-Number 63,
+          availableAP-Signature-VCAMList {
+            {
+              ap-Signature 7,
+              availableAP-SubchannelList {
+                2,
+                8
+              }
+            }
+          }
+        },
+        {
+          minimumSpreadingFactor sf8,
+          nf-Max 63,
+          maxAvailablePCPCH-Number 16,
+          availableAP-Signature-VCAMList {
+            {
+              ap-Signature 7,
+              availableAP-SubchannelList {
+                2,
+                8
+              }
+            },
+            {
+              ap-Signature 1,
+              availableAP-SubchannelList {
+                2,
+                8,
+                3,
+                0,
+                11,
+                5,
+                1
+              }
+            },
+            {
+              ap-Signature 14,
+              availableAP-SubchannelList {
+                2,
+                8
+              }
+            },
+            {
+              ap-Signature 3,
+              availableAP-SubchannelList {
+                2,
+                8,
+                3,
+                0,
+                11,
+                5
+              }
+            },
+            {
+              ap-Signature 11,
+              availableAP-SubchannelList {
+                2,
+                8,
+                3
+              }
+            },
+            {
+              ap-Signature 5,
+              availableAP-SubchannelList {
+                2
+              }
+            },
+            {
+              ap-Signature 0,
+              availableAP-SubchannelList {
+                2,
+                8,
+                3,
+                0,
+                11,
+                5,
+                1,
+                10
+              }
+            },
+            {
+              ap-Signature 15,
+              availableAP-SubchannelList {
+                2,
+                8,
+                3,
+                0
+              }
+            }
+          }
+        }
+      },
+      cpch-StatusIndicationMode pa-mode,
+      pcpch-ChannelInfoList {
+        {
+          pcpch-UL-ScramblingCode 79,
+          pcpch-DL-ChannelisationCode 0,
+          pcpch-DL-ScramblingCode 1,
+          pcp-Length as0,
+          ucsm-Info {
+            minimumSpreadingFactor sf8,
+            nf-Max 22,
+            channelReqParamsForUCSM {
+              availableAP-SignatureList {
+                15,
+                7,
+                1,
+                14
+              },
+              availableAP-SubchannelList {
+                3,
+                0
+              }
+            }
+          }
+        },
+        {
+          pcpch-UL-ScramblingCode 39,
+          pcpch-DL-ChannelisationCode 511,
+          pcpch-DL-ScramblingCode 15,
+          pcp-Length as8,
+          ucsm-Info {
+            minimumSpreadingFactor sf64,
+            nf-Max 1,
+            channelReqParamsForUCSM {
+              availableAP-SignatureList {
+                15,
+                7
+              },
+              availableAP-SubchannelList {
+                3,
+                0,
+                11,
+                5,
+                1,
+                10,
+                2
+              }
+            }
+          }
+        },
+        {
+          pcpch-UL-ScramblingCode 1,
+          pcpch-DL-ChannelisationCode 255,
+          pcpch-DL-ScramblingCode 8,
+          pcp-Length as0,
+          ucsm-Info {
+            minimumSpreadingFactor sf16,
+            nf-Max 64,
+            channelReqParamsForUCSM {
+              availableAP-SignatureList {
+                15,
+                7,
+                1,
+                14,
+                3,
+                11,
+                5
+              },
+              availableAP-SubchannelList {
+                3,
+                0
+              }
+            }
+          }
+        },
+        {
+          pcpch-UL-ScramblingCode 78,
+          pcpch-DL-ChannelisationCode 1,
+          pcpch-DL-ScramblingCode 2,
+          pcp-Length as8,
+          ucsm-Info {
+            minimumSpreadingFactor sf4,
+            nf-Max 32,
+            channelReqParamsForUCSM {
+              availableAP-SignatureList {
+                15,
+                7
+              },
+              availableAP-SubchannelList {
+                3,
+                0,
+                11,
+                5,
+                1,
+                10
+              }
+            }
+          }
+        },
+        {
+          pcpch-UL-ScramblingCode 19,
+          pcpch-DL-ChannelisationCode 510,
+          pcpch-DL-ScramblingCode 14,
+          pcp-Length as0,
+          ucsm-Info {
+            minimumSpreadingFactor sf256,
+            nf-Max 2,
+            channelReqParamsForUCSM {
+              availableAP-SignatureList {
+                15,
+                7,
+                1,
+                14,
+                3,
+                11
+              },
+              availableAP-SubchannelList {
+                3,
+                0,
+                11
+              }
+            }
+          }
+        },
+        {
+          pcpch-UL-ScramblingCode 59,
+          pcpch-DL-ChannelisationCode 127,
+          pcpch-DL-ScramblingCode 4,
+          pcp-Length as0,
+          ucsm-Info {
+            minimumSpreadingFactor sf32,
+            nf-Max 63,
+            channelReqParamsForUCSM {
+              availableAP-SignatureList {
+                15,
+                7,
+                1
+              },
+              availableAP-SubchannelList {
+                3
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      cpch-SetID 2,
+      transportFormatSet dedicatedTransChTFS : {
+        tti tti10 : {
+          {
+            rlc-Size bitMode : sizeType2 : {
+              part1 7,
+              part2 3
+            },
+            numberOfTbSizeList {
+              small : 9,
+              small : 3,
+              small : 16,
+              small : 5,
+              small : 13,
+              small : 7,
+              small : 2
+            },
+            logicalChannelList explicitList : {
+              {
+                rb-Identity 11,
+                logChOfRb 0
+              },
+              {
+                rb-Identity 1,
+                logChOfRb 0
+              },
+              {
+                rb-Identity 32,
+                logChOfRb 0
+              },
+              {
+                rb-Identity 16,
+                logChOfRb 1
+              }
+            }
+          },
+          {
+            rlc-Size bitMode : sizeType2 : {
+              part1 1,
+              part2 1
+            },
+            numberOfTbSizeList {
+              small : 9,
+              small : 3
+            },
+            logicalChannelList explicitList : {
+              {
+                rb-Identity 11,
+                logChOfRb 0
+              },
+              {
+                rb-Identity 1,
+                logChOfRb 0
+              }
+            }
+          }
+        },
+        semistaticTF-Information {
+          channelCodingType convolutional : half,
+          rateMatchingAttribute 86,
+          crc-Size crc0
+        }
+      },
+      tfcs normalTFCI-Signalling : complete : {
+        ctfcSize ctfc2Bit : {
+          {
+            ctfc2 3,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo tdd : NULL,
+                gainFactorBetaD 0,
+                referenceTFC-ID 1
+              },
+              powerOffsetPp-m 0
+            }
+          },
+          {
+            ctfc2 1,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo tdd : NULL,
+                gainFactorBetaD 15,
+                referenceTFC-ID 0
+              },
+              powerOffsetPp-m -5
+            }
+          },
+          {
+            ctfc2 1,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo tdd : NULL,
+                gainFactorBetaD 7,
+                referenceTFC-ID 3
+              },
+              powerOffsetPp-m 10
+            }
+          },
+          {
+            ctfc2 2,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo tdd : NULL,
+                gainFactorBetaD 1,
+                referenceTFC-ID 1
+              },
+              powerOffsetPp-m 2
+            }
+          },
+          {
+            ctfc2 0,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo tdd : NULL,
+                gainFactorBetaD 14,
+                referenceTFC-ID 1
+              },
+              powerOffsetPp-m -4
+            }
+          },
+          {
+            ctfc2 2,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo tdd : NULL,
+                gainFactorBetaD 3,
+                referenceTFC-ID 2
+              },
+              powerOffsetPp-m 9
+            }
+          },
+          {
+            ctfc2 1,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo tdd : NULL,
+                gainFactorBetaD 11,
+                referenceTFC-ID 0
+              },
+              powerOffsetPp-m -2
+            }
+          },
+          {
+            ctfc2 0,
+            powerOffsetInformation {
+              gainFactorInformation signalledGainFactors : {
+                modeSpecificInfo tdd : NULL,
+                gainFactorBetaD 5,
+                referenceTFC-ID 2
+              },
+              powerOffsetPp-m 6
+            }
+          }
+        }
+      },
+      ap-PreambleScramblingCode 1,
+      ap-AICH-ChannelisationCode 255,
+      cd-PreambleScramblingCode 78,
+      cd-CA-ICH-ChannelisationCode 1,
+      cd-AccessSlotSubchannelList {
+        0,
+        11,
+        5,
+        1
+      },
+      cd-SignatureCodeList {
+        0,
+        15
+      },
+      deltaPp-m -9,
+      ul-DPCCH-SlotFormat slf0,
+      n-StartMessage 6,
+      n-EOT 3,
+      channelAssignmentActive isActive : {
+        {
+          minimumSpreadingFactor sf32,
+          nf-Max 2,
+          maxAvailablePCPCH-Number 63,
+          availableAP-Signature-VCAMList {
+            {
+              ap-Signature 7,
+              availableAP-SubchannelList {
+                2,
+                8
+              }
+            }
+          }
+        },
+        {
+          minimumSpreadingFactor sf8,
+          nf-Max 63,
+          maxAvailablePCPCH-Number 16,
+          availableAP-Signature-VCAMList {
+            {
+              ap-Signature 7,
+              availableAP-SubchannelList {
+                2,
+                8
+              }
+            },
+            {
+              ap-Signature 1,
+              availableAP-SubchannelList {
+                2,
+                8,
+                3,
+                0,
+                11,
+                5,
+                1
+              }
+            },
+            {
+              ap-Signature 14,
+              availableAP-SubchannelList {
+                2,
+                8
+              }
+            },
+            {
+              ap-Signature 3,
+              availableAP-SubchannelList {
+                2,
+                8,
+                3,
+                0,
+                11,
+                5
+              }
+            },
+            {
+              ap-Signature 11,
+              availableAP-SubchannelList {
+                2,
+                8,
+                3
+              }
+            },
+            {
+              ap-Signature 5,
+              availableAP-SubchannelList {
+                2
+              }
+            },
+            {
+              ap-Signature 0,
+              availableAP-SubchannelList {
+                2,
+                8,
+                3,
+                0,
+                11,
+                5,
+                1,
+                10
+              }
+            },
+            {
+              ap-Signature 15,
+              availableAP-SubchannelList {
+                2,
+                8,
+                3,
+                0
+              }
+            }
+          }
+        },
+        {
+          minimumSpreadingFactor sf128,
+          nf-Max 16,
+          maxAvailablePCPCH-Number 48,
+          availableAP-Signature-VCAMList {
+            {
+              ap-Signature 7,
+              availableAP-SubchannelList {
+                2,
+                8
+              }
+            },
+            {
+              ap-Signature 1,
+              availableAP-SubchannelList {
+                2,
+                8,
+                3,
+                0,
+                11,
+                5,
+                1
+              }
+            },
+            {
+              ap-Signature 14,
+              availableAP-SubchannelList {
+                2,
+                8
+              }
+            },
+            {
+              ap-Signature 3,
+              availableAP-SubchannelList {
+                2,
+                8,
+                3,
+                0,
+                11,
+                5
+              }
+            }
+          }
+        },
+        {
+          minimumSpreadingFactor sf8,
+          nf-Max 48,
+          maxAvailablePCPCH-Number 22,
+          availableAP-Signature-VCAMList {
+            {
+              ap-Signature 7,
+              availableAP-SubchannelList {
+                2,
+                8
+              }
+            },
+            {
+              ap-Signature 1,
+              availableAP-SubchannelList {
+                2,
+                8,
+                3,
+                0,
+                11,
+                5,
+                1
+              }
+            }
+          }
+        },
+        {
+          minimumSpreadingFactor sf64,
+          nf-Max 22,
+          maxAvailablePCPCH-Number 1,
+          availableAP-Signature-VCAMList {
+            {
+              ap-Signature 7,
+              availableAP-SubchannelList {
+                2,
+                8
+              }
+            },
+            {
+              ap-Signature 1,
+              availableAP-SubchannelList {
+                2,
+                8,
+                3,
+                0,
+                11,
+                5,
+                1
+              }
+            },
+            {
+              ap-Signature 14,
+              availableAP-SubchannelList {
+                2,
+                8
+              }
+            },
+            {
+              ap-Signature 3,
+              availableAP-SubchannelList {
+                2,
+                8,
+                3,
+                0,
+                11,
+                5
+              }
+            },
+            {
+              ap-Signature 11,
+              availableAP-SubchannelList {
+                2,
+                8,
+                3
+              }
+            },
+            {
+              ap-Signature 5,
+              availableAP-SubchannelList {
+                2
+              }
+            },
+            {
+              ap-Signature 0,
+              availableAP-SubchannelList {
+                2,
+                8,
+                3,
+                0,
+                11,
+                5,
+                1,
+                10
+              }
+            }
+          }
+        },
+        {
+          minimumSpreadingFactor sf16,
+          nf-Max 1,
+          maxAvailablePCPCH-Number 64,
+          availableAP-Signature-VCAMList {
+            {
+              ap-Signature 7,
+              availableAP-SubchannelList {
+                2,
+                8
+              }
+            },
+            {
+              ap-Signature 1,
+              availableAP-SubchannelList {
+                2,
+                8,
+                3,
+                0,
+                11,
+                5,
+                1
+              }
+            }
+          }
+        }
+      },
+      cpch-StatusIndicationMode pamsf-mode,
+      pcpch-ChannelInfoList {
+        {
+          pcpch-UL-ScramblingCode 79,
+          pcpch-DL-ChannelisationCode 0,
+          pcpch-DL-ScramblingCode 1,
+          pcp-Length as0,
+          ucsm-Info {
+            minimumSpreadingFactor sf8,
+            nf-Max 22,
+            channelReqParamsForUCSM {
+              availableAP-SignatureList {
+                15,
+                7,
+                1,
+                14
+              },
+              availableAP-SubchannelList {
+                3,
+                0
+              }
+            }
+          }
+        },
+        {
+          pcpch-UL-ScramblingCode 39,
+          pcpch-DL-ChannelisationCode 511,
+          pcpch-DL-ScramblingCode 15,
+          pcp-Length as8,
+          ucsm-Info {
+            minimumSpreadingFactor sf64,
+            nf-Max 1,
+            channelReqParamsForUCSM {
+              availableAP-SignatureList {
+                15,
+                7
+              },
+              availableAP-SubchannelList {
+                3,
+                0,
+                11,
+                5,
+                1,
+                10,
+                2
+              }
+            }
+          }
+        },
+        {
+          pcpch-UL-ScramblingCode 1,
+          pcpch-DL-ChannelisationCode 255,
+          pcpch-DL-ScramblingCode 8,
+          pcp-Length as0,
+          ucsm-Info {
+            minimumSpreadingFactor sf16,
+            nf-Max 64,
+            channelReqParamsForUCSM {
+              availableAP-SignatureList {
+                15,
+                7,
+                1,
+                14,
+                3,
+                11,
+                5
+              },
+              availableAP-SubchannelList {
+                3,
+                0
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  dummy3 -7,
+  nonCriticalExtensions { }
+}

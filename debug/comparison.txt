@@ -1,0 +1,87 @@
+SIB5 native frontends and differential comparison
+
+Run the commands below from the source project root. See docs/build.md for
+prerequisites and the full release build, or README.md for portable installation.
+
+ASN.1 TEXT -> UPER BYTES
+
+The codecs-only build places the message-value converter at build/ninja/asn1_value.exe.
+It accepts one ASN.1 value in the compiled R19 schema. For example:
+    blocks NumberOfTransportBlocks ::= large : 512
+
+Encode the editable SIB5 example and require matching PyCrate/asn1c output:
+    .\build\ninja\asn1_value.exe encode .\docs\examples\sib5.asn1 -o .\debug\results\sib5-from-text.uper --engine compare
+
+Decode the bytes back to an ASN.1 value:
+    .\build\ninja\asn1_value.exe decode .\debug\results\sib5-from-text.uper --type SysInfoType5 -o .\debug\results\sib5-roundtrip.asn1
+
+For a file containing only { ... }, select its type explicitly:
+    .\build\ninja\asn1_value.exe encode input.asn1 --type SysInfoType5 -o output.uper
+
+--engine pycrate (default) supports concrete types in the complete R19 schema.
+--engine asn1c uses PyCrate to parse the text, transfers the value via BER/CER,
+and uses the C asn1c runtime to encode UPER. --engine compare requires both
+UPER encodings to agree before writing output. The C bridge supports its ten
+original transport/SIB5 types plus the generated message catalog, including
+the shipped examples and all active downlink payload types.
+
+The input is message value notation, rather than an ASN.1 schema definition.
+A normal value assignment, a type-labeled dump (SysInfoType5 ::= {...}), or
+a bare value with --type is accepted. --module selects an ASN.1 module when
+needed. Constraints and complete input consumption are checked. Encoding prints
+JSON containing meaningful bit length, octet padding, byte count and hex.
+
+The native frontend invokes Python, found by CMake at build time; SIB5_PYTHON
+can override that executable. Direct Python usage is also available:
+    python .\src\asn1_value.py --help
+
+The reverse converter accepts raw UPER bytes, checks trailing data and requires
+zero padding/canonical re-encoding. It does not process BCCH framing.
+
+BUILD AND ORIGINAL COMPARISON
+
+Run from PowerShell:
+    .\debug\scripts\run.ps1
+
+Optional interpreter/source overrides:
+    .\debug\scripts\run.ps1 -Python C:\path\to\python.exe -Source C:\path\to\OpenBTS-UMTS-Reloaded
+
+Requires Python 3, CMake, Ninja and Visual Studio 2022 with its C/C++
+toolchain. scripts/build.cmd initializes the installed VS environment and uses clang-cl.
+The pinned PyCrate 0.8.1 dependency is installed under .deps, not system-wide.
+The source repository is read-only; all preparation and patches are local here.
+
+Results:
+    debug/results/REPORT.txt        Readable findings, exact bits and limitations.
+    debug/results/comparison.json   Machine-readable provenance and all test results.
+    debug/results/*.uper           Actual bytes emitted by each C frontend.
+    debug/results/*.bits.tsv       Zero-based bit positions for every fixture field.
+
+Individual encoders (case 8 is the fuller FDD example):
+    .\build\ninja\sib5_asn1c.exe 8 debug\results\c-sib5.bin
+    .\build\ninja\sib5_pycrate.exe 8 debug\results\py-sib5.bin
+
+Decode either output:
+    .\build\ninja\sib5_asn1c.exe --decode debug\results\py-sib5.bin
+    .\build\ninja\sib5_pycrate.exe --decode debug\results\c-sib5.bin
+
+sib5_asn1c.c constructs the ASN.1 value in C and calls the asn1c UPER encoder.
+sib5_pycrate.c is a C entry point which invokes sib5_pycrate.py in Python,
+because PyCrate supplies a Python runtime. It executes the real PyCrate encoder.
+Both print JSON containing meaningful bit length and padded output bytes.
+
+Case IDs:
+0 minimal control; 1 single TB; 2 zero/one TB; 3 all TB count alternatives;
+4/5 RLC size alternatives; 6 explicit logical channels; 7 multiple dynamic TFs;
+8 FDD PRACH/AICH/FACH/PCH/PICH configuration with transport formats and TFCS.
+The outputs are raw SysInfoType5 payloads, before BCCH framing or segmentation.
+
+prepare.py verifies/extracts the repository's existing generated R19 asn1c
+bundle and compiles that same complete schema with PyCrate. It does not run a
+new asn1c compiler executable. Compiler/schema hashes are recorded in provenance.
+
+codec_bridge.c provides a BER/CER value bridge for bulk differential tests.
+The independent C fixtures do not use this bridge to construct their values.
+The baseline generated codec is unmodified. codec_bridge_fixed is a separate
+build for verifying the decoder-only patch in debug/patches/; it is never used as
+the reference encoder. No PyCrate patch is applied.

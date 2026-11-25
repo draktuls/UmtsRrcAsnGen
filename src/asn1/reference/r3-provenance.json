@@ -1,0 +1,15 @@
+{
+  "standard": "3GPP TS 25.331 V3.21.0 Release 1999 (2004-12)",
+  "url": "https://www.etsi.org/deliver/etsi_ts/125300_125399/125331/03.21.00_60/ts_125331v032100p.pdf",
+  "pdf_sha256": "fe0a606835706db30a3e59d82feadaba1801e0be11a6a6c2c5eb61d81b143c09",
+  "asn1_lf_sha256": "ec45eea627d1636aee0bf2697386cf3388dc640b6a629b1d62426e34e3df6741",
+  "extraction": "Five ASN.1 modules from section 11; PDF headers/footers removed and two hyphenated identifier line wraps joined. ECN modules excluded.",
+  "modules": [
+    "Class-definitions",
+    "PDU-definitions",
+    "InformationElements",
+    "Constant-definitions",
+    "Internode-definitions"
+  ],
+  "runtime_namespace_prefix": "R3Ref-; module names only, no wire-type/value changes"
+}

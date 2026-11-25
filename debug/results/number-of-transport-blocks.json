@@ -1,0 +1,50 @@
+[
+  {
+    "count": 0,
+    "branch": "zero",
+    "bits": "00",
+    "bit_length": 2,
+    "hex": "00",
+    "padding_bits": 6
+  },
+  {
+    "count": 1,
+    "branch": "one",
+    "bits": "01",
+    "bit_length": 2,
+    "hex": "40",
+    "padding_bits": 6
+  },
+  {
+    "count": 2,
+    "branch": "small",
+    "bits": "100000",
+    "bit_length": 6,
+    "hex": "80",
+    "padding_bits": 2
+  },
+  {
+    "count": 17,
+    "branch": "small",
+    "bits": "101111",
+    "bit_length": 6,
+    "hex": "bc",
+    "padding_bits": 2
+  },
+  {
+    "count": 18,
+    "branch": "large",
+    "bits": "11000000000",
+    "bit_length": 11,
+    "hex": "c000",
+    "padding_bits": 5
+  },
+  {
+    "count": 512,
+    "branch": "large",
+    "bits": "11111101110",
+    "bit_length": 11,
+    "hex": "fdc0",
+    "padding_bits": 5
+  }
+]

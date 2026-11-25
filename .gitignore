@@ -1,0 +1,11 @@
+.deps/
+build/
+__pycache__/
+.build-deps/
+generator/*.exe
+generator/source.zip
+umts-rrc-codec-windows-x64.zip
+generator/output/
+output/
+debug/artifacts/
+debug/format-check/

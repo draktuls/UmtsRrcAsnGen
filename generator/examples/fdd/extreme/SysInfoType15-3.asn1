@@ -1,0 +1,75 @@
+-- UMTS RRC Codec: SysInfoType15-3; extreme; fdd.
+-- R19 ASN.1 checked; UPER compared with PyCrate and asn1c.
+-- Extreme means populated selected branches, mixed scalar boundaries, lists up to 8.
+-- Fixed-size/minimum-size vectors retain their required length. CHOICE alternatives are exclusive.
+-- RRC setup recipes have at most 4 SRBs/DCHs; TFCS combinations may require 16 entries.
+-- Examples are codec/lab inputs; UE/PHY interoperability is not asserted.
+message InformationElements.SysInfoType15-3 ::= {
+  transmissionTOW 604798,
+  ue-positioning-GPS-Almanac {
+    wn-a 'FF'H,
+    almanacSatInfoList {
+      {
+        dataID 1,
+        satID 15,
+        e '0000'H,
+        t-oa 'AA'H,
+        deltaI 'AAAA'H,
+        omegaDot 'FFFF'H,
+        satHealth 'AA'H,
+        a-Sqrt '000000'H,
+        omega0 'FFFFFF'H,
+        m0 'FFFFFF'H,
+        omega '000000'H,
+        af0 '00000000000'B,
+        af1 '11111111111'B
+      },
+      {
+        dataID 1,
+        satID 47,
+        e '0000'H,
+        t-oa 'FF'H,
+        deltaI 'FFFF'H,
+        omegaDot '0000'H,
+        satHealth 'FF'H,
+        a-Sqrt 'AAAAAA'H,
+        omega0 '000000'H,
+        m0 'FFFFFF'H,
+        omega 'FFFFFF'H,
+        af0 '01010101010'B,
+        af1 '00000000000'B
+      }
+    },
+    sv-GlobalHealth 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF'H
+  },
+  ue-positioning-GPS-IonosphericModel {
+    alpha0 'FF'H,
+    alpha1 'FF'H,
+    alpha2 'FF'H,
+    alpha3 '00'H,
+    beta0 'FF'H,
+    beta1 '00'H,
+    beta2 '00'H,
+    beta3 'FF'H
+  },
+  ue-positioning-GPS-UTC-Model {
+    a1 '000000'H,
+    a0 'AAAAAAAA'H,
+    t-ot 'FF'H,
+    wn-t '00'H,
+    delta-t-LS '00'H,
+    wn-lsf 'FF'H,
+    dn 'FF'H,
+    delta-t-LSF 'FF'H
+  },
+  satMask 'AAAAAAAA'H,
+  lsbTOW 'FF'H,
+  va40NonCriticalExtensions {
+    sysInfoType15-3-va40ext {
+      ue-positioning-GPS-Almanac {
+        complete-Almanac-Provided TRUE
+      }
+    },
+    nonCriticalExtensions { }
+  }
+}

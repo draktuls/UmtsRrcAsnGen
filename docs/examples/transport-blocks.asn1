@@ -1,0 +1,2 @@
+-- A small, editable example. Encodes to 11 meaningful bits: FDC0 with padding.
+blocks NumberOfTransportBlocks ::= large : 512

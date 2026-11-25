@@ -1,0 +1,161 @@
+message PDU-definitions.RadioBearerSetup ::= later-than-r3 : {
+  rrc-TransactionIdentifier 1,
+  criticalExtensions criticalExtensions : criticalExtensions : criticalExtensions : criticalExtensions : criticalExtensions : criticalExtensions : criticalExtensions : criticalExtensions : criticalExtensions : laterCriticalExtensions : {
+    r15 {
+      radioBearerSetup-r15 {
+        rrc-StateIndicator cell-DCH,
+        rab-InformationSetupList {
+          {
+            rab-Info {
+              rab-Identity gsm-MAP-RAB-Identity : '05'H,
+              cn-DomainIdentity ps-domain,
+              re-EstablishmentTimer useT315
+            },
+            rb-InformationSetupList {
+              {
+                rb-Identity 5,
+                pdcp-Info {
+                  pdcp-PDU-Header absent
+                },
+                rlc-InfoChoice rlc-Info : {
+                  ul-RLC-Mode ul-UM-RLC-Mode : { },
+                  dl-RLC-Mode dl-UM-RLC-Mode : {
+                    dl-UM-RLC-LI-size size7
+                  },
+                  rlc-OneSidedReEst FALSE
+                },
+                rb-MappingInfo {
+                  {
+                    ul-LogicalChannelMappings oneLogicalChannel : {
+                      ul-TrCH-Type e-dch : {
+                        logicalChannelIdentity 5,
+                        e-DCH-MAC-d-FlowIdentity 1,
+                        rlc-PDU-Size fixedSize : {
+                          ddi 5,
+                          rlc-PDU-SizeList {
+                            sizeType1 : 22
+                          }
+                        },
+                        includeInSchedulingInfo TRUE
+                      },
+                      mac-LogicalChannelPriority 5
+                    },
+                    dl-LogicalChannelMappingList {
+                      {
+                        dl-TransportChannelType hsdsch : mac-ehs : 1,
+                        logicalChannelIdentity 5
+                      }
+                    }
+                  },
+                  {
+                    ul-LogicalChannelMappings oneLogicalChannel : {
+                      ul-TrCH-Type dch-rach-usch : {
+                        ul-TransportChannelType rach : NULL,
+                        logicalChannelIdentity 5,
+                        rlc-SizeList explicitList : {
+                          {
+                            rlc-SizeIndex 1
+                          }
+                        }
+                      },
+                      mac-LogicalChannelPriority 5
+                    },
+                    dl-LogicalChannelMappingList {
+                      {
+                        dl-TransportChannelType fach : NULL,
+                        logicalChannelIdentity 5
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            rab-Info {
+              rab-Identity gsm-MAP-RAB-Identity : '06'H,
+              cn-DomainIdentity ps-domain,
+              re-EstablishmentTimer useT315
+            },
+            rb-InformationSetupList {
+              {
+                rb-Identity 6,
+                pdcp-Info {
+                  pdcp-PDU-Header absent
+                },
+                rlc-InfoChoice rlc-Info : {
+                  ul-RLC-Mode ul-AM-RLC-Mode : {
+                    transmissionRLC-Discard noDiscard : dat8,
+                    transmissionWindowSize tw128,
+                    timerRST tr300,
+                    max-RST rst4,
+                    pollingInfo {
+                      timerPoll tp200,
+                      poll-PDU pdu8,
+                      lastTransmissionPDU-Poll TRUE,
+                      lastRetransmissionPDU-Poll TRUE
+                    }
+                  },
+                  dl-RLC-Mode dl-AM-RLC-Mode : {
+                    dl-RLC-PDU-size fixedSize : sizeType1 : 22,
+                    inSequenceDelivery TRUE,
+                    receivingWindowSize rw128,
+                    dl-RLC-StatusInfo {
+                      missingPDU-Indicator FALSE
+                    }
+                  },
+                  rlc-OneSidedReEst FALSE
+                },
+                rb-MappingInfo {
+                  {
+                    ul-LogicalChannelMappings oneLogicalChannel : {
+                      ul-TrCH-Type e-dch : {
+                        logicalChannelIdentity 6,
+                        e-DCH-MAC-d-FlowIdentity 1,
+                        rlc-PDU-Size fixedSize : {
+                          ddi 6,
+                          rlc-PDU-SizeList {
+                            sizeType1 : 22
+                          }
+                        },
+                        includeInSchedulingInfo TRUE
+                      },
+                      mac-LogicalChannelPriority 6
+                    },
+                    dl-LogicalChannelMappingList {
+                      {
+                        dl-TransportChannelType hsdsch : mac-ehs : 1,
+                        logicalChannelIdentity 6
+                      }
+                    }
+                  },
+                  {
+                    ul-LogicalChannelMappings oneLogicalChannel : {
+                      ul-TrCH-Type dch-rach-usch : {
+                        ul-TransportChannelType rach : NULL,
+                        logicalChannelIdentity 6,
+                        rlc-SizeList explicitList : {
+                          {
+                            rlc-SizeIndex 1
+                          }
+                        }
+                      },
+                      mac-LogicalChannelPriority 6
+                    },
+                    dl-LogicalChannelMappingList {
+                      {
+                        dl-TransportChannelType fach : NULL,
+                        logicalChannelIdentity 6
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    criticalExtensions { }
+  }
+}

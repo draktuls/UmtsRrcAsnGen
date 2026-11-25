@@ -1,0 +1,11 @@
+message Class-definitions.DL-DCCH-Message ::= {
+  message ueCapabilityEnquiry : r3 : {
+    ueCapabilityEnquiry-r3 {
+      rrc-TransactionIdentifier 2,
+      capabilityUpdateRequirement {
+        ue-RadioCapabilityFDDUpdateRequirement TRUE,
+        ue-RadioCapabilityTDDUpdateRequirement FALSE
+      }
+    }
+  }
+}

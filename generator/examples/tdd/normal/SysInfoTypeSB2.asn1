@@ -1,0 +1,170 @@
+-- UMTS RRC Codec: SysInfoTypeSB2; normal; tdd.
+-- R19 ASN.1 checked; UPER compared with PyCrate and asn1c.
+-- Extreme means populated selected branches, mixed scalar boundaries, lists up to 8.
+-- Fixed-size/minimum-size vectors retain their required length. CHOICE alternatives are exclusive.
+-- RRC setup recipes have at most 4 SRBs/DCHs; TFCS combinations may require 16 entries.
+-- Examples are codec/lab inputs; UE/PHY interoperability is not asserted.
+message InformationElements.SysInfoTypeSB2 ::= {
+  sib-ReferenceList {
+    {
+      sib-Type sysInfoType13-4 : 1,
+      scheduling {
+        scheduling {
+          sib-Pos rep1024 : 42
+        }
+      }
+    },
+    {
+      sib-Type sysInfoType14 : NULL,
+      scheduling {
+        scheduling {
+          sib-Pos rep1024 : 43
+        }
+      }
+    },
+    {
+      sib-Type sysInfoType15 : 1,
+      scheduling {
+        scheduling {
+          sib-Pos rep1024 : 46
+        }
+      }
+    },
+    {
+      sib-Type sysInfoType15-1 : 1,
+      scheduling {
+        scheduling {
+          sib-Pos rep1024 : 50
+        }
+      }
+    },
+    {
+      sib-Type sysInfoType15-2 : {
+        sibOccurIdentity 0,
+        sibOccurValueTag 0
+      },
+      scheduling {
+        scheduling {
+          segCount 3,
+          sib-Pos rep1024 : 51,
+          sib-PosOffsetInfo {
+            so6,
+            so2
+          }
+        }
+      }
+    },
+    {
+      sib-Type sysInfoType15-3 : {
+        sibOccurIdentity 0,
+        sibOccurValueTag 0
+      },
+      scheduling {
+        scheduling {
+          sib-Pos rep1024 : 58
+        }
+      }
+    },
+    {
+      sib-Type sysInfoType15-4 : 1,
+      scheduling {
+        scheduling {
+          sib-Pos rep1024 : 59
+        }
+      }
+    },
+    {
+      sib-Type sysInfoType15-5 : 1,
+      scheduling {
+        scheduling {
+          sib-Pos rep1024 : 62
+        }
+      }
+    }
+  },
+  v6b0NonCriticalExtensions {
+    sysInfoTypeSB2-v6b0ext { },
+    v860NonCriticalExtensions {
+      sysInfoTypeSB2-v860ext {
+        extSIBTypeInfoSchedulingInfo-List {
+          {
+            extensionSIB-Type2 systemInfoType19 : NULL,
+            schedulingInfo {
+              scheduling {
+                sib-Pos rep1024 : 70
+              }
+            },
+            valueTagInfo cellValueTag : 1
+          },
+          {
+            extensionSIB-Type2 systemInfoType20 : NULL,
+            schedulingInfo {
+              scheduling {
+                sib-Pos rep1024 : 71
+              }
+            },
+            valueTagInfo cellValueTag : 1
+          },
+          {
+            extensionSIB-Type2 systemInfoType21 : NULL,
+            schedulingInfo {
+              scheduling {
+                sib-Pos rep1024 : 74
+              }
+            },
+            valueTagInfo cellValueTag : 1
+          },
+          {
+            extensionSIB-Type2 systemInfoType22 : NULL,
+            schedulingInfo {
+              scheduling {
+                sib-Pos rep1024 : 75
+              }
+            },
+            valueTagInfo cellValueTag : 1
+          },
+          {
+            extensionSIB-Type2 systemInfoType23 : NULL,
+            schedulingInfo {
+              scheduling {
+                sib-Pos rep1024 : 78
+              }
+            },
+            valueTagInfo cellValueTag : 1
+          },
+          {
+            extensionSIB-Type2 systemInfoType24 : NULL,
+            schedulingInfo {
+              scheduling {
+                sib-Pos rep1024 : 79
+              }
+            },
+            valueTagInfo cellValueTag : 1
+          }
+        }
+      },
+      vc50NonCriticalExtensions {
+        sysInfoTypeSB2-vc50ext {
+          extSIBTypeInfoSchedulingInfo-List {
+            {
+              extensionSIB-Type3 systemInfoType11ter : NULL,
+              schedulingInfo scheduling : {
+                segCount 1,
+                sib-Pos rep1024 : 30
+              },
+              valueTagInfo cellValueTag : 1
+            },
+            {
+              extensionSIB-Type3 systemInfoType25 : NULL,
+              schedulingInfo scheduling : {
+                segCount 1,
+                sib-Pos rep1024 : 82
+              },
+              valueTagInfo cellValueTag : 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+message PDU-definitions.UplinkDirectTransfer ::= {
+  cn-DomainIdentity ps-domain,
+  nas-Message '0803'H
+}

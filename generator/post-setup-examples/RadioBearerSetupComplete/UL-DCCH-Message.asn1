@@ -1,0 +1,5 @@
+message Class-definitions.UL-DCCH-Message ::= {
+  message radioBearerSetupComplete : {
+    rrc-TransactionIdentifier 0
+  }
+}

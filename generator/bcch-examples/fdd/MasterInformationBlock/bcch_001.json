@@ -1,0 +1,22 @@
+{
+  "module": "Class-definitions",
+  "type": "BCCH-BCH-Message",
+  "encoding": "UPER",
+  "engine": "compare",
+  "bits": 246,
+  "bytes": 31,
+  "padding_bits": 2,
+  "hex": "00340063006000000000000000000000000000000000000000000000000000",
+  "match": true,
+  "index": 1,
+  "segment_kind": "last",
+  "sfn": 2,
+  "sfn_prime": 1,
+  "sib_type": "MasterInformationBlock",
+  "sib_tag": "masterInformationBlock",
+  "bch": 1,
+  "source_bit_offset": 222,
+  "source_fragment_bits": 28,
+  "sib_data_field_bits": 222,
+  "sib_fixed_padding_bits": 194
+}

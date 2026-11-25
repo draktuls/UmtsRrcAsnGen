@@ -1,0 +1,200 @@
+-- UMTS RRC Codec: SysInfoType22; extreme; tdd.
+-- R19 ASN.1 checked; UPER compared with PyCrate and asn1c.
+-- Extreme means populated selected branches, mixed scalar boundaries, lists up to 8.
+-- Fixed-size/minimum-size vectors retain their required length. CHOICE alternatives are exclusive.
+-- RRC setup recipes have at most 4 SRBs/DCHs; TFCS combinations may require 16 entries.
+-- Examples are codec/lab inputs; UE/PHY interoperability is not asserted.
+message InformationElements.SysInfoType22 ::= {
+  prach-PreambleForEnhancedUplinkListType1Ext {
+    {
+      prach-PreambleForEnhancedUplinkExt {
+        availableSignatures 'FFFF'H -- signature15 | signature14 | signature13 | signature12 | signature11 | signature10 | signature9 | signature8 | signature7 | signature6 | signature5 | signature4 | signature3 | signature2 | signature1 | signature0 --,
+        preambleScramblingCodeWordNumber 1,
+        aich-Info {
+          channelisationCode256 63
+        }
+      },
+      weight 3
+    },
+    {
+      prach-PreambleForEnhancedUplinkExt {
+        availableSignatures 'FFFF'H -- signature15 | signature14 | signature13 | signature12 | signature11 | signature10 | signature9 | signature8 | signature7 | signature6 | signature5 | signature4 | signature3 | signature2 | signature1 | signature0 --,
+        preambleScramblingCodeWordNumber 14,
+        aich-Info {
+          channelisationCode256 191
+        }
+      },
+      weight 2
+    }
+  },
+  prach-PreambleForEnhancedUplinkListType2Ext {
+    {
+      prach-PreambleForEnhancedUplinkExt {
+        availableSignatures 'AAAA'H -- signature15 | signature13 | signature11 | signature9 | signature7 | signature5 | signature3 | signature1 --,
+        preambleScramblingCodeWordNumber 3,
+        aich-Info {
+          channelisationCode256 85
+        }
+      },
+      weight 1
+    }
+  },
+  prach-PreambleForEnhancedUplinkListType3Ext {
+    {
+      prach-PreambleForEnhancedUplinkExt {
+        availableSignatures '0000'H --  --,
+        preambleScramblingCodeWordNumber 3,
+        aich-Info {
+          channelisationCode256 191
+        }
+      },
+      weight 2
+    },
+    {
+      prach-PreambleForEnhancedUplinkExt {
+        availableSignatures 'AAAA'H -- signature15 | signature13 | signature11 | signature9 | signature7 | signature5 | signature3 | signature1 --,
+        preambleScramblingCodeWordNumber 11,
+        aich-Info {
+          channelisationCode256 85
+        }
+      },
+      weight 4
+    }
+  },
+  concurrent-Deployment-2ms-10ms-TTI {
+    tti-selection fixed : {
+      fixed-TTI-Selection tti2
+    },
+    concurrent-TTI-Partition-Index 23,
+    commonEDCHSystemInfoParamConcurrentTTI {
+      common-E-DCH-MAC-d-Flow-Info-List-ConcurrentTTI {
+        {
+          mac-d-FlowIdentity 7,
+          mac-d-FlowPowerOffset 1,
+          mac-d-FlowMaxRetrans 0
+        },
+        {
+          mac-d-FlowIdentity 3,
+          mac-d-FlowPowerOffset 4,
+          mac-d-FlowMaxRetrans 15
+        },
+        {
+          mac-d-FlowIdentity 1,
+          mac-d-FlowPowerOffset 2,
+          mac-d-FlowMaxRetrans 7
+        },
+        {
+          mac-d-FlowIdentity 6,
+          mac-d-FlowPowerOffset 0,
+          mac-d-FlowMaxRetrans 1
+        },
+        {
+          mac-d-FlowIdentity 1,
+          mac-d-FlowPowerOffset 6,
+          mac-d-FlowMaxRetrans 14
+        },
+        {
+          mac-d-FlowIdentity 5,
+          mac-d-FlowPowerOffset 3,
+          mac-d-FlowMaxRetrans 3
+        },
+        {
+          mac-d-FlowIdentity 2,
+          mac-d-FlowPowerOffset 1,
+          mac-d-FlowMaxRetrans 11
+        }
+      },
+      initialServingGrantValue 1,
+      e-agch-Information {
+        e-AGCH-ChannelisationCode 1
+      },
+      ul-DPCHpowerControlInfoConcurrentTTI {
+        deltaACK 2,
+        deltaNACK 0,
+        ack-NACK-repetition-factor 2
+      },
+      e-DPCCH-DPCCH-PowerOffset 2,
+      e-dpdch-Info {
+        e-TFCI-TableIndex 0,
+        e-DCH-MinimumSet-E-TFCI 63,
+        reference-E-TFCIs {
+          {
+            reference-E-TFCI 95,
+            reference-E-TFCI-PO-r7 10
+          },
+          {
+            reference-E-TFCI 42,
+            reference-E-TFCI-PO-r7 0
+          },
+          {
+            reference-E-TFCI 0,
+            reference-E-TFCI-PO-r7 31
+          },
+          {
+            reference-E-TFCI 127,
+            reference-E-TFCI-PO-r7 15
+          }
+        },
+        minReduced-E-DPDCH-GainFactor m21-15,
+        maxChannelisationCodes sf128,
+        pl-NonMax 24,
+        schedulingInfoConfiguration {
+          periodicityOfSchedInfo-NoGrant ms4,
+          periodicityOfSchedInfo-Grant ms200,
+          powerOffsetForSchedInfo 4
+        },
+        threeIndexStepThreshold 1,
+        twoIndexStepThreshold 27
+      },
+      additional-E-DCH-TransmitBackoff 14,
+      max-CCCH-ResourceAllocation tti80,
+      max-PeriodForCollisionResolution 13,
+      e-dch-TransmitContinuationOffset tti40,
+      measurement-Feedback-Info-ConcurrentTTI {
+        feedback-cycle fc0,
+        cqi-RepetitionFactor 2,
+        deltaCQI 6
+      }
+    }
+  },
+  nodeB-Trigger-HS-DPCCH-Transmission {
+    hs-dpcch-TransmitContinuationOffset ms10
+  },
+  fallback-R99-PRACH-info {
+    cCCH-Fallback FALSE,
+    dCCH-Fallback FALSE
+  },
+  commonEDCHResourceConfigInfoListExt {
+    scheduledTransmissionConfiguration {
+      common-E-DCH-ResourceInfoListExt {
+        {
+          twoMsHarqConfiguration {
+            harqProcessAllocation 'FF'H
+          }
+        },
+        {
+          twoMsHarqConfiguration {
+            harqProcessAllocation 'FF'H
+          }
+        }
+      }
+    },
+    cOffset 29
+  },
+  hs-dsch-DrxCellfach-SecondDrx-info {
+    hs-dsch-SecondDrx-CycleFach f4,
+    drx-level two-level-DRX : {
+      t328 ms20,
+      hs-dsch-First-Rx-BurstFach f0p4,
+      hs-dsch-First-Drx-CycleFach f64,
+      hs-dsch-Second-Rx-BurstFach f1,
+      t329 s4
+    }
+  },
+  vc50NonCriticalExtensions {
+    sysInfoType22-vc50ext {
+      cell-Reselection-indication-reporting true
+    },
+    nonCriticalExtensions { }
+  }
+}

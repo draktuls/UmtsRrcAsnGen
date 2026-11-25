@@ -1,0 +1,96 @@
+message Class-definitions.UL-DCCH-Message ::= {
+  message ueCapabilityInformation : {
+    rrc-TransactionIdentifier 2,
+    ue-RadioAccessCapability {
+      pdcp-Capability {
+        losslessSRNS-RelocationSupport FALSE,
+        supportForRfc2507 notSupported : NULL
+      },
+      rlc-Capability {
+        totalRLC-AM-BufferSize kb10,
+        maximumRLC-WindowSize mws2047,
+        maximumAM-EntityNumber am4
+      },
+      transportChannelCapability {
+        dl-TransChCapability {
+          maxNoBitsReceived b640,
+          maxConvCodeBitsReceived b640,
+          turboDecodingSupport notSupported : NULL,
+          maxSimultaneousTransChs e4,
+          maxSimultaneousCCTrCH-Count 1,
+          maxReceivedTransportBlocks tb4,
+          maxNumberOfTFC tfc16,
+          maxNumberOfTF tf32
+        },
+        ul-TransChCapability {
+          maxNoBitsTransmitted b640,
+          maxConvCodeBitsTransmitted b640,
+          turboEncodingSupport notSupported : NULL,
+          maxSimultaneousTransChs e4,
+          modeSpecificInfo fdd : NULL,
+          maxTransmittedBlocks tb4,
+          maxNumberOfTFC tfc16,
+          maxNumberOfTF tf32
+        }
+      },
+      rf-Capability {
+        fddRF-Capability {
+          ue-PowerClass 3,
+          txRxFrequencySeparation default-TxRx-separation
+        }
+      },
+      physicalChannelCapability {
+        fddPhysChCapability {
+          downlinkPhysChCapability {
+            maxNoDPCH-PDSCH-Codes 1,
+            maxNoPhysChBitsReceived b1200,
+            supportForSF-512 FALSE,
+            dummy FALSE,
+            dummy2 notSupported : NULL
+          },
+          uplinkPhysChCapability {
+            maxNoDPDCH-BitsTransmitted b600,
+            dummy FALSE
+          }
+        }
+      },
+      ue-MultiModeRAT-Capability {
+        multiRAT-CapabilityList {
+          supportOfGSM TRUE,
+          supportOfMulticarrier FALSE
+        },
+        multiModeCapability fdd
+      },
+      securityCapability {
+        cipheringAlgorithmCap '0003'H -- uea1 | uea0 --,
+        integrityProtectionAlgorithmCap '0002'H -- uia1 --
+      },
+      ue-positioning-Capability {
+        standaloneLocMethodsSupported FALSE,
+        ue-BasedOTDOA-Supported FALSE,
+        networkAssistedGPS-Supported networkBased,
+        supportForUE-GPS-TimingOfCellFrames FALSE,
+        supportForIPDL FALSE
+      }
+    },
+    v370NonCriticalExtensions {
+      ueCapabilityInformation-v370ext {
+        ue-RadioAccessCapability-v370ext {
+          ue-RadioAccessCapabBandFDDList {
+            {
+              radioFrequencyBandFDD fdd2100,
+              measurementCapability {
+                compressedModeMeasCapabFDDList {
+                  {
+                    dl-MeasurementsFDD FALSE,
+                    ul-MeasurementsFDD FALSE
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

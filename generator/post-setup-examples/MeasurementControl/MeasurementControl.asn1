@@ -1,0 +1,49 @@
+message PDU-definitions.MeasurementControl ::= r3 : {
+  measurementControl-r3 {
+    rrc-TransactionIdentifier 3,
+    measurementIdentity 1,
+    measurementCommand setup : intraFrequencyMeasurement : {
+      intraFreqMeasQuantity {
+        modeSpecificInfo fdd : {
+          intraFreqMeasQuantity-FDD cpich-RSCP
+        }
+      },
+      intraFreqReportingQuantity {
+        activeSetReportingQuantities {
+          dummy noReport,
+          cellIdentity-reportingIndicator FALSE,
+          cellSynchronisationInfoReportingIndicator FALSE,
+          modeSpecificInfo fdd : {
+            cpich-Ec-N0-reportingIndicator FALSE,
+            cpich-RSCP-reportingIndicator TRUE,
+            pathloss-reportingIndicator FALSE
+          }
+        },
+        monitoredSetReportingQuantities {
+          dummy noReport,
+          cellIdentity-reportingIndicator FALSE,
+          cellSynchronisationInfoReportingIndicator FALSE,
+          modeSpecificInfo fdd : {
+            cpich-Ec-N0-reportingIndicator FALSE,
+            cpich-RSCP-reportingIndicator TRUE,
+            pathloss-reportingIndicator FALSE
+          }
+        }
+      },
+      measurementValidity {
+        ue-State cell-DCH
+      },
+      reportCriteria periodicalReportingCriteria : {
+        periodicalReportingCriteria {
+          reportingAmount ra1,
+          reportingInterval ril1
+        },
+        reportingCellStatus withinActiveSet : e1
+      }
+    },
+    measurementReportingMode {
+      measurementReportTransferMode acknowledgedModeRLC,
+      periodicalOrEventTrigger periodical
+    }
+  }
+}

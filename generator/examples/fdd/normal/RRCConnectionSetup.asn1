@@ -1,0 +1,264 @@
+-- UMTS RRC Codec: RRCConnectionSetup; normal; fdd.
+-- R19 ASN.1 checked; UPER compared with PyCrate and asn1c.
+-- Extreme means populated selected branches, mixed scalar boundaries, lists up to 8.
+-- Fixed-size/minimum-size vectors retain their required length. CHOICE alternatives are exclusive.
+-- RRC setup recipes have at most 4 SRBs/DCHs; TFCS combinations may require 16 entries.
+-- Examples are codec/lab inputs; UE/PHY interoperability is not asserted.
+message PDU-definitions.RRCConnectionSetup ::= r3 : {
+  rrcConnectionSetup-r3 {
+    initialUE-Identity imsi : {
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    },
+    rrc-TransactionIdentifier 0,
+    new-U-RNTI {
+      srnc-Identity '001'H,
+      s-RNTI '00001'H
+    },
+    new-c-RNTI '0001'H,
+    rrc-StateIndicator cell-DCH,
+    utran-DRX-CycleLengthCoeff 6,
+    srb-InformationSetupList {
+      {
+        rb-Identity 1,
+        rlc-InfoChoice rlc-Info : {
+          ul-RLC-Mode ul-UM-RLC-Mode : { },
+          dl-RLC-Mode dl-UM-RLC-Mode : NULL
+        },
+        rb-MappingInfo {
+          {
+            ul-LogicalChannelMappings oneLogicalChannel : {
+              ul-TransportChannelType dch : 1,
+              logicalChannelIdentity 1,
+              rlc-SizeList configured : NULL,
+              mac-LogicalChannelPriority 1
+            },
+            dl-LogicalChannelMappingList {
+              {
+                dl-TransportChannelType dch : 1,
+                logicalChannelIdentity 1
+              }
+            }
+          }
+        }
+      },
+      {
+        rb-Identity 2,
+        rlc-InfoChoice rlc-Info : {
+          ul-RLC-Mode ul-AM-RLC-Mode : {
+            transmissionRLC-Discard noDiscard : dat8,
+            transmissionWindowSize tw128,
+            timerRST tr300,
+            max-RST rst4
+          },
+          dl-RLC-Mode dl-AM-RLC-Mode : {
+            inSequenceDelivery TRUE,
+            receivingWindowSize rw128,
+            dl-RLC-StatusInfo {
+              missingPDU-Indicator FALSE
+            }
+          }
+        },
+        rb-MappingInfo {
+          {
+            ul-LogicalChannelMappings oneLogicalChannel : {
+              ul-TransportChannelType dch : 1,
+              logicalChannelIdentity 2,
+              rlc-SizeList configured : NULL,
+              mac-LogicalChannelPriority 2
+            },
+            dl-LogicalChannelMappingList {
+              {
+                dl-TransportChannelType dch : 1,
+                logicalChannelIdentity 2
+              }
+            }
+          }
+        }
+      },
+      {
+        rb-Identity 3,
+        rlc-InfoChoice rlc-Info : {
+          ul-RLC-Mode ul-AM-RLC-Mode : {
+            transmissionRLC-Discard noDiscard : dat8,
+            transmissionWindowSize tw128,
+            timerRST tr300,
+            max-RST rst4
+          },
+          dl-RLC-Mode dl-AM-RLC-Mode : {
+            inSequenceDelivery TRUE,
+            receivingWindowSize rw128,
+            dl-RLC-StatusInfo {
+              missingPDU-Indicator FALSE
+            }
+          }
+        },
+        rb-MappingInfo {
+          {
+            ul-LogicalChannelMappings oneLogicalChannel : {
+              ul-TransportChannelType dch : 1,
+              logicalChannelIdentity 3,
+              rlc-SizeList configured : NULL,
+              mac-LogicalChannelPriority 3
+            },
+            dl-LogicalChannelMappingList {
+              {
+                dl-TransportChannelType dch : 1,
+                logicalChannelIdentity 3
+              }
+            }
+          }
+        }
+      }
+    },
+    ul-CommonTransChInfo {
+      modeSpecificInfo fdd : {
+        ul-TFCS normalTFCI-Signalling : complete : {
+          ctfcSize ctfc4Bit : {
+            {
+              ctfc4 0
+            },
+            {
+              ctfc4 1
+            }
+          }
+        }
+      }
+    },
+    ul-AddReconfTransChInfoList {
+      {
+        ul-TransportChannelType dch,
+        transportChannelIdentity 1,
+        transportFormatSet dedicatedTransChTFS : {
+          tti tti20 : {
+            {
+              rlc-Size octetModeType1 : sizeType1 : 22,
+              numberOfTbSizeList {
+                zero : NULL,
+                one : NULL
+              },
+              logicalChannelList allSizes : NULL
+            }
+          },
+          semistaticTF-Information {
+            channelCodingType convolutional : half,
+            rateMatchingAttribute 256,
+            crc-Size crc16
+          }
+        }
+      }
+    },
+    dl-CommonTransChInfo {
+      modeSpecificInfo fdd : {
+        dl-Parameters dl-DCH-TFCS : normalTFCI-Signalling : complete : {
+          ctfcSize ctfc4Bit : {
+            {
+              ctfc4 0
+            },
+            {
+              ctfc4 1
+            }
+          }
+        }
+      }
+    },
+    dl-AddReconfTransChInfoList {
+      {
+        dl-TransportChannelType dch,
+        dl-transportChannelIdentity 1,
+        tfs-SignallingMode explicit-config : dedicatedTransChTFS : {
+          tti tti20 : {
+            {
+              rlc-Size octetModeType1 : sizeType1 : 22,
+              numberOfTbSizeList {
+                zero : NULL,
+                one : NULL
+              },
+              logicalChannelList allSizes : NULL
+            }
+          },
+          semistaticTF-Information {
+            channelCodingType convolutional : half,
+            rateMatchingAttribute 256,
+            crc-Size crc16
+          }
+        }
+      }
+    },
+    frequencyInfo {
+      modeSpecificInfo fdd : {
+        uarfcn-UL 9750,
+        uarfcn-DL 10700
+      }
+    },
+    maxAllowedUL-TX-Power 21,
+    ul-ChannelRequirement ul-DPCH-Info : {
+      ul-DPCH-PowerControlInfo fdd : {
+        dpcch-PowerOffset -6,
+        pc-Preamble 0,
+        sRB-delay 0,
+        powerControlAlgorithm algorithm1 : 0
+      },
+      modeSpecificInfo fdd : {
+        scramblingCodeType longSC,
+        scramblingCode 4660,
+        numberOfDPDCH 1,
+        spreadingFactor sf32,
+        tfci-Existence TRUE,
+        puncturingLimit pl1
+      }
+    },
+    dl-CommonInformation {
+      dl-DPCH-InfoCommon {
+        cfnHandling initialise : { },
+        modeSpecificInfo fdd : {
+          dl-DPCH-PowerControlInfo {
+            modeSpecificInfo fdd : {
+              dpc-Mode singleTPC
+            }
+          },
+          powerOffsetPilot-pdpdch 6,
+          spreadingFactorAndPilot sfd32 : NULL,
+          positionFixedOrFlexible fixed,
+          tfci-Existence TRUE
+        }
+      },
+      modeSpecificInfo fdd : {
+        defaultDPCH-OffsetValue 0,
+        tx-DiversityMode noDiversity
+      }
+    },
+    dl-InformationPerRL-List {
+      {
+        modeSpecificInfo fdd : {
+          primaryCPICH-Info {
+            primaryScramblingCode 100
+          }
+        },
+        dl-DPCH-InfoPerRL fdd : {
+          pCPICH-UsageForChannelEst mayBeUsed,
+          dpch-FrameOffset 0,
+          dl-ChannelisationCodeList {
+            {
+              sf-AndCodeNumber sf32 : 8
+            }
+          },
+          tpc-CombinationIndex 0
+        }
+      }
+    }
+  }
+}

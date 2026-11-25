@@ -1,0 +1,71 @@
+-- Mixed set: this payload has the same encoding under both mode policies; applicability notes still apply.
+-- UMTS RRC Codec: SysInfoType1; extreme; fdd.
+-- R19 ASN.1 checked; UPER compared with PyCrate and asn1c.
+-- Extreme means populated selected branches, mixed scalar boundaries, lists up to 8.
+-- Fixed-size/minimum-size vectors retain their required length. CHOICE alternatives are exclusive.
+-- RRC setup recipes have at most 4 SRBs/DCHs; TFCS combinations may require 16 entries.
+-- Examples are codec/lab inputs; UE/PHY interoperability is not asserted.
+message InformationElements.SysInfoType1 ::= {
+  cn-CommonGSM-MAP-NAS-SysInfo 'FFFFFFFFFFFF'H,
+  cn-DomainSysInfoList {
+    {
+      cn-DomainIdentity cs-domain,
+      cn-Type gsm-MAP : 'FFFFFFFF'H,
+      cn-DRX-CycleLengthCoeff 6
+    },
+    {
+      cn-DomainIdentity cs-domain,
+      cn-Type gsm-MAP : 'FFFF'H,
+      cn-DRX-CycleLengthCoeff 8
+    }
+  },
+  ue-ConnTimersAndConstants {
+    t-301 ms600,
+    n-301 1,
+    t-302 ms100,
+    n-302 3,
+    t-304 ms1000,
+    n-304 5,
+    t-305 m120,
+    t-307 s10,
+    t-308 ms160,
+    t-309 8,
+    t-310 ms280,
+    n-310 6,
+    t-311 ms2000,
+    t-312 11,
+    n-312 s800,
+    t-313 1,
+    n-313 s100,
+    t-314 s4,
+    t-315 s1800,
+    n-315 s600,
+    t-316 s0,
+    t-317 infinity0
+  },
+  ue-IdleTimersAndConstants {
+    t-300 ms600,
+    n-300 0,
+    t-312 15,
+    n-312 s800
+  },
+  v3a0NonCriticalExtensions {
+    sysInfoType1-v3a0ext {
+      ue-ConnTimersAndConstants-v3a0ext {
+        n-312 s4,
+        n-315 s20
+      },
+      ue-IdleTimersAndConstants-v3a0ext {
+        n-312 s4
+      }
+    },
+    v860NonCriticalExtentions {
+      sysInfoType1-v860ext {
+        ue-ConnTimersAndConstants {
+          t-323 s5
+        }
+      },
+      nonCriticalExtensions { }
+    }
+  }
+}

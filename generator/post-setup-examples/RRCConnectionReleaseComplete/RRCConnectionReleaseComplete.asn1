@@ -1,0 +1,3 @@
+message PDU-definitions.RRCConnectionReleaseComplete ::= {
+  rrc-TransactionIdentifier 3
+}

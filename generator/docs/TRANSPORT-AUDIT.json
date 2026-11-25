@@ -1,0 +1,709 @@
+{
+  "product": "UMTS RRC Codec 1.7.0",
+  "sections": [
+    "25.331 8.6.4.8",
+    "25.331 8.6.5.1"
+  ],
+  "examples_checked": 50,
+  "all_pass": true,
+  "examples": [
+    {
+      "path": "examples/fdd/minimal/SysInfoType5.asn1",
+      "type": "SysInfoType5",
+      "bits": 94,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "broadcast_tfs_logical_lists_checked": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/fdd/minimal/SysInfoType6.asn1",
+      "type": "SysInfoType6",
+      "bits": 16,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "broadcast_tfs_logical_lists_checked": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/fdd/minimal/RRCConnectionSetup.asn1",
+      "type": "RRCConnectionSetup",
+      "bits": 678,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "uplink_rb_tfs_pairs_checked": 3,
+      "stored_or_broadcast_tfs_dependencies": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/fdd/minimal/DL-CCCH-Message.asn1",
+      "type": "DL-CCCH-Message",
+      "bits": 682,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "uplink_rb_tfs_pairs_checked": 3,
+      "stored_or_broadcast_tfs_dependencies": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/fdd/normal/SysInfoType5.asn1",
+      "type": "SysInfoType5",
+      "bits": 398,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "broadcast_tfs_logical_lists_checked": 3,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/fdd/normal/SysInfoType6.asn1",
+      "type": "SysInfoType6",
+      "bits": 16,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "broadcast_tfs_logical_lists_checked": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/fdd/normal/RRCConnectionSetup.asn1",
+      "type": "RRCConnectionSetup",
+      "bits": 678,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "uplink_rb_tfs_pairs_checked": 3,
+      "stored_or_broadcast_tfs_dependencies": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/fdd/normal/DL-CCCH-Message.asn1",
+      "type": "DL-CCCH-Message",
+      "bits": 682,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "uplink_rb_tfs_pairs_checked": 3,
+      "stored_or_broadcast_tfs_dependencies": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/fdd/extreme/SysInfoType5.asn1",
+      "type": "SysInfoType5",
+      "bits": 32745,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "broadcast_tfs_logical_lists_checked": 181,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/fdd/extreme/SysInfoType6.asn1",
+      "type": "SysInfoType6",
+      "bits": 52267,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "broadcast_tfs_logical_lists_checked": 261,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/fdd/extreme/RRCConnectionSetup.asn1",
+      "type": "RRCConnectionSetup",
+      "bits": 1191,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "uplink_rb_tfs_pairs_checked": 4,
+      "stored_or_broadcast_tfs_dependencies": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/fdd/extreme/DL-CCCH-Message.asn1",
+      "type": "DL-CCCH-Message",
+      "bits": 1195,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "uplink_rb_tfs_pairs_checked": 4,
+      "stored_or_broadcast_tfs_dependencies": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/tdd/minimal/SysInfoType5.asn1",
+      "type": "SysInfoType5",
+      "bits": 93,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "broadcast_tfs_logical_lists_checked": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/tdd/minimal/SysInfoType6.asn1",
+      "type": "SysInfoType6",
+      "bits": 32,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "broadcast_tfs_logical_lists_checked": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/tdd/minimal/RRCConnectionSetup.asn1",
+      "type": "RRCConnectionSetup",
+      "bits": 622,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "uplink_rb_tfs_pairs_checked": 3,
+      "stored_or_broadcast_tfs_dependencies": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/tdd/minimal/DL-CCCH-Message.asn1",
+      "type": "DL-CCCH-Message",
+      "bits": 626,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "uplink_rb_tfs_pairs_checked": 3,
+      "stored_or_broadcast_tfs_dependencies": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/tdd/normal/SysInfoType5.asn1",
+      "type": "SysInfoType5",
+      "bits": 93,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "broadcast_tfs_logical_lists_checked": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/tdd/normal/SysInfoType6.asn1",
+      "type": "SysInfoType6",
+      "bits": 32,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "broadcast_tfs_logical_lists_checked": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/tdd/normal/RRCConnectionSetup.asn1",
+      "type": "RRCConnectionSetup",
+      "bits": 622,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "uplink_rb_tfs_pairs_checked": 3,
+      "stored_or_broadcast_tfs_dependencies": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/tdd/normal/DL-CCCH-Message.asn1",
+      "type": "DL-CCCH-Message",
+      "bits": 626,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "uplink_rb_tfs_pairs_checked": 3,
+      "stored_or_broadcast_tfs_dependencies": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/tdd/extreme/SysInfoType5.asn1",
+      "type": "SysInfoType5",
+      "bits": 36048,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "broadcast_tfs_logical_lists_checked": 181,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/tdd/extreme/SysInfoType6.asn1",
+      "type": "SysInfoType6",
+      "bits": 58234,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "broadcast_tfs_logical_lists_checked": 261,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/tdd/extreme/RRCConnectionSetup.asn1",
+      "type": "RRCConnectionSetup",
+      "bits": 1135,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "uplink_rb_tfs_pairs_checked": 4,
+      "stored_or_broadcast_tfs_dependencies": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/tdd/extreme/DL-CCCH-Message.asn1",
+      "type": "DL-CCCH-Message",
+      "bits": 1139,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "uplink_rb_tfs_pairs_checked": 4,
+      "stored_or_broadcast_tfs_dependencies": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/mixed/minimal/SysInfoType5-fdd.asn1",
+      "type": "SysInfoType5",
+      "bits": 94,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "broadcast_tfs_logical_lists_checked": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/mixed/minimal/SysInfoType5-tdd.asn1",
+      "type": "SysInfoType5",
+      "bits": 93,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "broadcast_tfs_logical_lists_checked": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/mixed/minimal/SysInfoType6-fdd.asn1",
+      "type": "SysInfoType6",
+      "bits": 16,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "broadcast_tfs_logical_lists_checked": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/mixed/minimal/SysInfoType6-tdd.asn1",
+      "type": "SysInfoType6",
+      "bits": 32,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "broadcast_tfs_logical_lists_checked": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/mixed/minimal/RRCConnectionSetup-fdd.asn1",
+      "type": "RRCConnectionSetup",
+      "bits": 678,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "uplink_rb_tfs_pairs_checked": 3,
+      "stored_or_broadcast_tfs_dependencies": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/mixed/minimal/RRCConnectionSetup-tdd.asn1",
+      "type": "RRCConnectionSetup",
+      "bits": 622,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "uplink_rb_tfs_pairs_checked": 3,
+      "stored_or_broadcast_tfs_dependencies": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/mixed/minimal/DL-CCCH-Message-fdd.asn1",
+      "type": "DL-CCCH-Message",
+      "bits": 682,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "uplink_rb_tfs_pairs_checked": 3,
+      "stored_or_broadcast_tfs_dependencies": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/mixed/minimal/DL-CCCH-Message-tdd.asn1",
+      "type": "DL-CCCH-Message",
+      "bits": 626,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "uplink_rb_tfs_pairs_checked": 3,
+      "stored_or_broadcast_tfs_dependencies": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/mixed/normal/SysInfoType5-fdd.asn1",
+      "type": "SysInfoType5",
+      "bits": 398,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "broadcast_tfs_logical_lists_checked": 3,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/mixed/normal/SysInfoType5-tdd.asn1",
+      "type": "SysInfoType5",
+      "bits": 93,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "broadcast_tfs_logical_lists_checked": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/mixed/normal/SysInfoType6-fdd.asn1",
+      "type": "SysInfoType6",
+      "bits": 16,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "broadcast_tfs_logical_lists_checked": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/mixed/normal/SysInfoType6-tdd.asn1",
+      "type": "SysInfoType6",
+      "bits": 32,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "broadcast_tfs_logical_lists_checked": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/mixed/normal/RRCConnectionSetup-fdd.asn1",
+      "type": "RRCConnectionSetup",
+      "bits": 678,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "uplink_rb_tfs_pairs_checked": 3,
+      "stored_or_broadcast_tfs_dependencies": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/mixed/normal/RRCConnectionSetup-tdd.asn1",
+      "type": "RRCConnectionSetup",
+      "bits": 622,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "uplink_rb_tfs_pairs_checked": 3,
+      "stored_or_broadcast_tfs_dependencies": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/mixed/normal/DL-CCCH-Message-fdd.asn1",
+      "type": "DL-CCCH-Message",
+      "bits": 682,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "uplink_rb_tfs_pairs_checked": 3,
+      "stored_or_broadcast_tfs_dependencies": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/mixed/normal/DL-CCCH-Message-tdd.asn1",
+      "type": "DL-CCCH-Message",
+      "bits": 626,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "uplink_rb_tfs_pairs_checked": 3,
+      "stored_or_broadcast_tfs_dependencies": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/mixed/extreme/SysInfoType5-fdd.asn1",
+      "type": "SysInfoType5",
+      "bits": 32745,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "broadcast_tfs_logical_lists_checked": 181,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/mixed/extreme/SysInfoType5-tdd.asn1",
+      "type": "SysInfoType5",
+      "bits": 36048,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "broadcast_tfs_logical_lists_checked": 181,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/mixed/extreme/SysInfoType6-fdd.asn1",
+      "type": "SysInfoType6",
+      "bits": 52267,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "broadcast_tfs_logical_lists_checked": 261,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/mixed/extreme/SysInfoType6-tdd.asn1",
+      "type": "SysInfoType6",
+      "bits": 58234,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "broadcast_tfs_logical_lists_checked": 261,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/mixed/extreme/RRCConnectionSetup-fdd.asn1",
+      "type": "RRCConnectionSetup",
+      "bits": 1191,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "uplink_rb_tfs_pairs_checked": 4,
+      "stored_or_broadcast_tfs_dependencies": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/mixed/extreme/RRCConnectionSetup-tdd.asn1",
+      "type": "RRCConnectionSetup",
+      "bits": 1135,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "uplink_rb_tfs_pairs_checked": 4,
+      "stored_or_broadcast_tfs_dependencies": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/mixed/extreme/DL-CCCH-Message-fdd.asn1",
+      "type": "DL-CCCH-Message",
+      "bits": 1195,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "uplink_rb_tfs_pairs_checked": 4,
+      "stored_or_broadcast_tfs_dependencies": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/mixed/extreme/DL-CCCH-Message-tdd.asn1",
+      "type": "DL-CCCH-Message",
+      "bits": 1139,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "uplink_rb_tfs_pairs_checked": 4,
+      "stored_or_broadcast_tfs_dependencies": 0,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/tutorial/RadioBearerSetup-RB5-fdd.asn1",
+      "type": "RadioBearerSetup",
+      "bits": 130,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "uplink_rb_tfs_pairs_checked": 0,
+      "stored_or_broadcast_tfs_dependencies": 1,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    },
+    {
+      "path": "examples/tutorial/RadioBearerSetup-RB5-tdd.asn1",
+      "type": "RadioBearerSetup",
+      "bits": 129,
+      "encoders_match": true,
+      "status": "pass",
+      "sections": [
+        "8.6.4.8",
+        "8.6.5.1"
+      ],
+      "uplink_rb_tfs_pairs_checked": 0,
+      "stored_or_broadcast_tfs_dependencies": 1,
+      "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+    }
+  ],
+  "old_invalid_configurations_rejected": [
+    {
+      "type": "RRCConnectionSetup",
+      "old_1_6_combination_rejected": true,
+      "diagnostic": "Transport configuration invalid (8.6.4.8/8.6.5.1) at srb-InformationSetupList[0].rb-MappingInfo[0].ul-LogicalChannelMappings[0]: UL dch 1 rlc-SizeList allSizes requires every TFS logicalChannelList to be configured (not allSizes)"
+    },
+    {
+      "type": "SysInfoType5",
+      "old_1_6_combination_rejected": true,
+      "diagnostic": "Transport configuration invalid (8.6.5.1) at SysInfoType5.prach-SystemInformationList[0].rach-TransportFormatSet:commonTransChTFS.tti:tti10[0].logicalChannelList: rach broadcast TFS logicalChannelList must be configured, got allSizes"
+    }
+  ],
+  "normal_sib5_original_r99_wire_match": true,
+  "normal_fdd_mib_and_sib5_value_tags_advanced_to": 2,
+  "input_paths": [
+    "encode",
+    "validate",
+    "add-srb",
+    "CCCH ASN.1/binary/hex wrapping",
+    "BCCH ASN.1/binary/hex loading, including explicit bits and sidecar metadata"
+  ],
+  "scope": "Present broadcast TFS and UL RB/TFS rules. Missing/stored UE context is reported as a dependency; complete RF/UE interoperability is not asserted."
+}

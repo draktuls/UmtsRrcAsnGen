@@ -1,0 +1,35 @@
+-- UMTS RRC Codec: SysInfoTypeSB3; schedule; tdd.
+-- R19 ASN.1 checked; UPER compared with PyCrate and asn1c.
+-- Extreme means populated selected branches, mixed scalar boundaries, lists up to 8.
+-- Fixed-size/minimum-size vectors retain their required length. CHOICE alternatives are exclusive.
+-- RRC setup recipes have at most 4 SRBs/DCHs; TFCS combinations may require 16 entries.
+-- Examples are codec/lab inputs; UE/PHY interoperability is not asserted.
+message InformationElements.SysInfoTypeSB3 ::= {
+  sb3-ValueTag 1,
+  sib-ReferenceList {
+    {
+      sib-Type sysInfoType16 : {
+        predefinedConfigIdentity 0,
+        predefinedConfigValueTag 0
+      },
+      scheduling scheduling : {
+        segCount 1,
+        sib-Pos rep1024 : 3
+      }
+    },
+    {
+      sib-Type sysInfoType17 : NULL,
+      scheduling scheduling : {
+        segCount 1,
+        sib-Pos rep1024 : 4
+      }
+    },
+    {
+      sib-Type sysInfoType18 : 1,
+      scheduling scheduling : {
+        segCount 1,
+        sib-Pos rep1024 : 5
+      }
+    }
+  }
+}

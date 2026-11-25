@@ -1,0 +1,173 @@
+message PDU-definitions.RadioBearerSetup ::= later-than-r3 : {
+  rrc-TransactionIdentifier 2,
+  criticalExtensions criticalExtensions : criticalExtensions : criticalExtensions : criticalExtensions : criticalExtensions : criticalExtensions : criticalExtensions : criticalExtensions : criticalExtensions : laterCriticalExtensions : {
+    r15 {
+      radioBearerSetup-r15 {
+        rrc-StateIndicator cell-DCH,
+        rab-InformationSetupList {
+          {
+            rab-Info {
+              rab-Identity gsm-MAP-RAB-Identity : '07'H,
+              cn-DomainIdentity cs-domain,
+              re-EstablishmentTimer useT314
+            },
+            rb-InformationSetupList {
+              {
+                rb-Identity 7,
+                rlc-InfoChoice rlc-Info : {
+                  ul-RLC-Mode ul-TM-RLC-Mode : {
+                    segmentationIndication FALSE
+                  },
+                  dl-RLC-Mode dl-TM-RLC-Mode : {
+                    segmentationIndication FALSE
+                  },
+                  rlc-OneSidedReEst FALSE
+                },
+                rb-MappingInfo {
+                  {
+                    ul-LogicalChannelMappings oneLogicalChannel : {
+                      ul-TrCH-Type dch-rach-usch : {
+                        ul-TransportChannelType dch : 2,
+                        rlc-SizeList configured : NULL
+                      },
+                      mac-LogicalChannelPriority 7
+                    },
+                    dl-LogicalChannelMappingList {
+                      {
+                        dl-TransportChannelType dch : 2
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        ul-CommonTransChInfo {
+          modeSpecificInfo fdd : {
+            ul-TFCS normalTFCI-Signalling : complete : {
+              ctfcSize ctfc4Bit : {
+                {
+                  ctfc4 0,
+                  powerOffsetInformation {
+                    gainFactorInformation signalledGainFactors : {
+                      modeSpecificInfo fdd : {
+                        gainFactorBetaC 15
+                      },
+                      gainFactorBetaD 15
+                    }
+                  }
+                },
+                {
+                  ctfc4 1,
+                  powerOffsetInformation {
+                    gainFactorInformation signalledGainFactors : {
+                      modeSpecificInfo fdd : {
+                        gainFactorBetaC 15
+                      },
+                      gainFactorBetaD 15
+                    }
+                  }
+                },
+                {
+                  ctfc4 2,
+                  powerOffsetInformation {
+                    gainFactorInformation signalledGainFactors : {
+                      modeSpecificInfo fdd : {
+                        gainFactorBetaC 15
+                      },
+                      gainFactorBetaD 15
+                    }
+                  }
+                },
+                {
+                  ctfc4 3,
+                  powerOffsetInformation {
+                    gainFactorInformation signalledGainFactors : {
+                      modeSpecificInfo fdd : {
+                        gainFactorBetaC 15
+                      },
+                      gainFactorBetaD 15
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        ul-AddReconfTransChInfoList {
+          dch-usch : {
+            ul-TransportChannelType dch,
+            transportChannelIdentity 2,
+            transportFormatSet dedicatedTransChTFS : {
+              tti tti20 : {
+                {
+                  rlc-Size bitMode : sizeType2 : {
+                    part1 4
+                  },
+                  numberOfTbSizeList {
+                    zero : NULL,
+                    one : NULL
+                  },
+                  logicalChannelList allSizes : NULL
+                }
+              },
+              semistaticTF-Information {
+                channelCodingType convolutional : half,
+                rateMatchingAttribute 256,
+                crc-Size crc16
+              }
+            }
+          }
+        },
+        dl-CommonTransChInfo {
+          modeSpecificInfo fdd : {
+            dl-Parameters dl-DCH-TFCS : {
+              tfcs normalTFCI-Signalling : complete : {
+                ctfcSize ctfc4Bit : {
+                  {
+                    ctfc4 0
+                  },
+                  {
+                    ctfc4 1
+                  },
+                  {
+                    ctfc4 2
+                  },
+                  {
+                    ctfc4 3
+                  }
+                }
+              }
+            }
+          }
+        },
+        dl-AddReconfTransChInfoList {
+          {
+            dl-TransportChannelType dch : 2,
+            tfs-SignallingMode explicit-config : dedicatedTransChTFS : {
+              tti tti20 : {
+                {
+                  rlc-Size bitMode : sizeType2 : {
+                    part1 4
+                  },
+                  numberOfTbSizeList {
+                    zero : NULL,
+                    one : NULL
+                  },
+                  logicalChannelList allSizes : NULL
+                }
+              },
+              semistaticTF-Information {
+                channelCodingType convolutional : half,
+                rateMatchingAttribute 256,
+                crc-Size crc16
+              }
+            }
+          }
+        }
+      }
+    },
+    criticalExtensions { }
+  }
+}

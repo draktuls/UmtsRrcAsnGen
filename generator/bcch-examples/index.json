@@ -1,0 +1,1138 @@
+{
+  "format": "generator-bcch-examples-v1",
+  "block_bundles": 80,
+  "message_count": 91,
+  "examples": [
+    {
+      "type": "MasterInformationBlock",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 250,
+      "segments": 2,
+      "sfns": [
+        0,
+        2
+      ],
+      "manifest": "bcch-examples/fdd/MasterInformationBlock/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoTypeSB1",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 297,
+      "segments": 2,
+      "sfns": [
+        4,
+        6
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoTypeSB1/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoTypeSB2",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 418,
+      "segments": 2,
+      "sfns": [
+        12,
+        14
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoTypeSB2/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType1",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 31,
+      "segments": 1,
+      "sfns": [
+        20
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoType1/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType2",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 20,
+      "segments": 1,
+      "sfns": [
+        22
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoType2/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType3",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 75,
+      "segments": 1,
+      "sfns": [
+        28
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoType3/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType4",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 74,
+      "segments": 1,
+      "sfns": [
+        30
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoType4/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType5",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 398,
+      "segments": 2,
+      "sfns": [
+        36,
+        38
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoType5/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType6",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 16,
+      "segments": 1,
+      "sfns": [
+        44
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoType6/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType7",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 17,
+      "segments": 1,
+      "sfns": [
+        46
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoType7/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType11",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 10,
+      "segments": 1,
+      "sfns": [
+        52
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoType11/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType11bis",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 4,
+      "segments": 1,
+      "sfns": [
+        54
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoType11bis/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType11ter",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 3,
+      "segments": 1,
+      "sfns": [
+        60
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoType11ter/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType12",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 9,
+      "segments": 1,
+      "sfns": [
+        62
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoType12/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType13",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 20,
+      "segments": 1,
+      "sfns": [
+        68
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoType13/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType13-1",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 13,
+      "segments": 1,
+      "sfns": [
+        70
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoType13-1/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType13-2",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 13,
+      "segments": 1,
+      "sfns": [
+        76
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoType13-2/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType13-3",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 13,
+      "segments": 1,
+      "sfns": [
+        78
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoType13-3/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType13-4",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 13,
+      "segments": 1,
+      "sfns": [
+        84
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoType13-4/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType15",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 146,
+      "segments": 1,
+      "sfns": [
+        86
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoType15/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType15bis",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 123,
+      "segments": 1,
+      "sfns": [
+        92
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoType15bis/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType15-1",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 78,
+      "segments": 1,
+      "sfns": [
+        94
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoType15-1/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType15-2",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 571,
+      "segments": 3,
+      "sfns": [
+        100,
+        102,
+        108
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoType15-2/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType15-3",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 26,
+      "segments": 1,
+      "sfns": [
+        110
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoType15-3/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType15-4",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 4,
+      "segments": 1,
+      "sfns": [
+        116
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoType15-4/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType15-5",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 3,
+      "segments": 1,
+      "sfns": [
+        118
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoType15-5/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType15-6",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 67,
+      "segments": 1,
+      "sfns": [
+        124
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoType15-6/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType15-7",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 36,
+      "segments": 1,
+      "sfns": [
+        126
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoType15-7/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType15-8",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 3,
+      "segments": 1,
+      "sfns": [
+        132
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoType15-8/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType16",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 156,
+      "segments": 1,
+      "sfns": [
+        134
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoType16/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType18",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 3,
+      "segments": 1,
+      "sfns": [
+        140
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoType18/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType19",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 19,
+      "segments": 1,
+      "sfns": [
+        142
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoType19/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType20",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 72,
+      "segments": 1,
+      "sfns": [
+        148
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoType20/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType21",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 2,
+      "segments": 1,
+      "sfns": [
+        150
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoType21/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType22",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 9,
+      "segments": 1,
+      "sfns": [
+        156
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoType22/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType23",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 7,
+      "segments": 1,
+      "sfns": [
+        158
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoType23/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType24",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 3,
+      "segments": 1,
+      "sfns": [
+        164
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoType24/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType25",
+      "duplex": "fdd",
+      "bch": 1,
+      "source_bits": 7,
+      "segments": 1,
+      "sfns": [
+        166
+      ],
+      "manifest": "bcch-examples/fdd/SysInfoType25/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "MasterInformationBlock",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 259,
+      "segments": 2,
+      "sfns": [
+        0,
+        2
+      ],
+      "manifest": "bcch-examples/tdd/MasterInformationBlock/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoTypeSB3",
+      "duplex": "tdd",
+      "bch": 2,
+      "source_bits": 96,
+      "segments": 1,
+      "sfns": [
+        4
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoTypeSB3/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoTypeSB1",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 297,
+      "segments": 2,
+      "sfns": [
+        4,
+        6
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoTypeSB1/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoTypeSB2",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 410,
+      "segments": 2,
+      "sfns": [
+        12,
+        14
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoTypeSB2/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType1",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 31,
+      "segments": 1,
+      "sfns": [
+        20
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType1/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType2",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 20,
+      "segments": 1,
+      "sfns": [
+        22
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType2/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType3",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 70,
+      "segments": 1,
+      "sfns": [
+        28
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType3/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType4",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 69,
+      "segments": 1,
+      "sfns": [
+        30
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType4/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType5",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 93,
+      "segments": 1,
+      "sfns": [
+        36
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType5/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType5bis",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 93,
+      "segments": 1,
+      "sfns": [
+        38
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType5bis/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType6",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 32,
+      "segments": 1,
+      "sfns": [
+        44
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType6/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType7",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 11,
+      "segments": 1,
+      "sfns": [
+        46
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType7/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType11",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 10,
+      "segments": 1,
+      "sfns": [
+        52
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType11/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType11bis",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 4,
+      "segments": 1,
+      "sfns": [
+        54
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType11bis/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType11ter",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 3,
+      "segments": 1,
+      "sfns": [
+        60
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType11ter/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType12",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 9,
+      "segments": 1,
+      "sfns": [
+        62
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType12/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType13",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 20,
+      "segments": 1,
+      "sfns": [
+        68
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType13/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType13-1",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 13,
+      "segments": 1,
+      "sfns": [
+        70
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType13-1/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType13-2",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 13,
+      "segments": 1,
+      "sfns": [
+        76
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType13-2/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType13-3",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 13,
+      "segments": 1,
+      "sfns": [
+        78
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType13-3/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType13-4",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 13,
+      "segments": 1,
+      "sfns": [
+        84
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType13-4/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType14",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 16,
+      "segments": 1,
+      "sfns": [
+        86
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType14/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType15",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 146,
+      "segments": 1,
+      "sfns": [
+        92
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType15/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType15bis",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 123,
+      "segments": 1,
+      "sfns": [
+        94
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType15bis/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType15-1",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 78,
+      "segments": 1,
+      "sfns": [
+        100
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType15-1/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType15-2",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 571,
+      "segments": 3,
+      "sfns": [
+        102,
+        108,
+        110
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType15-2/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType15-3",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 26,
+      "segments": 1,
+      "sfns": [
+        116
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType15-3/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType15-4",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 4,
+      "segments": 1,
+      "sfns": [
+        118
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType15-4/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType15-5",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 3,
+      "segments": 1,
+      "sfns": [
+        124
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType15-5/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType15-6",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 67,
+      "segments": 1,
+      "sfns": [
+        126
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType15-6/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType15-7",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 36,
+      "segments": 1,
+      "sfns": [
+        132
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType15-7/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType15-8",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 3,
+      "segments": 1,
+      "sfns": [
+        134
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType15-8/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType16",
+      "duplex": "tdd",
+      "bch": 2,
+      "source_bits": 160,
+      "segments": 1,
+      "sfns": [
+        6
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType16/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType17",
+      "duplex": "tdd",
+      "bch": 2,
+      "source_bits": 3,
+      "segments": 1,
+      "sfns": [
+        8
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType17/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType18",
+      "duplex": "tdd",
+      "bch": 2,
+      "source_bits": 3,
+      "segments": 1,
+      "sfns": [
+        10
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType18/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType19",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 19,
+      "segments": 1,
+      "sfns": [
+        140
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType19/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType20",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 72,
+      "segments": 1,
+      "sfns": [
+        142
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType20/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType21",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 2,
+      "segments": 1,
+      "sfns": [
+        148
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType21/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType22",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 9,
+      "segments": 1,
+      "sfns": [
+        150
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType22/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType23",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 7,
+      "segments": 1,
+      "sfns": [
+        156
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType23/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType24",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 3,
+      "segments": 1,
+      "sfns": [
+        158
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType24/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    },
+    {
+      "type": "SysInfoType25",
+      "duplex": "tdd",
+      "bch": 1,
+      "source_bits": 7,
+      "segments": 1,
+      "sfns": [
+        164
+      ],
+      "manifest": "bcch-examples/tdd/SysInfoType25/messages.json",
+      "encoders_match": true,
+      "c_cross_decode": true,
+      "reassembly_matches": true
+    }
+  ]
+}

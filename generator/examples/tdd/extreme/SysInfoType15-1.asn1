@@ -1,0 +1,40 @@
+-- UMTS RRC Codec: SysInfoType15-1; extreme; tdd.
+-- R19 ASN.1 checked; UPER compared with PyCrate and asn1c.
+-- Extreme means populated selected branches, mixed scalar boundaries, lists up to 8.
+-- Fixed-size/minimum-size vectors retain their required length. CHOICE alternatives are exclusive.
+-- RRC setup recipes have at most 4 SRBs/DCHs; TFCS combinations may require 16 entries.
+-- Examples are codec/lab inputs; UE/PHY interoperability is not asserted.
+message InformationElements.SysInfoType15-1 ::= {
+  ue-positioning-GPS-DGPS-Corrections {
+    gps-TOW 151199,
+    statusHealth udre-1-0,
+    dgps-CorrectionSatInfoList {
+      {
+        satID 47,
+        iode 255,
+        udre between4-and-8,
+        prc -2047,
+        rrc 63,
+        dummy1 126,
+        dummy2 -4
+      }
+    }
+  },
+  v920NonCriticalExtensions {
+    sysInfoType15-1-v920ext {
+      ue-positioning-GPS-DGPS-Corrections {
+        dgps-CorrectionSatInfoList {
+          {
+            udreGrowthRate growth-10,
+            udreValidityTime val-20sec
+          },
+          {
+            udreGrowthRate growth-4,
+            udreValidityTime val-2560sec
+          }
+        }
+      }
+    },
+    nonCriticalExtensions { }
+  }
+}

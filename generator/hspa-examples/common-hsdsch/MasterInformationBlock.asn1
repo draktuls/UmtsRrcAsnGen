@@ -1,0 +1,95 @@
+message InformationElements.MasterInformationBlock ::= {
+  mib-ValueTag 3,
+  plmn-Type gsm-MAP : {
+    plmn-Identity {
+      mcc {
+        0,
+        0,
+        1
+      },
+      mnc {
+        0,
+        1
+      }
+    }
+  },
+  sibSb-ReferenceList {
+    {
+      sibSb-Type sysInfoType1 : 1,
+      scheduling {
+        scheduling {
+          sib-Pos rep1024 : 10
+        }
+      }
+    },
+    {
+      sibSb-Type sysInfoType2 : 1,
+      scheduling {
+        scheduling {
+          sib-Pos rep1024 : 11
+        }
+      }
+    },
+    {
+      sibSb-Type sysInfoType3 : 1,
+      scheduling {
+        scheduling {
+          sib-Pos rep1024 : 14
+        }
+      }
+    },
+    {
+      sibSb-Type sysInfoType4 : 1,
+      scheduling {
+        scheduling {
+          sib-Pos rep1024 : 15
+        }
+      }
+    },
+    {
+      sibSb-Type sysInfoType5 : 3,
+      scheduling {
+        scheduling {
+          segCount 3,
+          sib-Pos rep1024 : 86,
+          sib-PosOffsetInfo {
+            so2,
+            so6
+          }
+        }
+      }
+    },
+    {
+      sibSb-Type sysInfoType6 : 1,
+      scheduling {
+        scheduling {
+          sib-Pos rep1024 : 22
+        }
+      }
+    },
+    {
+      sibSb-Type sysInfoTypeSB1 : 1,
+      scheduling {
+        scheduling {
+          segCount 2,
+          sib-Pos rep1024 : 2,
+          sib-PosOffsetInfo {
+            so2
+          }
+        }
+      }
+    },
+    {
+      sibSb-Type sysInfoTypeSB2 : 1,
+      scheduling {
+        scheduling {
+          segCount 2,
+          sib-Pos rep1024 : 6,
+          sib-PosOffsetInfo {
+            so2
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "module": "Class-definitions",
+  "type": "DL-CCCH-Message",
+  "encoding": "UPER",
+  "engine": "compare",
+  "bits": 1139,
+  "bytes": 143,
+  "padding_bits": 5,
+  "hex": "3167120020200000000020008000080008f0348d000840042c6eaa4a80d0229408c4c6eaa4a80d044a41146c6eaa4a80d066b4199c0081e008864298e84a96c6b9f06008258222ff6088258222ff6108258222ff6188258222ff6c0040f00443214c74254b635cf1800412c1117fb0108258222ff604104b0445fec0c2096088bfd94180070c43cc0b18301e221dc0",
+  "rrc_release_audit": {
+    "standard": "3GPP TS 25.331 V3.21.0 Release 1999",
+    "release": "r3",
+    "later_extensions": false,
+    "reference_uper_match": true,
+    "reference_bits": 1139,
+    "enhanced_dtx_drx": "absent (R7 feature)",
+    "basic_utran_drx_coefficient": 6,
+    "conditional_rules": [
+      "no setup integrity protection",
+      "no R4+ noncritical extensions",
+      "no R3 DL rate-matching restriction",
+      "consistent explicit initial DPCH timing"
+    ],
+    "scope": "Historical ASN.1/wire and listed presence rules; UE/RF/context interoperability is not asserted"
+  },
+  "transport_config_audit": {
+    "status": "pass",
+    "sections": [
+      "8.6.4.8",
+      "8.6.5.1"
+    ],
+    "uplink_rb_tfs_pairs_checked": 4,
+    "stored_or_broadcast_tfs_dependencies": 0,
+    "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+  },
+  "rrc_setup_timing": {
+    "release": "r3",
+    "check": "FDD CELL_DCH first-RL DPCH timing",
+    "errors": [],
+    "status": "not-applicable"
+  },
+  "match": true,
+  "channel": "DL-CCCH",
+  "message_choice": "rrcConnectionSetup",
+  "payload_type": "RRCConnectionSetup",
+  "payload_bits": 1135,
+  "payload_bytes": 142,
+  "payload_hex": "167120020200000000020008000080008f0348d000840042c6eaa4a80d0229408c4c6eaa4a80d044a41146c6eaa4a80d066b4199c0081e008864298e84a96c6b9f06008258222ff6088258222ff6108258222ff6188258222ff6c0040f00443214c74254b635cf1800412c1117fb0108258222ff604104b0445fec0c2096088bfd94180070c43cc0b18301e221dc",
+  "integrity_present": false,
+  "integrity_mac_computed": false,
+  "payload_round_trip": true
+}

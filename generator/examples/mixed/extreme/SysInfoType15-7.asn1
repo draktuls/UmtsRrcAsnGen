@@ -1,0 +1,158 @@
+-- Mixed set: this payload has the same encoding under both mode policies; applicability notes still apply.
+-- UMTS RRC Codec: SysInfoType15-7; extreme; fdd.
+-- R19 ASN.1 checked; UPER compared with PyCrate and asn1c.
+-- Extreme means populated selected branches, mixed scalar boundaries, lists up to 8.
+-- Fixed-size/minimum-size vectors retain their required length. CHOICE alternatives are exclusive.
+-- RRC setup recipes have at most 4 SRBs/DCHs; TFCS combinations may require 16 entries.
+-- Examples are codec/lab inputs; UE/PHY interoperability is not asserted.
+message InformationElements.SysInfoType15-7 ::= {
+  ue-positioning-GANSS-DataBitAssistance {
+    ganss-tod 44,
+    dataBitAssistanceList {
+      {
+        satID 31,
+        dataBitAssistanceSgnList {
+          {
+            ganss-signal-id 7,
+            data-bits '0'B
+          },
+          {
+            ganss-signal-id 3,
+            data-bits 'AAAAAAAA'H
+          },
+          {
+            ganss-signal-id 1,
+            data-bits 'FFFF'H
+          }
+        }
+      },
+      {
+        satID 1,
+        dataBitAssistanceSgnList {
+          {
+            ganss-signal-id 7,
+            data-bits '0'B
+          }
+        }
+      },
+      {
+        satID 62,
+        dataBitAssistanceSgnList {
+          {
+            ganss-signal-id 7,
+            data-bits '0'B
+          },
+          {
+            ganss-signal-id 3,
+            data-bits 'AAAAAAAA'H
+          },
+          {
+            ganss-signal-id 1,
+            data-bits 'FFFF'H
+          },
+          {
+            ganss-signal-id 6,
+            data-bits '11'B
+          },
+          {
+            ganss-signal-id 1,
+            data-bits '1111111111111111111111111111111'B
+          },
+          {
+            ganss-signal-id 5,
+            data-bits '00'H
+          },
+          {
+            ganss-signal-id 2,
+            data-bits 'FFFFFF'H
+          },
+          {
+            ganss-signal-id 0,
+            data-bits '00000000000'B
+          }
+        }
+      },
+      {
+        satID 15,
+        dataBitAssistanceSgnList {
+          {
+            ganss-signal-id 7,
+            data-bits '0'B
+          },
+          {
+            ganss-signal-id 3,
+            data-bits 'AAAAAAAA'H
+          },
+          {
+            ganss-signal-id 1,
+            data-bits 'FFFF'H
+          },
+          {
+            ganss-signal-id 6,
+            data-bits '11'B
+          }
+        }
+      },
+      {
+        satID 47,
+        dataBitAssistanceSgnList {
+          {
+            ganss-signal-id 7,
+            data-bits '0'B
+          },
+          {
+            ganss-signal-id 3,
+            data-bits 'AAAAAAAA'H
+          }
+        }
+      },
+      {
+        satID 21,
+        dataBitAssistanceSgnList {
+          {
+            ganss-signal-id 7,
+            data-bits '0'B
+          },
+          {
+            ganss-signal-id 3,
+            data-bits 'AAAAAAAA'H
+          },
+          {
+            ganss-signal-id 1,
+            data-bits 'FFFF'H
+          },
+          {
+            ganss-signal-id 6,
+            data-bits '11'B
+          },
+          {
+            ganss-signal-id 1,
+            data-bits '1111111111111111111111111111111'B
+          },
+          {
+            ganss-signal-id 5,
+            data-bits '00'H
+          },
+          {
+            ganss-signal-id 2,
+            data-bits 'FFFFFF'H
+          }
+        }
+      },
+      {
+        satID 0,
+        dataBitAssistanceSgnList {
+          {
+            ganss-signal-id 7,
+            data-bits '0'B
+          },
+          {
+            ganss-signal-id 3,
+            data-bits 'AAAAAAAA'H
+          }
+        }
+      }
+    }
+  },
+  nonCriticalExtensions { }
+}

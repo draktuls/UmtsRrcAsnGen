@@ -1,0 +1,54 @@
+R3 initial DPCH timing - UMTS RRC Codec 1.7.0
+
+Connection setup generation defaults to Release 3. Read R3-SETUP.txt, R3-AUDIT.json
+and R3-FIELDS.csv for the complete historical-schema and presence audit.
+
+The earlier zero-offset repair remains: an initial CELL_DCH FDD plan should
+explicitly provide defaultDPCH-OffsetValue and a consistent first-RL frame
+offset. The generator rejects a known incomplete/inconsistent initial pair;
+--dpch-offset-chips repairs an older edited file in the encoded output.
+
+From the generator directory, with your actual UE identity and assigned IDs:
+
+    .\ccch_wrapper.exe examples\fdd\normal\RRCConnectionSetup.asn1 --rrc-release r3 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --dpch-offset-chips 0 --out-dir output-r3
+
+Append your --imsi argument when required. Zero is the authored example, not
+an automatic measurement or adjustment of the physical transmitter.
+
+For ordinary FDD DPCH at CELL_DCH entry:
+    default_offset_chips mod 38400 = first_RL_frame_offset_chips
+
+DefaultDPCH-OffsetValueFDD is an ASN.1 integer 0..599 in units of 512 chips.
+DPCH-FrameOffset is an ASN.1 integer 0..149 in units of 256 chips. The CLI
+argument accepts actual chips, 0..306688 in multiples of 512. A 512-chip offset
+therefore encodes default IE=1 and frame IE=2, not equal integer IE values.
+Only the first RL frame offset is adjusted; other RL timings are cell-specific.
+TDD and F-DPCH are different timing configurations and are not tuned by this flag.
+
+All authored R3 FDD profiles have explicit zero DOFF/frame offset. TDD recipes
+include their explicit zero-frame default offset. Conditional transmit-diversity,
+compressed-mode and SSDT groups are not arbitrarily enabled by the setup profile.
+
+For R19 HSPA setup select --rrc-release r19. Per-RL
+cell-id is not in the base R3 layout, so --cell-identity cannot add an R4
+extension. Inspect SIB3 and the serving-cell context instead.
+
+The latest UE excerpt reports successful DPCH and DL RL processing after the
+offset repair. R7-specific getter warnings do not establish that R7 IEs were
+transmitted or that those lines caused a subsequent failure. The normal R3
+payload is compatible with the original Release-1999 schema. Basic R3 DRX
+remains mandatory and must not be removed to silence an enhanced-R7 getter.
+
+SETUP-FINDINGS.json preserves the historical 1.4 -> 1.5 missing-DOFF experiment
+(664 -> 674 meaningful bits). It is not the current 1.7 packet-size declaration;
+use catalog.json or current output metadata for those lengths. New R3 checks
+and profile corrections are recorded in R3-AUDIT.json and R3-CHANGES.json.
+
+Matching codecs and the historical schema do not establish RF timing, channel
+resource agreement, RLC/MAC implementation state or successful UE connection.
+The actual NodeB configuration, UE capability and live RNC identity/transaction
+context still need to match the values in the message.
+
+Primary references: original TS 25.331 V3.21.0 Release 1999, sections 8.5.15,
+8.6.6.14 and 8.6.6.28; published ASN.1 default/frame offset definitions.
+https://www.etsi.org/deliver/etsi_ts/125300_125399/125331/03.21.00_60/ts_125331v032100p.pdf

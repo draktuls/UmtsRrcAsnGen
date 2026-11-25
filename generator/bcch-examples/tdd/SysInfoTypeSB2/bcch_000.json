@@ -1,0 +1,22 @@
+{
+  "module": "Class-definitions",
+  "type": "BCCH-BCH-Message",
+  "encoding": "UPER",
+  "engine": "compare",
+  "bits": 246,
+  "bytes": 31,
+  "padding_bits": 2,
+  "hex": "00c3c19e0102a8902b9040baa1032b0065033120b80103ac040ef4103eb140",
+  "match": true,
+  "index": 0,
+  "segment_kind": "first",
+  "sfn": 12,
+  "sfn_prime": 6,
+  "sib_type": "SysInfoTypeSB2",
+  "sib_tag": "schedulingBlock2",
+  "bch": 1,
+  "source_bit_offset": 0,
+  "source_fragment_bits": 222,
+  "sib_data_field_bits": 222,
+  "sib_fixed_padding_bits": 0
+}

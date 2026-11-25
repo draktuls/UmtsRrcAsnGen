@@ -1,0 +1,19 @@
+message PDU-definitions.InitialDirectTransfer ::= {
+  cn-DomainIdentity ps-domain,
+  intraDomainNasNodeSelector {
+    version release99 : {
+      cn-Type gsm-Map-IDNNS : {
+        routingbasis iMSIcauseUEinitiatedEvent : {
+          routingparameter '0000000000'B
+        },
+        dummy FALSE
+      }
+    }
+  },
+  nas-Message '080102000071000008091010000000001000F110000101050384000000'H,
+  v3a0NonCriticalExtensions {
+    initialDirectTransfer-v3a0ext {
+      start-Value '00000'H
+    }
+  }
+}

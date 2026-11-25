@@ -1,0 +1,19 @@
+--- a/constr_SET_OF.c
++++ b/constr_SET_OF.c
+@@ -964,6 +964,7 @@
+ 
+ 		for(i = 0; i < nelems; i++) {
+ 			void *ptr = 0;
++			size_t moved_before = pd->moved;
+ 			ASN_DEBUG("SET OF %s decoding", elm->type->name);
+ 			rv = elm->type->op->uper_decoder(opt_codec_ctx, elm->type,
+ 				elm->encoding_constraints.per_constraints, &ptr, pd);
+@@ -971,7 +972,7 @@
+ 				td->name, elm->type->name, rv.code, ptr);
+ 			if(rv.code == RC_OK) {
+ 				if(ASN_SET_ADD(list, ptr) == 0) {
+-                    if(rv.consumed == 0 && nelems > 200) {
++                    if(pd->moved == moved_before && nelems > 200) {
+                         /* Protect from SET OF NULL compression bombs. */
+                         ASN__DECODE_FAILED;
+                     }

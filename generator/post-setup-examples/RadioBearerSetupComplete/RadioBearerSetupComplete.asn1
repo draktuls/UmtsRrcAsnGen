@@ -1,0 +1,3 @@
+message PDU-definitions.RadioBearerSetupComplete ::= {
+  rrc-TransactionIdentifier 0
+}

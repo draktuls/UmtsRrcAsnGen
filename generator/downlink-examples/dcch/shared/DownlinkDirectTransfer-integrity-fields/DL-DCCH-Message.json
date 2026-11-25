@@ -1,0 +1,22 @@
+{
+  "module": "Class-definitions",
+  "type": "DL-DCCH-Message",
+  "encoding": "UPER",
+  "engine": "compare",
+  "bits": 83,
+  "bytes": 11,
+  "padding_bits": 5,
+  "hex": "c4d5e6f7f94a0040101fe0",
+  "match": true,
+  "channel": "DL-DCCH",
+  "message_choice": "downlinkDirectTransfer",
+  "payload_type": "DownlinkDirectTransfer",
+  "payload_bits": 41,
+  "payload_bytes": 6,
+  "payload_hex": "280100407f80",
+  "integrity_present": true,
+  "integrity_mac_computed": false,
+  "integrity_mac": "89abcdef",
+  "integrity_sequence": 15,
+  "payload_round_trip": true
+}

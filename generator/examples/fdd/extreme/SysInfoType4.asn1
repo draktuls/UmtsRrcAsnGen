@@ -1,0 +1,190 @@
+-- UMTS RRC Codec: SysInfoType4; extreme; fdd.
+-- R19 ASN.1 checked; UPER compared with PyCrate and asn1c.
+-- Extreme means populated selected branches, mixed scalar boundaries, lists up to 8.
+-- Fixed-size/minimum-size vectors retain their required length. CHOICE alternatives are exclusive.
+-- RRC setup recipes have at most 4 SRBs/DCHs; TFCS combinations may require 16 entries.
+-- Examples are codec/lab inputs; UE/PHY interoperability is not asserted.
+message InformationElements.SysInfoType4 ::= {
+  cellIdentity 'FFFFFFF'H,
+  cellSelectReselectInfo {
+    mappingInfo {
+      {
+        rat utra-TDD,
+        mappingFunctionParameterList {
+          {
+            functionType functionType2,
+            mapParameter1 31,
+            mapParameter2 126,
+            upperLimit 1
+          },
+          {
+            functionType functionType2,
+            mapParameter1 95,
+            mapParameter2 31,
+            upperLimit 91
+          }
+        }
+      },
+      {
+        rat utra-TDD,
+        mappingFunctionParameterList {
+          {
+            functionType functionType2,
+            mapParameter1 31,
+            mapParameter2 126,
+            upperLimit 1
+          }
+        }
+      },
+      {
+        rat gsm,
+        mappingFunctionParameterList {
+          {
+            functionType functionType2,
+            mapParameter1 31,
+            mapParameter2 126,
+            upperLimit 1
+          }
+        }
+      },
+      {
+        rat utra-FDD,
+        mappingFunctionParameterList {
+          {
+            functionType functionType2,
+            mapParameter1 31,
+            mapParameter2 126,
+            upperLimit 1
+          },
+          {
+            functionType functionType2,
+            mapParameter1 95,
+            mapParameter2 31,
+            upperLimit 91
+          },
+          {
+            functionType functionType3,
+            mapParameter1 42,
+            mapParameter2 95,
+            upperLimit 46
+          }
+        }
+      }
+    },
+    cellSelectQualityMeasure cpich-Ec-N0 : {
+      q-HYST-2-S 5
+    },
+    modeSpecificInfo fdd : {
+      s-Intrasearch -15,
+      s-Intersearch 10,
+      s-SearchHCS -29,
+      rat-List {
+        {
+          rat-Identifier gsm,
+          s-SearchRAT 3,
+          s-HCS-RAT -53,
+          s-Limit-SearchRAT -15
+        },
+        {
+          rat-Identifier cdma2000,
+          s-SearchRAT -8,
+          s-HCS-RAT 45,
+          s-Limit-SearchRAT 9
+        }
+      },
+      q-QualMin -12,
+      q-RxlevMin -57
+    },
+    q-Hyst-l-S 10,
+    t-Reselection-S 30,
+    hcs-ServingCellInformation {
+      hcs-PRIO 6,
+      q-HCS 0,
+      t-CR-Max t30 : {
+        n-CR 6,
+        t-CRMaxHyst t60
+      }
+    },
+    maxAllowedUL-TX-Power -49
+  },
+  cellAccessRestriction {
+    cellBarred barred : {
+      intraFreqCellReselectionInd allowed,
+      t-Barred s320
+    },
+    cellReservedForOperatorUse notReserved,
+    cellReservationExtension notReserved,
+    accessClassBarredList {
+      barred,
+      barred,
+      barred,
+      notBarred,
+      barred,
+      notBarred,
+      barred,
+      barred,
+      barred,
+      barred,
+      barred,
+      notBarred,
+      barred,
+      notBarred,
+      barred,
+      barred
+    }
+  },
+  v4b0NonCriticalExtensions {
+    sysInfoType4-v4b0ext {
+      mapping-LCR {
+        mappingFunctionParameterList {
+          {
+            functionType functionType2,
+            mapParameter1 31,
+            mapParameter2 63,
+            upperLimit 90
+          },
+          {
+            functionType functionType3,
+            mapParameter1 95,
+            mapParameter2 1,
+            upperLimit 23
+          }
+        }
+      }
+    },
+    v590NonCriticalExtension {
+      sysInfoType4-v590ext {
+        cellSelectReselectInfo-v590ext {
+          deltaQrxlevmin -2,
+          deltaQhcs -2
+        }
+      },
+      v5b0NonCriticalExtension {
+        sysInfoType4-v5b0ext {
+          cellSelectReselectInfoPCHFACH-v5b0ext {
+            q-Hyst-l-S-PCH 20,
+            q-Hyst-l-S-FACH 30,
+            q-Hyst-2-S-PCH 10,
+            q-Hyst-2-S-FACH 0,
+            t-Reselection-S-PCH 0,
+            t-Reselection-S-FACH 1
+          }
+        },
+        v5c0NonCriticalExtension {
+          sysInfoType4-v5c0ext {
+            cellSelectReselectInfoTreselectionScaling-v5c0ext {
+              non-HCS-t-CR-Max t30 : {
+                n-CR 2,
+                t-CRMaxHyst notUsed
+              },
+              speedDependentScalingFactor 9,
+              interFrequencyTreselectionScalingFactor 4,
+              interRATTreselectionScalingFactor 9
+            }
+          },
+          nonCriticalExtensions { }
+        }
+      }
+    }
+  }
+}

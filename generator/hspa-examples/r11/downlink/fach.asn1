@@ -1,0 +1,215 @@
+message PDU-definitions.RRCConnectionSetup ::= later-than-r3 : {
+  initialUE-Identity imsi : {
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+  },
+  rrc-TransactionIdentifier 0,
+  criticalExtensions criticalExtensions : criticalExtensions : criticalExtensions : criticalExtensions : criticalExtensions : criticalExtensions : criticalExtensions : r11 : {
+    rrcConnectionSetup-r11 {
+      new-U-RNTI {
+        srnc-Identity '001'H,
+        s-RNTI '00001'H
+      },
+      new-c-RNTI '0001'H,
+      rrc-StateIndicator cell-FACH,
+      utran-DRX-CycleLengthCoeff {
+        drx-CycleLengthCoefficient 6
+      },
+      supportForChangeOfUE-Capability TRUE,
+      specificationMode complete : {
+        srb-InformationSetupList {
+          {
+            rb-Identity 1,
+            rlc-InfoChoice rlc-Info : {
+              ul-RLC-Mode ul-UM-RLC-Mode : { },
+              dl-RLC-Mode dl-UM-RLC-Mode : {
+                dl-UM-RLC-LI-size size7
+              },
+              rlc-OneSidedReEst FALSE
+            },
+            rb-MappingInfo {
+              {
+                ul-LogicalChannelMappings oneLogicalChannel : {
+                  ul-TrCH-Type dch-rach-usch : {
+                    ul-TransportChannelType rach : NULL,
+                    logicalChannelIdentity 1,
+                    rlc-SizeList explicitList : {
+                      {
+                        rlc-SizeIndex 1
+                      }
+                    }
+                  },
+                  mac-LogicalChannelPriority 1
+                },
+                dl-LogicalChannelMappingList {
+                  {
+                    dl-TransportChannelType fach : NULL,
+                    logicalChannelIdentity 1
+                  }
+                }
+              }
+            }
+          },
+          {
+            rb-Identity 2,
+            rlc-InfoChoice rlc-Info : {
+              ul-RLC-Mode ul-AM-RLC-Mode : {
+                transmissionRLC-Discard noDiscard : dat8,
+                transmissionWindowSize tw128,
+                timerRST tr300,
+                max-RST rst1,
+                pollingInfo {
+                  timerPoll tp200,
+                  poll-PDU pdu8,
+                  lastTransmissionPDU-Poll TRUE,
+                  lastRetransmissionPDU-Poll TRUE
+                }
+              },
+              dl-RLC-Mode dl-AM-RLC-Mode : {
+                dl-RLC-PDU-size fixedSize : sizeType1 : 22,
+                inSequenceDelivery TRUE,
+                receivingWindowSize rw128,
+                dl-RLC-StatusInfo {
+                  missingPDU-Indicator FALSE
+                }
+              },
+              rlc-OneSidedReEst FALSE
+            },
+            rb-MappingInfo {
+              {
+                ul-LogicalChannelMappings oneLogicalChannel : {
+                  ul-TrCH-Type dch-rach-usch : {
+                    ul-TransportChannelType rach : NULL,
+                    logicalChannelIdentity 2,
+                    rlc-SizeList explicitList : {
+                      {
+                        rlc-SizeIndex 1
+                      }
+                    }
+                  },
+                  mac-LogicalChannelPriority 2
+                },
+                dl-LogicalChannelMappingList {
+                  {
+                    dl-TransportChannelType fach : NULL,
+                    logicalChannelIdentity 2
+                  }
+                }
+              }
+            }
+          },
+          {
+            rb-Identity 3,
+            rlc-InfoChoice rlc-Info : {
+              ul-RLC-Mode ul-AM-RLC-Mode : {
+                transmissionRLC-Discard noDiscard : dat8,
+                transmissionWindowSize tw128,
+                timerRST tr300,
+                max-RST rst4,
+                pollingInfo {
+                  timerPoll tp200,
+                  poll-PDU pdu8,
+                  lastTransmissionPDU-Poll TRUE,
+                  lastRetransmissionPDU-Poll TRUE
+                }
+              },
+              dl-RLC-Mode dl-AM-RLC-Mode : {
+                dl-RLC-PDU-size fixedSize : sizeType1 : 22,
+                inSequenceDelivery TRUE,
+                receivingWindowSize rw128,
+                dl-RLC-StatusInfo {
+                  missingPDU-Indicator FALSE
+                }
+              },
+              rlc-OneSidedReEst FALSE
+            },
+            rb-MappingInfo {
+              {
+                ul-LogicalChannelMappings oneLogicalChannel : {
+                  ul-TrCH-Type dch-rach-usch : {
+                    ul-TransportChannelType rach : NULL,
+                    logicalChannelIdentity 3,
+                    rlc-SizeList explicitList : {
+                      {
+                        rlc-SizeIndex 1
+                      }
+                    }
+                  },
+                  mac-LogicalChannelPriority 3
+                },
+                dl-LogicalChannelMappingList {
+                  {
+                    dl-TransportChannelType fach : NULL,
+                    logicalChannelIdentity 3
+                  }
+                }
+              }
+            }
+          },
+          {
+            rb-Identity 4,
+            rlc-InfoChoice rlc-Info : {
+              ul-RLC-Mode ul-AM-RLC-Mode : {
+                transmissionRLC-Discard noDiscard : dat8,
+                transmissionWindowSize tw128,
+                timerRST tr300,
+                max-RST rst4,
+                pollingInfo {
+                  timerPoll tp200,
+                  poll-PDU pdu8,
+                  lastTransmissionPDU-Poll TRUE,
+                  lastRetransmissionPDU-Poll TRUE
+                }
+              },
+              dl-RLC-Mode dl-AM-RLC-Mode : {
+                dl-RLC-PDU-size fixedSize : sizeType1 : 22,
+                inSequenceDelivery TRUE,
+                receivingWindowSize rw128,
+                dl-RLC-StatusInfo {
+                  missingPDU-Indicator FALSE
+                }
+              },
+              rlc-OneSidedReEst FALSE
+            },
+            rb-MappingInfo {
+              {
+                ul-LogicalChannelMappings oneLogicalChannel : {
+                  ul-TrCH-Type dch-rach-usch : {
+                    ul-TransportChannelType rach : NULL,
+                    logicalChannelIdentity 4,
+                    rlc-SizeList explicitList : {
+                      {
+                        rlc-SizeIndex 1
+                      }
+                    }
+                  },
+                  mac-LogicalChannelPriority 4
+                },
+                dl-LogicalChannelMappingList {
+                  {
+                    dl-TransportChannelType fach : NULL,
+                    logicalChannelIdentity 4
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      maxAllowedUL-TX-Power 21
+    }
+  }
+}

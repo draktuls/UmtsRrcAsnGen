@@ -1,0 +1,68 @@
+-- UMTS RRC Codec: SysInfoType8; normal; tdd.
+-- R19 ASN.1 checked; UPER compared with PyCrate and asn1c.
+-- Extreme means populated selected branches, mixed scalar boundaries, lists up to 8.
+-- Fixed-size/minimum-size vectors retain their required length. CHOICE alternatives are exclusive.
+-- RRC setup recipes have at most 4 SRBs/DCHs; TFCS combinations may require 16 entries.
+-- Examples are codec/lab inputs; UE/PHY interoperability is not asserted.
+-- Legacy payload: R19 scheduling dummy alternatives must not be transmitted.
+message InformationElements.SysInfoType8 ::= {
+  dummy1 {
+    backoffControlParams {
+      n-AP-RetransMax 32,
+      n-AccessFails 32,
+      nf-BO-NoAICH 0,
+      ns-BO-Busy 0,
+      nf-BO-AllBusy 0,
+      nf-BO-Mismatch 0,
+      t-CPCH ct0
+    },
+    powerControlAlgorithm algorithm1 : 0,
+    dl-DPCCH-BER 0
+  },
+  dummy2 {
+    {
+      cpch-SetID 8,
+      transportFormatSet dedicatedTransChTFS : {
+        tti tti10 : {
+          {
+            rlc-Size bitMode : sizeType1 : 0,
+            numberOfTbSizeList {
+              zero : NULL
+            },
+            logicalChannelList allSizes : NULL
+          }
+        },
+        semistaticTF-Information {
+          channelCodingType noCoding : NULL,
+          rateMatchingAttribute 128,
+          crc-Size crc12
+        }
+      },
+      tfcs normalTFCI-Signalling : complete : {
+        ctfcSize ctfc2Bit : {
+          {
+            ctfc2 0
+          }
+        }
+      },
+      ap-PreambleScramblingCode 0,
+      ap-AICH-ChannelisationCode 0,
+      cd-PreambleScramblingCode 0,
+      cd-CA-ICH-ChannelisationCode 0,
+      deltaPp-m 0,
+      ul-DPCCH-SlotFormat slf1,
+      n-StartMessage 4,
+      n-EOT 0,
+      channelAssignmentActive notActive : NULL,
+      cpch-StatusIndicationMode pa-mode,
+      pcpch-ChannelInfoList {
+        {
+          pcpch-UL-ScramblingCode 0,
+          pcpch-DL-ChannelisationCode 0,
+          pcp-Length as0
+        }
+      }
+    }
+  },
+  dummy3 0
+}

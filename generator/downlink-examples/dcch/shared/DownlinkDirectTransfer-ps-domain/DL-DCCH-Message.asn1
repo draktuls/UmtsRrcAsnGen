@@ -1,0 +1,9 @@
+message Class-definitions.DL-DCCH-Message ::= {
+  message downlinkDirectTransfer : r3 : {
+    downlinkDirectTransfer-r3 {
+      rrc-TransactionIdentifier 2,
+      cn-DomainIdentity ps-domain,
+      nas-Message '0080FF'H
+    }
+  }
+}

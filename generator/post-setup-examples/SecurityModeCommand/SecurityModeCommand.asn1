@@ -1,0 +1,16 @@
+message PDU-definitions.SecurityModeCommand ::= r3 : {
+  securityModeCommand-r3 {
+    rrc-TransactionIdentifier 1,
+    securityCapability {
+      cipheringAlgorithmCap '0003'H -- uea1 | uea0 --,
+      integrityProtectionAlgorithmCap '0002'H -- uia1 --
+    },
+    integrityProtectionModeInfo {
+      integrityProtectionModeCommand startIntegrityProtection : {
+        integrityProtInitNumber '10203040'H
+      },
+      integrityProtectionAlgorithm uia1
+    },
+    cn-DomainIdentity ps-domain
+  }
+}

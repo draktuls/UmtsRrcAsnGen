@@ -1,0 +1,26 @@
+{
+  "note": "UPER encoder bytes agree. The unmodified Windows asn1c NativeInteger DER export loses the positive leading zero for unsigned values above LONG_MAX. The public generator decode command uses PyCrate. The separate local corrected codec passes every catalog cross-decode.",
+  "baseline_der_findings": [
+    {
+      "path": "examples/fdd/extreme/SysInfoType15.asn1",
+      "type": "SysInfoType15",
+      "error": "UTRAN-GPSReferenceTime.utran-GPSTimingOfCell.ls-part: INTEGER value out of constraint, -1073741825"
+    },
+    {
+      "path": "examples/tdd/extreme/SysInfoType15.asn1",
+      "type": "SysInfoType15",
+      "error": "UTRAN-GPSReferenceTime.utran-GPSTimingOfCell.ls-part: INTEGER value out of constraint, -1073741825"
+    },
+    {
+      "path": "examples/mixed/extreme/SysInfoType15-fdd.asn1",
+      "type": "SysInfoType15",
+      "error": "UTRAN-GPSReferenceTime.utran-GPSTimingOfCell.ls-part: INTEGER value out of constraint, -1073741825"
+    },
+    {
+      "path": "examples/mixed/extreme/SysInfoType15-tdd.asn1",
+      "type": "SysInfoType15",
+      "error": "UTRAN-GPSReferenceTime.utran-GPSTimingOfCell.ls-part: INTEGER value out of constraint, -1073741825"
+    }
+  ],
+  "corrected_passes": 475
+}

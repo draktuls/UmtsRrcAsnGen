@@ -1,0 +1,30 @@
+{
+  "module": "Class-definitions",
+  "type": "DL-DCCH-Message",
+  "encoding": "UPER",
+  "engine": "compare",
+  "bits": 109,
+  "bytes": 14,
+  "padding_bits": 3,
+  "hex": "3800400000007120691a01108048",
+  "transport_config_audit": {
+    "status": "pass",
+    "sections": [
+      "8.6.4.8",
+      "8.6.5.1"
+    ],
+    "uplink_rb_tfs_pairs_checked": 0,
+    "stored_or_broadcast_tfs_dependencies": 1,
+    "scope": "Supplied common TFS and UL RB/TFS relationships; stored UE context and RF allocation are not asserted"
+  },
+  "match": true,
+  "channel": "DL-DCCH",
+  "message_choice": "radioBearerSetup",
+  "payload_type": "RadioBearerSetup",
+  "payload_bits": 103,
+  "payload_bytes": 13,
+  "payload_hex": "00100000001c481a4680442012",
+  "integrity_present": false,
+  "integrity_mac_computed": false,
+  "payload_round_trip": true
+}

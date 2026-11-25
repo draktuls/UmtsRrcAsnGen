@@ -1,0 +1,202 @@
+-- UMTS RRC Codec: SysInfoType11ter; extreme; tdd.
+-- R19 ASN.1 checked; UPER compared with PyCrate and asn1c.
+-- Extreme means populated selected branches, mixed scalar boundaries, lists up to 8.
+-- Fixed-size/minimum-size vectors retain their required length. CHOICE alternatives are exclusive.
+-- RRC setup recipes have at most 4 SRBs/DCHs; TFCS combinations may require 16 entries.
+-- Examples are codec/lab inputs; UE/PHY interoperability is not asserted.
+message InformationElements.SysInfoType11ter ::= {
+  measureControlSysInfoInterFreqExt {
+    use-of-HCS hcs-not-used : {
+      cellSelectQualityMeasure cpich-RSCP : {
+        newInterFreqCellList {
+          {
+            interFreqCellID 0,
+            frequencyInfo {
+              modeSpecificInfo tdd : {
+                uarfcn-Nt 16383
+              }
+            },
+            cellInfo {
+              cellIndividualOffset -19,
+              referenceTimeDifferenceToCell accuracy40 : 959,
+              modeSpecificInfo tdd : {
+                primaryCCPCH-Info tdd : {
+                  syncCase syncCase1 : {
+                    timeslot 1
+                  },
+                  cellParametersID 95,
+                  sctd-Indicator FALSE
+                },
+                primaryCCPCH-TX-Power 43,
+                timeslotInfoList {
+                  {
+                    timeslotNumber 13,
+                    burstType type1
+                  },
+                  {
+                    timeslotNumber 3,
+                    burstType type1
+                  }
+                },
+                readSFN-Indicator FALSE
+              },
+              cellSelectionReselectionInfo {
+                q-OffsetS-N -50,
+                maxAllowedUL-TX-Power 12,
+                modeSpecificInfo tdd : {
+                  q-RxlevMin -43
+                }
+              }
+            }
+          },
+          {
+            interFreqCellID 79,
+            frequencyInfo {
+              modeSpecificInfo tdd : {
+                uarfcn-Nt 8191
+              }
+            },
+            cellInfo {
+              cellIndividualOffset 19,
+              referenceTimeDifferenceToCell accuracy40 : 240,
+              modeSpecificInfo tdd : {
+                primaryCCPCH-Info tdd : {
+                  syncCase syncCase1 : {
+                    timeslot 13
+                  },
+                  cellParametersID 42,
+                  sctd-Indicator FALSE
+                },
+                primaryCCPCH-TX-Power 24,
+                timeslotInfoList {
+                  {
+                    timeslotNumber 13,
+                    burstType type1
+                  },
+                  {
+                    timeslotNumber 3,
+                    burstType type1
+                  },
+                  {
+                    timeslotNumber 10,
+                    burstType type1
+                  },
+                  {
+                    timeslotNumber 4,
+                    burstType type2
+                  },
+                  {
+                    timeslotNumber 0,
+                    burstType type1
+                  },
+                  {
+                    timeslotNumber 14,
+                    burstType type2
+                  }
+                },
+                readSFN-Indicator FALSE
+              },
+              cellSelectionReselectionInfo {
+                q-OffsetS-N 50,
+                maxAllowedUL-TX-Power -23,
+                modeSpecificInfo tdd : {
+                  q-RxlevMin -58
+                }
+              }
+            }
+          },
+          {
+            interFreqCellID 39,
+            frequencyInfo {
+              modeSpecificInfo tdd : {
+                uarfcn-Nt 1
+              }
+            },
+            cellInfo {
+              cellIndividualOffset -10,
+              referenceTimeDifferenceToCell accuracy40 : 720,
+              modeSpecificInfo tdd : {
+                primaryCCPCH-Info tdd : {
+                  syncCase syncCase1 : {
+                    timeslot 3
+                  },
+                  cellParametersID 0,
+                  sctd-Indicator FALSE
+                },
+                primaryCCPCH-TX-Power 7,
+                timeslotInfoList {
+                  {
+                    timeslotNumber 13,
+                    burstType type1
+                  },
+                  {
+                    timeslotNumber 3,
+                    burstType type1
+                  },
+                  {
+                    timeslotNumber 10,
+                    burstType type1
+                  }
+                },
+                readSFN-Indicator FALSE
+              },
+              cellSelectionReselectionInfo {
+                q-OffsetS-N 0,
+                maxAllowedUL-TX-Power -50,
+                modeSpecificInfo tdd : {
+                  q-RxlevMin -13
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    rmp-Frequency-List {
+      FALSE,
+      FALSE,
+      FALSE,
+      FALSE,
+      TRUE,
+      FALSE,
+      TRUE,
+      FALSE
+    }
+  },
+  multipleFrequencyInfoListFDD {
+    {
+      multipleFrequencyBandIndicatorListFDD {
+        frequencyBandsIndicator1 : bandVI,
+        frequencyBandsIndicator1 : fdd1900
+      }
+    },
+    {
+      multipleFrequencyBandIndicatorListFDD {
+        frequencyBandsIndicator1 : bandVI,
+        frequencyBandsIndicator1 : fdd1900,
+        frequencyBandsIndicator1 : bandVII,
+        frequencyBandsIndicator1 : fdd1900,
+        frequencyBandsIndicator1 : bandV,
+        frequencyBandsIndicator1 : fdd1800,
+        frequencyBandsIndicator1 : fdd2100
+      }
+    },
+    {
+      multipleFrequencyBandIndicatorListFDD {
+        frequencyBandsIndicator1 : bandVI,
+        frequencyBandsIndicator1 : fdd1900
+      }
+    },
+    {
+      multipleFrequencyBandIndicatorListFDD {
+        frequencyBandsIndicator1 : bandVI,
+        frequencyBandsIndicator1 : fdd1900,
+        frequencyBandsIndicator1 : bandVII,
+        frequencyBandsIndicator1 : fdd1900,
+        frequencyBandsIndicator1 : bandV,
+        frequencyBandsIndicator1 : fdd1800
+      }
+    }
+  },
+  nonCriticalExtensions { }
+}

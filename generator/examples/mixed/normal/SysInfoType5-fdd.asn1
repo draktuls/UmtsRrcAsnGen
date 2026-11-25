@@ -1,0 +1,176 @@
+-- Mixed set: this payload is the FDD member of a mutually exclusive serving-mode pair.
+-- UMTS RRC Codec: SysInfoType5; normal; fdd.
+-- R19 ASN.1 checked; UPER compared with PyCrate and asn1c.
+-- Extreme means populated selected branches, mixed scalar boundaries, lists up to 8.
+-- Fixed-size/minimum-size vectors retain their required length. CHOICE alternatives are exclusive.
+-- RRC setup recipes have at most 4 SRBs/DCHs; TFCS combinations may require 16 entries.
+-- Examples are codec/lab inputs; UE/PHY interoperability is not asserted.
+message InformationElements.SysInfoType5 ::= {
+  sib6indicator FALSE,
+  pich-PowerOffset 0,
+  modeSpecificInfo fdd : {
+    aich-PowerOffset 0
+  },
+  prach-SystemInformationList {
+    {
+      prach-RACH-Info {
+        modeSpecificInfo fdd : {
+          availableSignatures 'FFFF'H -- signature15 | signature14 | signature13 | signature12 | signature11 | signature10 | signature9 | signature8 | signature7 | signature6 | signature5 | signature4 | signature3 | signature2 | signature1 | signature0 --,
+          availableSF sfpr64,
+          preambleScramblingCodeWordNumber 0,
+          puncturingLimit pl1,
+          availableSubChannelNumbers 'FFF'H -- subCh11 | subCh10 | subCh9 | subCh8 | subCh7 | subCh6 | subCh5 | subCh4 | subCh3 | subCh2 | subCh1 | subCh0 --
+        }
+      },
+      transportChannelIdentity 1,
+      rach-TransportFormatSet commonTransChTFS : {
+        tti tti10 : {
+          {
+            rlc-Size fdd : {
+              octetModeRLC-SizeInfoType2 sizeType1 : 18
+            },
+            numberOfTbSizeList {
+              zero : NULL,
+              one : NULL
+            },
+            logicalChannelList configured : NULL
+          }
+        },
+        semistaticTF-Information {
+          channelCodingType convolutional : half,
+          rateMatchingAttribute 256,
+          crc-Size crc16
+        }
+      },
+      rach-TFCS normalTFCI-Signalling : complete : {
+        ctfcSize ctfc4Bit : {
+          {
+            ctfc4 0
+          },
+          {
+            ctfc4 1
+          }
+        }
+      },
+      prach-Partitioning fdd : {
+        {
+          accessServiceClass-FDD {
+            availableSignatureStartIndex 0,
+            availableSignatureEndIndex 15,
+            assignedSubChannelNumber 'F'H -- b3 | b2 | b1 | b0 --
+          }
+        }
+      },
+      ac-To-ASC-MappingTable {
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      },
+      modeSpecificInfo fdd : {
+        primaryCPICH-TX-Power 30,
+        constantValue -10,
+        prach-PowerOffset {
+          powerRampStep 2,
+          preambleRetransMax 8
+        },
+        rach-TransmissionParameters {
+          mmax 4,
+          nb01Min 0,
+          nb01Max 10
+        },
+        aich-Info {
+          channelisationCode256 2,
+          sttd-Indicator FALSE,
+          aich-TransmissionTiming e0
+        }
+      }
+    }
+  },
+  sCCPCH-SystemInformationList {
+    {
+      secondaryCCPCH-Info {
+        modeSpecificInfo fdd : {
+          dummy1 mayBeUsed,
+          sttd-Indicator FALSE,
+          sf-AndCodeNumber sf64 : 8,
+          pilotSymbolExistence FALSE,
+          tfci-Existence TRUE,
+          positionFixedOrFlexible fixed
+        }
+      },
+      tfcs normalTFCI-Signalling : complete : {
+        ctfcSize ctfc4Bit : {
+          {
+            ctfc4 0
+          },
+          {
+            ctfc4 1
+          },
+          {
+            ctfc4 2
+          },
+          {
+            ctfc4 3
+          }
+        }
+      },
+      fach-PCH-InformationList {
+        {
+          transportFormatSet commonTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size fdd : {
+                  octetModeRLC-SizeInfoType2 sizeType1 : 18
+                },
+                numberOfTbSizeList {
+                  zero : NULL,
+                  one : NULL
+                },
+                logicalChannelList allSizes : NULL
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : half,
+              rateMatchingAttribute 256,
+              crc-Size crc16
+            }
+          },
+          transportChannelIdentity 2,
+          ctch-Indicator FALSE
+        },
+        {
+          transportFormatSet commonTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size fdd : {
+                  octetModeRLC-SizeInfoType2 sizeType1 : 18
+                },
+                numberOfTbSizeList {
+                  zero : NULL,
+                  one : NULL
+                },
+                logicalChannelList allSizes : NULL
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : half,
+              rateMatchingAttribute 256,
+              crc-Size crc16
+            }
+          },
+          transportChannelIdentity 3,
+          ctch-Indicator FALSE
+        }
+      },
+      pich-Info fdd : {
+        channelisationCode256 4,
+        pi-CountPerFrame e18,
+        sttd-Indicator FALSE
+      }
+    }
+  }
+}

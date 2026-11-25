@@ -1,0 +1,37 @@
+{
+  "source": "generator 1.4.0 shipped normal FDD RRCConnectionSetup; actual UE packet not supplied",
+  "before": {
+    "bits": 664,
+    "hex": "17f1200202000000000280080000891a0d0348d000040042c6eaa4a80d0021400c4c6eaa4a80d004240110200802000412c1117fb20401004000104b0445fed985a9cc8ea600080091a3fe0668040c80000340",
+    "timing": {
+      "release": "r3",
+      "check": "FDD CELL_DCH first-RL DPCH timing",
+      "errors": [
+        "missing-default-dpch-offset"
+      ],
+      "first_rl_frame_offset_chips": 0,
+      "status": "fail"
+    }
+  },
+  "after": {
+    "bits": 674,
+    "hex": "17f1200202000000000280080000891a0d0348d000040042c6eaa4a80d0021400c4c6eaa4a80d004240110200802000412c1117fb20401004000104b0445fed985a9cc8ea600080091a3fe066a000103200000d000",
+    "timing": {
+      "release": "r3",
+      "check": "FDD CELL_DCH first-RL DPCH timing",
+      "errors": [],
+      "first_rl_frame_offset_chips": 0,
+      "default_dpch_offset_chips": 0,
+      "status": "pass"
+    }
+  },
+  "both_encoders_agree_before_and_after": true,
+  "root_issue": "The authored setup enters CELL_DCH with a first-RL DPCH frame offset but omits the default offset required to check/initialize that timing.",
+  "protocol_warning": "The UE continues after the CellId fallback warning and fails its DPCH offset check. The internal numeric protocol value cannot be mapped conclusively from this log.",
+  "rule": "DOFF_chips % 38400 == first_rl_offset_chips for ordinary FDD DPCH; ASN.1 DOFF unit=512 chips and frame offset unit=256 chips.",
+  "references": [
+    "3GPP TS 25.331 V19.0.1 sections 8.5.15.1, 8.6.6.14, 10.3.6.16; DPCH-FrameOffset and DefaultDPCH-OffsetValueFDD ASN.1 definitions"
+  ],
+  "ue_interoperability_verified": false,
+  "preserved_user_edited_files": []
+}

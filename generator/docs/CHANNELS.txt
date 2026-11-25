@@ -1,0 +1,189 @@
+RLC, MAC, transport and PHY channel tutorial
+
+Use the normal example as the editable starting point:
+    examples\fdd\normal\RRCConnectionSetup.asn1
+or:
+    examples\tdd\normal\RRCConnectionSetup.asn1
+
+The normal examples use the r3 branch of RRCConnectionSetup. For FDD HSDPA
+and HSUPA, open ../hspa-examples/README.md and select --rrc-release r19 when
+encoding the connection setup.
+
+1. Understand the four layers
+
+Radio bearer / RLC
+    srb-InformationSetupList[].rb-Identity identifies the bearer.
+    rlc-InfoChoice rlc-Info supplies its UL and DL RLC modes and parameters.
+    SRB1 uses UM in these recipes; SRB2/SRB3/SRB4 use AM.
+
+MAC / logical channel
+    rb-MappingInfo[].ul-LogicalChannelMappings oneLogicalChannel identifies a
+    UL DCH transport and logicalChannelIdentity, its RLC size set and MAC
+    priority. dl-LogicalChannelMappingList supplies the matching DL mapping.
+    Logical IDs distinguish multiple RLC bearers multiplexed onto a transport.
+    These examples use logical IDs 1..4 and lower MAC priority numbers first.
+
+Transport
+    ul-AddReconfTransChInfoList[].transportChannelIdentity and
+    dl-AddReconfTransChInfoList[].dl-transportChannelIdentity define DCHs.
+    Each has a TransportFormatSet: TTI, RLC PDU size, number of transport blocks,
+    logical-channel applicability, coding rate, rate matching and CRC.
+
+Physical
+    FDD: ul-ChannelRequirement ul-DPCH-Info sets UL scrambling, spreading and
+    TFCI. dl-CommonInformation sets DL spreading/pilot and TFCI. The radio-link
+    list supplies primary CPICH and DL channelisation codes/frame offset.
+    TDD: UL/DL CCTrCH lists connect TFCS identities to timeslots, midambles and
+    channelisation-code lists. An FDD code assignment is not a TDD timeslot.
+
+An RLC entity, a logical channel, a transport channel and a physical channel are
+different objects. Several logical/RLC channels can share one DCH; several DCHs
+can be multiplexed on the same physical connection. Adding an RLC bearer does
+not automatically require a new spreading code or a new timeslot.
+
+2. Add the fourth signalling bearer using the existing DCH
+
+The minimal/normal setup has three SRBs on DCH1. This command adds SRB4 without
+changing transport formats or PHY resources:
+
+    generator.exe add-srb examples\fdd\normal\RRCConnectionSetup.asn1 ^
+        --id 4 --transport 1 --mode am -o setup-four-srbs.asn1
+    generator.exe encode setup-four-srbs.asn1 --out-dir output-four-srbs
+
+The ^ characters above are cmd.exe line continuation; in PowerShell, put each
+command on one line or use PowerShell's backtick continuation instead.
+For TDD use the TDD input and --duplex tdd. Reusing --id replaces that SRB.
+
+The r3 SRB-InformationSetupList2 is SIZE(3..4). A fifth SRB is not a valid way
+to create a random application RLC channel. Bearer IDs used by this SRB recipe
+are 1..4. Match the SRB's standard RLC mode; data modes belong in data bearers.
+
+The generated mapping has this shape (inside one SRB entry):
+
+    rb-Identity 4,
+    rlc-InfoChoice rlc-Info : { ... },
+    rb-MappingInfo {
+      {
+        ul-LogicalChannelMappings oneLogicalChannel : {
+          ul-TransportChannelType dch : 1,
+          logicalChannelIdentity 4,
+          rlc-SizeList configured : NULL,
+          mac-LogicalChannelPriority 1
+        },
+        dl-LogicalChannelMappingList {
+          { dl-TransportChannelType dch : 1, logicalChannelIdentity 4 }
+        }
+      }
+    }
+
+The DCH TFS retains logicalChannelList allSizes. These two choices complement
+each other under 8.6.4.8/8.6.5.1; selecting allSizes in both places is invalid.
+See TRANSPORT.txt for the setup and SIB5/6 rules and validation diagnostics.
+
+3. Create an arbitrary application data RLC bearer
+
+After connection establishment, RadioBearerSetup is the relevant procedure.
+Start from the included complete example or generate one:
+
+    generator.exe data-bearer --id 5 --logical-id 5 --transport 1 --mode am -o rb5.asn1
+    generator.exe encode rb5.asn1 --out-dir output-rb5
+
+For UM use --mode um; for transparent mode use --mode tm. For a TDD serving
+connection add --duplex tdd. The generated RadioBearerSetup reuses an existing
+DCH and requests CELL_DCH. It includes a PS-domain RAB, PDCP header configuration,
+the chosen RLC modes and UL/DL MAC mappings.
+
+The helper accepts RB IDs 5..32, logical IDs 1..15 and transport IDs 1..32.
+These are three separate namespaces. Select an unused bearer/logical identity
+and a transport that already exists in the UE/RNC configuration. The RAB identity,
+CN domain and PDCP settings are lab placeholders that must match the session.
+The helper creates an ASN.1 control message; it does not create RLC entities in
+the RNC/UE or cause the network to send/accept that message by itself.
+
+AM normally provides retransmission and in-order delivery. The normal recipe
+uses a 128-PDU transmit/receive window and an explicit RST/discard policy.
+UM has UL/DL UM alternatives and no AM window/retransmission parameters.
+TM uses the TM alternatives and explicit segmentation indication.
+Keep UL and DL modes compatible, and configure the matching lower-layer RLC
+instances before transporting user data. A decodable control message alone
+does not implement a functioning data path.
+
+4. Add a genuinely new transport channel
+
+Reuse a DCH when possible. To add one manually:
+
+    a. Add a UL DCH entry with a unique transportChannelIdentity.
+    b. Add a DL DCH entry with a unique dl-transportChannelIdentity.
+    c. Point the bearer MAC mappings at those identities.
+    d. Give each direction an explicit TFS, including the zero-TB format when
+       needed and the active format(s).
+    e. Recompute the TFCS for every combination you intend to allow.
+    f. Check the physical resources and TFCI configuration against that TFCS.
+
+The extreme setup demonstrates four DCHs, IDs 1..4, each with two TFIs:
+TFI0 = zero blocks; TFI1 = one block. The TTI is 20 ms and the dedicated octet
+sizeType1 value is 22, meaning an RLC size of 8*22+16 = 192 bits. Coding is
+convolutional 1/2 with CRC16. Both directions use explicit configurations.
+
+With four two-format DCHs, all combinations have CTFC values 0..15. In list
+order (first DCH least significant):
+    CTFC = TFI1 + 2*TFI2 + 4*TFI3 + 8*TFI4
+
+That is why the TFCS has 16 entries even though there are only four channels.
+Change the mixed-radix multipliers if the number of TFIs differs by DCH. The
+channel helper deliberately reuses a transport and does not guess this update.
+Use a wider ctfcSize alternative if combinations exceed its range.
+
+5. Check physical compatibility
+
+FDD recipe locations:
+    ul-ChannelRequirement.ul-DPCH-Info.modeSpecificInfo.fdd
+    dl-CommonInformation.dl-DPCH-InfoCommon.modeSpecificInfo.fdd
+    dl-InformationPerRL-List[].dl-DPCH-InfoPerRL.fdd
+
+The normal FDD recipe uses UL SF32 and a matching DL SF32 code/pilot setting.
+Its example frequency pair is UL UARFCN 9750 / DL 10700. Primary scrambling
+code 100, UE UL scrambling code 0x1234 and the RNTIs are editable placeholders.
+Keep DL sf-AndCodeNumber consistent with spreadingFactorAndPilot. Assign
+noncolliding OVSF resources and ensure the transport coding/rate matching fits
+the physical capacity, including MAC headers, CRC, pilots and control bits.
+
+TDD recipe locations:
+    ul-ChannelRequirement.ul-DPCH-Info.modeSpecificInfo.tdd.ul-CCTrCHList
+    dl-InformationPerRL-List[].dl-DPCH-InfoPerRL.tdd.dl-CCTrChListToEstablish
+    UL/DL common transport information -> TFCS identity 1
+
+The TDD recipe makes the time/code structures explicit, using different UL and
+DL timeslots. Choose resources supported by the cell's chip rate, UL/DL slot
+allocation and UE capability. Do not mix a 1.28 Mcps extension with a 3.84 Mcps
+physical setup just because both are representable by the R19 ASN.1 schema.
+
+6. Serialize and compare after editing
+
+For initial CELL_DCH entry, the authored recipes now include explicit default
+DPCH offset 0, matching the first FDD radio link's frame offset 0. To use another
+actual transmitter offset, --dpch-offset-chips updates both IEs in their proper
+units. Setup generation now requires R3 and is checked with the original R99
+schema. See R3-SETUP.txt for the complete field/presence audit and UE log analysis.
+
+    generator.exe validate edited.asn1
+    generator.exe encode edited.asn1 --engine compare --out-dir output-edited
+
+The tool detects ASN.1 shape, range and size errors and mismatched encoder bytes.
+It cannot infer all state-dependent presence rules, resource collisions, RAB/CN
+agreements or an equipment-specific RF budget. Review those along with the
+R19 procedure/IE definitions before using a recipe on a live protocol stack.
+
+7. Wrap the downlink message for its logical channel
+
+    ccch_wrapper.exe edited.asn1 --out-dir output-ccch
+    dcch_wrapper.exe bearer.asn1 --out-dir output-dcch
+
+Use CCCH for RRCConnectionSetup and DCCH for RadioBearerSetup. Each command
+exports the complete RRC PDU in every buffer format and compares PyCrate with
+asn1c. See DOWNLINK.txt for raw inputs, extraction and lower-layer integration.
+
+Pass --imsi 001010123456789 to add-srb to set the initial UE identity in the
+edited setup, or to ccch_wrapper.exe when encoding it. The IMSI is 6..15 ASCII
+decimal digits, with leading zeros preserved. Match the InitialUE-Identity used
+in the UE's connection request; this override explicitly selects the IMSI choice.

@@ -1,0 +1,17 @@
+message Class-definitions.UL-DCCH-Message ::= {
+  integrityCheckInfo {
+    messageAuthenticationCode '55667788'H,
+    rrc-MessageSequenceNumber 0
+  },
+  message securityModeComplete : {
+    rrc-TransactionIdentifier 1,
+    ul-IntegProtActivationInfo {
+      rrc-MessageSequenceNumberList {
+        0,
+        0,
+        0,
+        0
+      }
+    }
+  }
+}

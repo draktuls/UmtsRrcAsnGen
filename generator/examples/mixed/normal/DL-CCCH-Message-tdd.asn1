@@ -1,0 +1,297 @@
+-- Mixed set: this payload is the TDD member of a mutually exclusive serving-mode pair.
+-- UMTS RRC Codec: DL-CCCH-Message; normal; tdd.
+-- R19 ASN.1 checked; UPER compared with PyCrate and asn1c.
+-- Extreme means populated selected branches, mixed scalar boundaries, lists up to 8.
+-- Fixed-size/minimum-size vectors retain their required length. CHOICE alternatives are exclusive.
+-- RRC setup recipes have at most 4 SRBs/DCHs; TFCS combinations may require 16 entries.
+-- Examples are codec/lab inputs; UE/PHY interoperability is not asserted.
+message Class-definitions.DL-CCCH-Message ::= {
+  message rrcConnectionSetup : r3 : {
+    rrcConnectionSetup-r3 {
+      initialUE-Identity imsi : {
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      },
+      rrc-TransactionIdentifier 0,
+      new-U-RNTI {
+        srnc-Identity '001'H,
+        s-RNTI '00001'H
+      },
+      new-c-RNTI '0001'H,
+      rrc-StateIndicator cell-DCH,
+      utran-DRX-CycleLengthCoeff 6,
+      srb-InformationSetupList {
+        {
+          rb-Identity 1,
+          rlc-InfoChoice rlc-Info : {
+            ul-RLC-Mode ul-UM-RLC-Mode : { },
+            dl-RLC-Mode dl-UM-RLC-Mode : NULL
+          },
+          rb-MappingInfo {
+            {
+              ul-LogicalChannelMappings oneLogicalChannel : {
+                ul-TransportChannelType dch : 1,
+                logicalChannelIdentity 1,
+                rlc-SizeList configured : NULL,
+                mac-LogicalChannelPriority 1
+              },
+              dl-LogicalChannelMappingList {
+                {
+                  dl-TransportChannelType dch : 1,
+                  logicalChannelIdentity 1
+                }
+              }
+            }
+          }
+        },
+        {
+          rb-Identity 2,
+          rlc-InfoChoice rlc-Info : {
+            ul-RLC-Mode ul-AM-RLC-Mode : {
+              transmissionRLC-Discard noDiscard : dat8,
+              transmissionWindowSize tw128,
+              timerRST tr300,
+              max-RST rst4
+            },
+            dl-RLC-Mode dl-AM-RLC-Mode : {
+              inSequenceDelivery TRUE,
+              receivingWindowSize rw128,
+              dl-RLC-StatusInfo {
+                missingPDU-Indicator FALSE
+              }
+            }
+          },
+          rb-MappingInfo {
+            {
+              ul-LogicalChannelMappings oneLogicalChannel : {
+                ul-TransportChannelType dch : 1,
+                logicalChannelIdentity 2,
+                rlc-SizeList configured : NULL,
+                mac-LogicalChannelPriority 2
+              },
+              dl-LogicalChannelMappingList {
+                {
+                  dl-TransportChannelType dch : 1,
+                  logicalChannelIdentity 2
+                }
+              }
+            }
+          }
+        },
+        {
+          rb-Identity 3,
+          rlc-InfoChoice rlc-Info : {
+            ul-RLC-Mode ul-AM-RLC-Mode : {
+              transmissionRLC-Discard noDiscard : dat8,
+              transmissionWindowSize tw128,
+              timerRST tr300,
+              max-RST rst4
+            },
+            dl-RLC-Mode dl-AM-RLC-Mode : {
+              inSequenceDelivery TRUE,
+              receivingWindowSize rw128,
+              dl-RLC-StatusInfo {
+                missingPDU-Indicator FALSE
+              }
+            }
+          },
+          rb-MappingInfo {
+            {
+              ul-LogicalChannelMappings oneLogicalChannel : {
+                ul-TransportChannelType dch : 1,
+                logicalChannelIdentity 3,
+                rlc-SizeList configured : NULL,
+                mac-LogicalChannelPriority 3
+              },
+              dl-LogicalChannelMappingList {
+                {
+                  dl-TransportChannelType dch : 1,
+                  logicalChannelIdentity 3
+                }
+              }
+            }
+          }
+        }
+      },
+      ul-CommonTransChInfo {
+        modeSpecificInfo tdd : {
+          individualUL-CCTrCH-InfoList {
+            {
+              ul-TFCS-Identity {
+                tfcs-ID 1,
+                sharedChannelIndicator FALSE
+              },
+              ul-TFCS normalTFCI-Signalling : complete : {
+                ctfcSize ctfc4Bit : {
+                  {
+                    ctfc4 0
+                  },
+                  {
+                    ctfc4 1
+                  }
+                }
+              },
+              tfc-Subset fullTFCS : NULL
+            }
+          }
+        }
+      },
+      ul-AddReconfTransChInfoList {
+        {
+          ul-TransportChannelType dch,
+          transportChannelIdentity 1,
+          transportFormatSet dedicatedTransChTFS : {
+            tti tti20 : {
+              {
+                rlc-Size octetModeType1 : sizeType1 : 22,
+                numberOfTbSizeList {
+                  zero : NULL,
+                  one : NULL
+                },
+                logicalChannelList allSizes : NULL
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : half,
+              rateMatchingAttribute 256,
+              crc-Size crc16
+            }
+          }
+        }
+      },
+      dl-CommonTransChInfo {
+        modeSpecificInfo tdd : {
+          individualDL-CCTrCH-InfoList {
+            {
+              dl-TFCS-Identity {
+                tfcs-ID 1,
+                sharedChannelIndicator FALSE
+              },
+              tfcs-SignallingMode explicit-config : normalTFCI-Signalling : complete : {
+                ctfcSize ctfc4Bit : {
+                  {
+                    ctfc4 0
+                  },
+                  {
+                    ctfc4 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      dl-AddReconfTransChInfoList {
+        {
+          dl-TransportChannelType dch,
+          dl-transportChannelIdentity 1,
+          tfs-SignallingMode explicit-config : dedicatedTransChTFS : {
+            tti tti20 : {
+              {
+                rlc-Size octetModeType1 : sizeType1 : 22,
+                numberOfTbSizeList {
+                  zero : NULL,
+                  one : NULL
+                },
+                logicalChannelList allSizes : NULL
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : half,
+              rateMatchingAttribute 256,
+              crc-Size crc16
+            }
+          }
+        }
+      },
+      ul-ChannelRequirement ul-DPCH-Info : {
+        modeSpecificInfo tdd : {
+          ul-CCTrCHList {
+            {
+              tfcs-ID 1,
+              ul-TargetSIR 0,
+              timeInfo { },
+              commonTimeslotInfo {
+                secondInterleavingMode frameRelated,
+                puncturingLimit pl0-68
+              },
+              ul-CCTrCH-TimeslotsCodes {
+                dynamicSFusage FALSE,
+                firstIndividualTimeslotInfo {
+                  timeslotNumber 1,
+                  tfci-Existence TRUE,
+                  midambleShiftAndBurstType {
+                    burstType type1 : {
+                      midambleConfigurationBurstType1and3 ms8,
+                      midambleAllocationMode defaultMidamble : NULL
+                    }
+                  }
+                },
+                ul-TS-ChannelisationCodeList {
+                  cc16-1
+                },
+                moreTimeslots noMore : NULL
+              }
+            }
+          }
+        }
+      },
+      dl-CommonInformation {
+        modeSpecificInfo tdd : {
+          defaultDPCH-OffsetValue 0
+        }
+      },
+      dl-InformationPerRL-List {
+        {
+          modeSpecificInfo tdd : tdd : {
+            sctd-Indicator FALSE
+          },
+          dl-DPCH-InfoPerRL tdd : {
+            dl-CCTrChListToEstablish {
+              {
+                tfcs-ID 1,
+                timeInfo { },
+                commonTimeslotInfo {
+                  secondInterleavingMode frameRelated,
+                  puncturingLimit pl0-68
+                },
+                dl-CCTrCH-TimeslotsCodes {
+                  firstIndividualTimeslotInfo {
+                    timeslotNumber 8,
+                    tfci-Existence TRUE,
+                    midambleShiftAndBurstType {
+                      burstType type1 : {
+                        midambleConfigurationBurstType1and3 ms8,
+                        midambleAllocationMode defaultMidamble : NULL
+                      }
+                    }
+                  },
+                  dl-TS-ChannelisationCodesShort {
+                    codesRepresentation consecutive : {
+                      firstChannelisationCode cc16-8,
+                      lastChannelisationCode cc16-8
+                    }
+                  },
+                  moreTimeslots noMore : NULL
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

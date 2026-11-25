@@ -1,0 +1,44 @@
+-- UMTS RRC Codec: SysInfoType23; extreme; fdd.
+-- R19 ASN.1 checked; UPER compared with PyCrate and asn1c.
+-- Extreme means populated selected branches, mixed scalar boundaries, lists up to 8.
+-- Fixed-size/minimum-size vectors retain their required length. CHOICE alternatives are exclusive.
+-- RRC setup recipes have at most 4 SRBs/DCHs; TFCS combinations may require 16 entries.
+-- Examples are codec/lab inputs; UE/PHY interoperability is not asserted.
+message InformationElements.SysInfoType23 ::= {
+  wlanRepresentation wlanOffloadInformationForAll : {
+    wlanOffloadConfig {
+      threshServingRSCP {
+        threshServingLow -37,
+        threshServingHigh -14
+      },
+      threshServingECNO {
+        threshServingLow2 -18,
+        threshServingHigh2 -1
+      },
+      threshChannelUtilization {
+        threshChannelUtilizationLow 0,
+        threshChannelUtilizationHigh 191
+      },
+      threshBackhaulBandwidth {
+        threshBackhaulDLBandwidthLow r4294967296,
+        threshBackhaulDLBandwidthHigh r4,
+        threshBackhaulULBandwidthLow r16777216,
+        threshBackhaulULBandwidthHigh r65536
+      },
+      threshBeaconRSSI {
+        threshBeaconRSSILow 63,
+        threshBeaconRSSIHigh 85
+      },
+      offloadPreferenceIndicator '0000'H,
+      t-SteeringWLAN 0
+    },
+    wlanIdentifierList {
+      {
+        ssid 'FFFFFFFFFFFFFFFF'H,
+        bssid 'FFFFFFFFFFFF'H,
+        hessid 'FFFFFFFFFFFF'H
+      }
+    }
+  },
+  nonCriticalExtensions { }
+}

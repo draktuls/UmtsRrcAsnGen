@@ -1,0 +1,643 @@
+{
+  "duplex": "fdd",
+  "period_frames": 1024,
+  "frame_ms": 10,
+  "mib_value_tag": 3,
+  "explicit_example_value_tags": {
+    "SysInfoType5": 3
+  },
+  "formula": "SFN mod SIB_REP = SIB_POS(i)",
+  "rows": [
+    {
+      "type": "MasterInformationBlock",
+      "bch": 1,
+      "period_frames": 8,
+      "segment_sfn": [
+        0,
+        2
+      ],
+      "seg_count": 2,
+      "first_sfn": 0,
+      "first_start_ms": 0,
+      "complete_at_ms": 40,
+      "positions": [
+        0,
+        2
+      ],
+      "source": "hspa-examples/common-hsdsch/MasterInformationBlock.asn1"
+    },
+    {
+      "type": "SysInfoTypeSB1",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        4,
+        6
+      ],
+      "source": "SysInfoTypeSB1.asn1",
+      "seg_count": 2,
+      "first_sfn": 4,
+      "first_start_ms": 40,
+      "complete_at_ms": 80,
+      "positions": [
+        4,
+        6
+      ]
+    },
+    {
+      "type": "SysInfoTypeSB2",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        12,
+        14
+      ],
+      "source": "SysInfoTypeSB2.asn1",
+      "seg_count": 2,
+      "first_sfn": 12,
+      "first_start_ms": 120,
+      "complete_at_ms": 160,
+      "positions": [
+        12,
+        14
+      ]
+    },
+    {
+      "type": "SysInfoType1",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        20
+      ],
+      "source": "examples/fdd/normal/SysInfoType1.asn1",
+      "seg_count": 1,
+      "first_sfn": 20,
+      "first_start_ms": 200,
+      "complete_at_ms": 220,
+      "positions": [
+        20
+      ]
+    },
+    {
+      "type": "SysInfoType2",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        22
+      ],
+      "source": "examples/fdd/normal/SysInfoType2.asn1",
+      "seg_count": 1,
+      "first_sfn": 22,
+      "first_start_ms": 220,
+      "complete_at_ms": 240,
+      "positions": [
+        22
+      ]
+    },
+    {
+      "type": "SysInfoType3",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        28
+      ],
+      "source": "examples/fdd/normal/SysInfoType3.asn1",
+      "seg_count": 1,
+      "first_sfn": 28,
+      "first_start_ms": 280,
+      "complete_at_ms": 300,
+      "positions": [
+        28
+      ]
+    },
+    {
+      "type": "SysInfoType4",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        30
+      ],
+      "source": "examples/fdd/normal/SysInfoType4.asn1",
+      "seg_count": 1,
+      "first_sfn": 30,
+      "first_start_ms": 300,
+      "complete_at_ms": 320,
+      "positions": [
+        30
+      ]
+    },
+    {
+      "type": "SysInfoType5",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        172,
+        174,
+        180
+      ],
+      "source": "hspa-examples/common-hsdsch/SysInfoType5.asn1",
+      "seg_count": 3,
+      "first_sfn": 172,
+      "first_start_ms": 1720,
+      "complete_at_ms": 1820,
+      "positions": [
+        172,
+        174,
+        180
+      ]
+    },
+    {
+      "type": "SysInfoType6",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        44
+      ],
+      "source": "examples/fdd/normal/SysInfoType6.asn1",
+      "seg_count": 1,
+      "first_sfn": 44,
+      "first_start_ms": 440,
+      "complete_at_ms": 460,
+      "positions": [
+        44
+      ]
+    },
+    {
+      "type": "SysInfoType7",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        46
+      ],
+      "source": "examples/fdd/normal/SysInfoType7.asn1",
+      "seg_count": 1,
+      "first_sfn": 46,
+      "first_start_ms": 460,
+      "complete_at_ms": 480,
+      "positions": [
+        46
+      ]
+    },
+    {
+      "type": "SysInfoType11",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        52
+      ],
+      "source": "examples/fdd/normal/SysInfoType11.asn1",
+      "seg_count": 1,
+      "first_sfn": 52,
+      "first_start_ms": 520,
+      "complete_at_ms": 540,
+      "positions": [
+        52
+      ]
+    },
+    {
+      "type": "SysInfoType11bis",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        54
+      ],
+      "source": "examples/fdd/normal/SysInfoType11bis.asn1",
+      "seg_count": 1,
+      "first_sfn": 54,
+      "first_start_ms": 540,
+      "complete_at_ms": 560,
+      "positions": [
+        54
+      ]
+    },
+    {
+      "type": "SysInfoType11ter",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        60
+      ],
+      "source": "examples/fdd/normal/SysInfoType11ter.asn1",
+      "seg_count": 1,
+      "first_sfn": 60,
+      "first_start_ms": 600,
+      "complete_at_ms": 620,
+      "positions": [
+        60
+      ]
+    },
+    {
+      "type": "SysInfoType12",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        62
+      ],
+      "source": "examples/fdd/normal/SysInfoType12.asn1",
+      "seg_count": 1,
+      "first_sfn": 62,
+      "first_start_ms": 620,
+      "complete_at_ms": 640,
+      "positions": [
+        62
+      ]
+    },
+    {
+      "type": "SysInfoType13",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        68
+      ],
+      "source": "examples/fdd/normal/SysInfoType13.asn1",
+      "seg_count": 1,
+      "first_sfn": 68,
+      "first_start_ms": 680,
+      "complete_at_ms": 700,
+      "positions": [
+        68
+      ]
+    },
+    {
+      "type": "SysInfoType13-1",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        70
+      ],
+      "source": "examples/fdd/normal/SysInfoType13-1.asn1",
+      "seg_count": 1,
+      "first_sfn": 70,
+      "first_start_ms": 700,
+      "complete_at_ms": 720,
+      "positions": [
+        70
+      ]
+    },
+    {
+      "type": "SysInfoType13-2",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        76
+      ],
+      "source": "examples/fdd/normal/SysInfoType13-2.asn1",
+      "seg_count": 1,
+      "first_sfn": 76,
+      "first_start_ms": 760,
+      "complete_at_ms": 780,
+      "positions": [
+        76
+      ]
+    },
+    {
+      "type": "SysInfoType13-3",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        78
+      ],
+      "source": "examples/fdd/normal/SysInfoType13-3.asn1",
+      "seg_count": 1,
+      "first_sfn": 78,
+      "first_start_ms": 780,
+      "complete_at_ms": 800,
+      "positions": [
+        78
+      ]
+    },
+    {
+      "type": "SysInfoType13-4",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        84
+      ],
+      "source": "examples/fdd/normal/SysInfoType13-4.asn1",
+      "seg_count": 1,
+      "first_sfn": 84,
+      "first_start_ms": 840,
+      "complete_at_ms": 860,
+      "positions": [
+        84
+      ]
+    },
+    {
+      "type": "SysInfoType15",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        86
+      ],
+      "source": "examples/fdd/normal/SysInfoType15.asn1",
+      "seg_count": 1,
+      "first_sfn": 86,
+      "first_start_ms": 860,
+      "complete_at_ms": 880,
+      "positions": [
+        86
+      ]
+    },
+    {
+      "type": "SysInfoType15bis",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        92
+      ],
+      "source": "examples/fdd/normal/SysInfoType15bis.asn1",
+      "seg_count": 1,
+      "first_sfn": 92,
+      "first_start_ms": 920,
+      "complete_at_ms": 940,
+      "positions": [
+        92
+      ]
+    },
+    {
+      "type": "SysInfoType15-1",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        94
+      ],
+      "source": "examples/fdd/normal/SysInfoType15-1.asn1",
+      "seg_count": 1,
+      "first_sfn": 94,
+      "first_start_ms": 940,
+      "complete_at_ms": 960,
+      "positions": [
+        94
+      ]
+    },
+    {
+      "type": "SysInfoType15-2",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        100,
+        102,
+        108
+      ],
+      "source": "examples/fdd/normal/SysInfoType15-2.asn1",
+      "seg_count": 3,
+      "first_sfn": 100,
+      "first_start_ms": 1000,
+      "complete_at_ms": 1100,
+      "positions": [
+        100,
+        102,
+        108
+      ]
+    },
+    {
+      "type": "SysInfoType15-3",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        110
+      ],
+      "source": "examples/fdd/normal/SysInfoType15-3.asn1",
+      "seg_count": 1,
+      "first_sfn": 110,
+      "first_start_ms": 1100,
+      "complete_at_ms": 1120,
+      "positions": [
+        110
+      ]
+    },
+    {
+      "type": "SysInfoType15-4",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        116
+      ],
+      "source": "examples/fdd/normal/SysInfoType15-4.asn1",
+      "seg_count": 1,
+      "first_sfn": 116,
+      "first_start_ms": 1160,
+      "complete_at_ms": 1180,
+      "positions": [
+        116
+      ]
+    },
+    {
+      "type": "SysInfoType15-5",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        118
+      ],
+      "source": "examples/fdd/normal/SysInfoType15-5.asn1",
+      "seg_count": 1,
+      "first_sfn": 118,
+      "first_start_ms": 1180,
+      "complete_at_ms": 1200,
+      "positions": [
+        118
+      ]
+    },
+    {
+      "type": "SysInfoType15-6",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        124
+      ],
+      "source": "examples/fdd/normal/SysInfoType15-6.asn1",
+      "seg_count": 1,
+      "first_sfn": 124,
+      "first_start_ms": 1240,
+      "complete_at_ms": 1260,
+      "positions": [
+        124
+      ]
+    },
+    {
+      "type": "SysInfoType15-7",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        126
+      ],
+      "source": "examples/fdd/normal/SysInfoType15-7.asn1",
+      "seg_count": 1,
+      "first_sfn": 126,
+      "first_start_ms": 1260,
+      "complete_at_ms": 1280,
+      "positions": [
+        126
+      ]
+    },
+    {
+      "type": "SysInfoType15-8",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        132
+      ],
+      "source": "examples/fdd/normal/SysInfoType15-8.asn1",
+      "seg_count": 1,
+      "first_sfn": 132,
+      "first_start_ms": 1320,
+      "complete_at_ms": 1340,
+      "positions": [
+        132
+      ]
+    },
+    {
+      "type": "SysInfoType16",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        134
+      ],
+      "source": "examples/fdd/normal/SysInfoType16.asn1",
+      "seg_count": 1,
+      "first_sfn": 134,
+      "first_start_ms": 1340,
+      "complete_at_ms": 1360,
+      "positions": [
+        134
+      ]
+    },
+    {
+      "type": "SysInfoType18",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        140
+      ],
+      "source": "examples/fdd/normal/SysInfoType18.asn1",
+      "seg_count": 1,
+      "first_sfn": 140,
+      "first_start_ms": 1400,
+      "complete_at_ms": 1420,
+      "positions": [
+        140
+      ]
+    },
+    {
+      "type": "SysInfoType19",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        142
+      ],
+      "source": "examples/fdd/normal/SysInfoType19.asn1",
+      "seg_count": 1,
+      "first_sfn": 142,
+      "first_start_ms": 1420,
+      "complete_at_ms": 1440,
+      "positions": [
+        142
+      ]
+    },
+    {
+      "type": "SysInfoType20",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        148
+      ],
+      "source": "examples/fdd/normal/SysInfoType20.asn1",
+      "seg_count": 1,
+      "first_sfn": 148,
+      "first_start_ms": 1480,
+      "complete_at_ms": 1500,
+      "positions": [
+        148
+      ]
+    },
+    {
+      "type": "SysInfoType21",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        150
+      ],
+      "source": "examples/fdd/normal/SysInfoType21.asn1",
+      "seg_count": 1,
+      "first_sfn": 150,
+      "first_start_ms": 1500,
+      "complete_at_ms": 1520,
+      "positions": [
+        150
+      ]
+    },
+    {
+      "type": "SysInfoType22",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        156
+      ],
+      "source": "examples/fdd/normal/SysInfoType22.asn1",
+      "seg_count": 1,
+      "first_sfn": 156,
+      "first_start_ms": 1560,
+      "complete_at_ms": 1580,
+      "positions": [
+        156
+      ]
+    },
+    {
+      "type": "SysInfoType23",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        158
+      ],
+      "source": "examples/fdd/normal/SysInfoType23.asn1",
+      "seg_count": 1,
+      "first_sfn": 158,
+      "first_start_ms": 1580,
+      "complete_at_ms": 1600,
+      "positions": [
+        158
+      ]
+    },
+    {
+      "type": "SysInfoType24",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        164
+      ],
+      "source": "examples/fdd/normal/SysInfoType24.asn1",
+      "seg_count": 1,
+      "first_sfn": 164,
+      "first_start_ms": 1640,
+      "complete_at_ms": 1660,
+      "positions": [
+        164
+      ]
+    },
+    {
+      "type": "SysInfoType25",
+      "bch": 1,
+      "period_frames": 1024,
+      "segment_sfn": [
+        166
+      ],
+      "source": "examples/fdd/normal/SysInfoType25.asn1",
+      "seg_count": 1,
+      "first_sfn": 166,
+      "first_start_ms": 1660,
+      "complete_at_ms": 1680,
+      "positions": [
+        166
+      ]
+    }
+  ],
+  "excluded": [
+    "SysInfoType10",
+    "SysInfoType14",
+    "SysInfoType17",
+    "SysInfoType5bis",
+    "SysInfoType8",
+    "SysInfoType9"
+  ],
+  "note": "Variant of the normal FDD schedule. Source paths for the unchanged scheduling blocks are relative to schedules/fdd. Positions repeat modulo each block period."
+}

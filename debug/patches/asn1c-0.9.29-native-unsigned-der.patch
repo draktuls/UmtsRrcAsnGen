@@ -1,0 +1,23 @@
+--- a/NativeInteger.c
++++ b/NativeInteger.c
+@@ -153,6 +153,20 @@
+     unsigned long native = *(const unsigned long *)ptr; /* Disable sign ext. */
+     asn_enc_rval_t erval;
+ 	INTEGER_t tmp;
++    const asn_INTEGER_specifics_t *specs =
++        (const asn_INTEGER_specifics_t *)sd->specifics;
++    if(specs && specs->field_unsigned) {
++        /* DER INTEGER is signed: preserve the leading zero for unsigned long. */
++        memset(&tmp, 0, sizeof(tmp));
++        if(asn_ulong2INTEGER(&tmp, native)) {
++            erval.encoded = -1; erval.failed_type = sd; erval.structure_ptr = ptr;
++            return erval;
++        }
++        erval = INTEGER_encode_der(sd, &tmp, tag_mode, tag, cb, app_key);
++        if(erval.structure_ptr == &tmp) erval.structure_ptr = ptr;
++        ASN_STRUCT_FREE_CONTENTS_ONLY(asn_DEF_INTEGER, &tmp);
++        return erval;
++    }
+ 
+ #ifdef	WORDS_BIGENDIAN		/* Opportunistic optimization */
+ 

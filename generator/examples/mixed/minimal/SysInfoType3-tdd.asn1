@@ -1,0 +1,28 @@
+-- Mixed set: this payload is the TDD member of a mutually exclusive serving-mode pair.
+-- UMTS RRC Codec: SysInfoType3; minimal; tdd.
+-- R19 ASN.1 checked; UPER compared with PyCrate and asn1c.
+-- Extreme means populated selected branches, mixed scalar boundaries, lists up to 8.
+-- Fixed-size/minimum-size vectors retain their required length. CHOICE alternatives are exclusive.
+-- RRC setup recipes have at most 4 SRBs/DCHs; TFCS combinations may require 16 entries.
+-- Examples are codec/lab inputs; UE/PHY interoperability is not asserted.
+message InformationElements.SysInfoType3 ::= {
+  sib4indicator FALSE,
+  cellIdentity '0000000'H,
+  cellSelectReselectInfo {
+    cellSelectQualityMeasure cpich-Ec-N0 : { },
+    modeSpecificInfo tdd : {
+      q-RxlevMin -58
+    },
+    q-Hyst-l-S 0,
+    t-Reselection-S 0,
+    maxAllowedUL-TX-Power -50
+  },
+  cellAccessRestriction {
+    cellBarred barred : {
+      intraFreqCellReselectionInd allowed,
+      t-Barred s10
+    },
+    cellReservedForOperatorUse notReserved,
+    cellReservationExtension notReserved
+  }
+}

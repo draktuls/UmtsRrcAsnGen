@@ -1,0 +1,7 @@
+message PDU-definitions.DownlinkDirectTransfer ::= r3 : {
+  downlinkDirectTransfer-r3 {
+    rrc-TransactionIdentifier 2,
+    cn-DomainIdentity cs-domain,
+    nas-Message '0080FF'H
+  }
+}

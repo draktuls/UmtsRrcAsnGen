@@ -1,0 +1,13 @@
+{
+  "normal_scheduled_blocks": 80,
+  "bcch_messages": 91,
+  "all_encoders_match": true,
+  "all_c_cross_decodes_match": true,
+  "all_reassemblies_match": true,
+  "meaningful_bits_per_message": 246,
+  "storage_bytes_per_message": 31,
+  "boundary_tests": "1-bit payload, complete/fragment thresholds, exact 16-segment maxima, overflow rejection",
+  "timing_tests": "SFN-prime, MIB/SB3 rules, schedule segment counts, odd/out-of-range/duplicate SFNs",
+  "source_input_tests": "ASN.1, raw binary, sidecar metadata, bit-length inference",
+  "integrity_tests": "padding corruption, missing/reordered segments, byte-exact reconstruction"
+}

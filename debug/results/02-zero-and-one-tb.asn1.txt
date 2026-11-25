@@ -1,0 +1,100 @@
+{
+  sib6indicator FALSE,
+  pich-PowerOffset 0,
+  modeSpecificInfo fdd : {
+    aich-PowerOffset 0
+  },
+  prach-SystemInformationList {
+    {
+      prach-RACH-Info {
+        modeSpecificInfo fdd : {
+          availableSignatures 'FFFF'H -- signature15 | signature14 | signature13 | signature12 | signature11 | signature10 | signature9 | signature8 | signature7 | signature6 | signature5 | signature4 | signature3 | signature2 | signature1 | signature0 --,
+          availableSF sfpr256,
+          preambleScramblingCodeWordNumber 0,
+          puncturingLimit pl1,
+          availableSubChannelNumbers 'FFF'H -- subCh11 | subCh10 | subCh9 | subCh8 | subCh7 | subCh6 | subCh5 | subCh4 | subCh3 | subCh2 | subCh1 | subCh0 --
+        }
+      },
+      transportChannelIdentity 1,
+      rach-TransportFormatSet commonTransChTFS : {
+        tti tti10 : {
+          {
+            rlc-Size fdd : {
+              octetModeRLC-SizeInfoType2 sizeType1 : 18
+            },
+            numberOfTbSizeList {
+              zero : NULL,
+              one : NULL
+            },
+            logicalChannelList allSizes : NULL
+          }
+        },
+        semistaticTF-Information {
+          channelCodingType convolutional : half,
+          rateMatchingAttribute 256,
+          crc-Size crc16
+        }
+      },
+      rach-TFCS normalTFCI-Signalling : complete : {
+        ctfcSize ctfc4Bit : {
+          {
+            ctfc4 0
+          },
+          {
+            ctfc4 1
+          }
+        }
+      },
+      modeSpecificInfo fdd : { }
+    }
+  },
+  sCCPCH-SystemInformationList {
+    {
+      secondaryCCPCH-Info {
+        modeSpecificInfo fdd : {
+          dummy1 mayBeUsed,
+          sttd-Indicator FALSE,
+          sf-AndCodeNumber sf256 : 3,
+          pilotSymbolExistence FALSE,
+          tfci-Existence TRUE,
+          positionFixedOrFlexible fixed
+        }
+      },
+      tfcs normalTFCI-Signalling : complete : {
+        ctfcSize ctfc4Bit : {
+          {
+            ctfc4 0
+          },
+          {
+            ctfc4 1
+          }
+        }
+      },
+      fach-PCH-InformationList {
+        {
+          transportFormatSet commonTransChTFS : {
+            tti tti10 : {
+              {
+                rlc-Size fdd : {
+                  octetModeRLC-SizeInfoType2 sizeType1 : 18
+                },
+                numberOfTbSizeList {
+                  zero : NULL,
+                  one : NULL
+                },
+                logicalChannelList allSizes : NULL
+              }
+            },
+            semistaticTF-Information {
+              channelCodingType convolutional : half,
+              rateMatchingAttribute 256,
+              crc-Size crc16
+            }
+          },
+          transportChannelIdentity 2,
+          ctch-Indicator FALSE
+        }
+      }
+    }
+  }
+}

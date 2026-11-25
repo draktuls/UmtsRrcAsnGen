@@ -1,0 +1,13 @@
+message PDU-definitions.RRCConnectionSetupComplete ::= {
+  rrc-TransactionIdentifier 0,
+  startList {
+    {
+      cn-DomainIdentity cs-domain,
+      start-Value '00000'H
+    },
+    {
+      cn-DomainIdentity ps-domain,
+      start-Value '00000'H
+    }
+  }
+}

@@ -1,0 +1,46 @@
+-- UMTS RRC Codec: SysInfoType15-2; minimal; tdd.
+-- R19 ASN.1 checked; UPER compared with PyCrate and asn1c.
+-- Extreme means populated selected branches, mixed scalar boundaries, lists up to 8.
+-- Fixed-size/minimum-size vectors retain their required length. CHOICE alternatives are exclusive.
+-- RRC setup recipes have at most 4 SRBs/DCHs; TFCS combinations may require 16 entries.
+-- Examples are codec/lab inputs; UE/PHY interoperability is not asserted.
+message InformationElements.SysInfoType15-2 ::= {
+  transmissionTOW 0,
+  satID 0,
+  ephemerisParameter {
+    codeOnL2 '00'B,
+    uraIndex '0'H,
+    satHealth '000000'B,
+    iodc '0000000000'B,
+    l2Pflag '0'B,
+    sf1Revd {
+      reserved1 '00000000000000000000000'B,
+      reserved2 '000000'H,
+      reserved3 '000000'H,
+      reserved4 '0000'H
+    },
+    t-GD '00'H,
+    t-oc '0000'H,
+    af2 '00'H,
+    af1 '0000'H,
+    af0 '0000000000000000000000'B,
+    c-rs '0000'H,
+    delta-n '0000'H,
+    m0 '00000000'H,
+    c-uc '0000'H,
+    e '00000000'H,
+    c-us '0000'H,
+    a-Sqrt '00000000'H,
+    t-oe '0000'H,
+    fitInterval '0'B,
+    aodo '00000'B,
+    c-ic '0000'H,
+    omega0 '00000000'H,
+    c-is '0000'H,
+    i0 '00000000'H,
+    c-rc '0000'H,
+    omega '00000000'H,
+    omegaDot '000000'H,
+    iDot '00000000000000'B
+  }
+}

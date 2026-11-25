@@ -1,0 +1,8 @@
+bcch BCCH-BCH2-Message ::= {
+  message {
+    segmentCombination combination10 : {
+      sib-Type systemInformationBlockType18,
+      sib-Data-fixed '00000000000000000000000000000000000000000000000000000000000'H
+    }
+  }
+}

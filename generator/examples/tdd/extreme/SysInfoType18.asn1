@@ -1,0 +1,1853 @@
+-- UMTS RRC Codec: SysInfoType18; extreme; tdd.
+-- R19 ASN.1 checked; UPER compared with PyCrate and asn1c.
+-- Extreme means populated selected branches, mixed scalar boundaries, lists up to 8.
+-- Fixed-size/minimum-size vectors retain their required length. CHOICE alternatives are exclusive.
+-- RRC setup recipes have at most 4 SRBs/DCHs; TFCS combinations may require 16 entries.
+-- Examples are codec/lab inputs; UE/PHY interoperability is not asserted.
+message InformationElements.SysInfoType18 ::= {
+  idleModePLMNIdentities {
+    plmnsOfIntraFreqCellsList {
+      {
+        plmn-Identity {
+          mcc {
+            3,
+            0,
+            9
+          },
+          mnc {
+            4,
+            1
+          }
+        }
+      },
+      {
+        plmn-Identity {
+          mcc {
+            3,
+            0,
+            9
+          },
+          mnc {
+            4,
+            1,
+            8
+          }
+        }
+      },
+      {
+        plmn-Identity {
+          mcc {
+            3,
+            0,
+            9
+          },
+          mnc {
+            4,
+            1
+          }
+        }
+      },
+      {
+        plmn-Identity {
+          mcc {
+            3,
+            0,
+            9
+          },
+          mnc {
+            4,
+            1
+          }
+        }
+      },
+      {
+        plmn-Identity {
+          mcc {
+            3,
+            0,
+            9
+          },
+          mnc {
+            4,
+            1
+          }
+        }
+      },
+      {
+        plmn-Identity {
+          mcc {
+            3,
+            0,
+            9
+          },
+          mnc {
+            4,
+            1
+          }
+        }
+      }
+    },
+    plmnsOfInterFreqCellsList {
+      {
+        plmn-Identity {
+          mcc {
+            1,
+            8,
+            2
+          },
+          mnc {
+            9,
+            4
+          }
+        }
+      },
+      {
+        plmn-Identity {
+          mcc {
+            1,
+            8,
+            2
+          },
+          mnc {
+            9,
+            4,
+            1
+          }
+        }
+      }
+    },
+    plmnsOfInterRATCellsList {
+      {
+        plmn-Identity {
+          mcc {
+            9,
+            4,
+            1
+          },
+          mnc {
+            6,
+            3
+          }
+        }
+      },
+      {
+        plmn-Identity {
+          mcc {
+            9,
+            4,
+            1
+          },
+          mnc {
+            6,
+            3
+          }
+        }
+      }
+    }
+  },
+  connectedModePLMNIdentities {
+    plmnsOfIntraFreqCellsList {
+      {
+        plmn-Identity {
+          mcc {
+            4,
+            1,
+            8
+          },
+          mnc {
+            0,
+            9
+          }
+        }
+      },
+      {
+        plmn-Identity {
+          mcc {
+            4,
+            1,
+            8
+          },
+          mnc {
+            0,
+            9
+          }
+        }
+      },
+      {
+        plmn-Identity {
+          mcc {
+            4,
+            1,
+            8
+          },
+          mnc {
+            0,
+            9
+          }
+        }
+      },
+      {
+        plmn-Identity {
+          mcc {
+            4,
+            1,
+            8
+          },
+          mnc {
+            0,
+            9
+          }
+        }
+      },
+      {
+        plmn-Identity {
+          mcc {
+            4,
+            1,
+            8
+          },
+          mnc {
+            0,
+            9,
+            4
+          }
+        }
+      },
+      {
+        plmn-Identity {
+          mcc {
+            4,
+            1,
+            8
+          },
+          mnc {
+            0,
+            9
+          }
+        }
+      }
+    },
+    plmnsOfInterFreqCellsList {
+      {
+        plmn-Identity {
+          mcc {
+            2,
+            6,
+            3
+          },
+          mnc {
+            9,
+            4
+          }
+        }
+      },
+      {
+        plmn-Identity {
+          mcc {
+            2,
+            6,
+            3
+          },
+          mnc {
+            9,
+            4
+          }
+        }
+      }
+    },
+    plmnsOfInterRATCellsList {
+      {
+        plmn-Identity {
+          mcc {
+            8,
+            2,
+            6
+          },
+          mnc {
+            9,
+            4
+          }
+        }
+      }
+    }
+  },
+  v6b0NonCriticalExtensions {
+    sysInfoType18-v6b0ext {
+      idleModePLMNIdentitiesSIB11bis {
+        plmnsOfIntraFreqCellsList {
+          {
+            plmn-Identity {
+              mcc {
+                2,
+                6,
+                3
+              },
+              mnc {
+                8,
+                2
+              }
+            }
+          },
+          {
+            plmn-Identity {
+              mcc {
+                2,
+                6,
+                3
+              },
+              mnc {
+                8,
+                2,
+                6
+              }
+            }
+          },
+          {
+            plmn-Identity {
+              mcc {
+                2,
+                6,
+                3
+              },
+              mnc {
+                8,
+                2
+              }
+            }
+          },
+          {
+            plmn-Identity {
+              mcc {
+                2,
+                6,
+                3
+              },
+              mnc {
+                8,
+                2
+              }
+            }
+          },
+          {
+            plmn-Identity {
+              mcc {
+                2,
+                6,
+                3
+              },
+              mnc {
+                8,
+                2
+              }
+            }
+          },
+          {
+            plmn-Identity {
+              mcc {
+                2,
+                6,
+                3
+              },
+              mnc {
+                8,
+                2
+              }
+            }
+          },
+          {
+            plmn-Identity {
+              mcc {
+                2,
+                6,
+                3
+              },
+              mnc {
+                8,
+                2
+              }
+            }
+          },
+          {
+            plmn-Identity {
+              mcc {
+                2,
+                6,
+                3
+              },
+              mnc {
+                8,
+                2,
+                6
+              }
+            }
+          }
+        },
+        plmnsOfInterFreqCellsList {
+          {
+            plmn-Identity {
+              mcc {
+                3,
+                0,
+                9
+              },
+              mnc {
+                8,
+                2,
+                6
+              }
+            }
+          },
+          {
+            plmn-Identity {
+              mcc {
+                3,
+                0,
+                9
+              },
+              mnc {
+                8,
+                2
+              }
+            }
+          },
+          {
+            plmn-Identity {
+              mcc {
+                3,
+                0,
+                9
+              },
+              mnc {
+                8,
+                2
+              }
+            }
+          },
+          {
+            plmn-Identity {
+              mcc {
+                3,
+                0,
+                9
+              },
+              mnc {
+                8,
+                2
+              }
+            }
+          },
+          {
+            plmn-Identity {
+              mcc {
+                3,
+                0,
+                9
+              },
+              mnc {
+                8,
+                2
+              }
+            }
+          },
+          {
+            plmn-Identity {
+              mcc {
+                3,
+                0,
+                9
+              },
+              mnc {
+                8,
+                2
+              }
+            }
+          }
+        },
+        plmnsOfInterRATCellsList {
+          {
+            plmn-Identity {
+              mcc {
+                6,
+                3,
+                0
+              },
+              mnc {
+                2,
+                6
+              }
+            }
+          },
+          {
+            plmn-Identity {
+              mcc {
+                6,
+                3,
+                0
+              },
+              mnc {
+                2,
+                6
+              }
+            }
+          },
+          {
+            plmn-Identity {
+              mcc {
+                6,
+                3,
+                0
+              },
+              mnc {
+                2,
+                6
+              }
+            }
+          },
+          {
+            plmn-Identity {
+              mcc {
+                6,
+                3,
+                0
+              },
+              mnc {
+                2,
+                6
+              }
+            }
+          },
+          {
+            plmn-Identity {
+              mcc {
+                6,
+                3,
+                0
+              },
+              mnc {
+                2,
+                6,
+                3
+              }
+            }
+          },
+          {
+            plmn-Identity {
+              mcc {
+                6,
+                3,
+                0
+              },
+              mnc {
+                2,
+                6
+              }
+            }
+          },
+          {
+            plmn-Identity {
+              mcc {
+                6,
+                3,
+                0
+              },
+              mnc {
+                2,
+                6,
+                3
+              }
+            }
+          }
+        }
+      },
+      connectedModePLMNIdentitiesSIB11bis {
+        plmnsOfIntraFreqCellsList {
+          {
+            plmn-Identity {
+              mcc {
+                2,
+                6,
+                3
+              },
+              mnc {
+                2,
+                6
+              }
+            }
+          },
+          {
+            plmn-Identity {
+              mcc {
+                2,
+                6,
+                3
+              },
+              mnc {
+                2,
+                6
+              }
+            }
+          },
+          {
+            plmn-Identity {
+              mcc {
+                2,
+                6,
+                3
+              },
+              mnc {
+                2,
+                6
+              }
+            }
+          },
+          {
+            plmn-Identity {
+              mcc {
+                2,
+                6,
+                3
+              },
+              mnc {
+                2,
+                6
+              }
+            }
+          }
+        },
+        plmnsOfInterFreqCellsList {
+          {
+            plmn-Identity {
+              mcc {
+                4,
+                1,
+                8
+              },
+              mnc {
+                6,
+                3,
+                0
+              }
+            }
+          },
+          {
+            plmn-Identity {
+              mcc {
+                4,
+                1,
+                8
+              },
+              mnc {
+                6,
+                3
+              }
+            }
+          },
+          {
+            plmn-Identity {
+              mcc {
+                4,
+                1,
+                8
+              },
+              mnc {
+                6,
+                3,
+                0
+              }
+            }
+          },
+          {
+            plmn-Identity {
+              mcc {
+                4,
+                1,
+                8
+              },
+              mnc {
+                6,
+                3
+              }
+            }
+          }
+        },
+        plmnsOfInterRATCellsList {
+          {
+            plmn-Identity {
+              mcc {
+                9,
+                4,
+                1
+              },
+              mnc {
+                9,
+                4
+              }
+            }
+          },
+          {
+            plmn-Identity {
+              mcc {
+                9,
+                4,
+                1
+              },
+              mnc {
+                9,
+                4
+              }
+            }
+          },
+          {
+            plmn-Identity {
+              mcc {
+                9,
+                4,
+                1
+              },
+              mnc {
+                9,
+                4
+              }
+            }
+          },
+          {
+            plmn-Identity {
+              mcc {
+                9,
+                4,
+                1
+              },
+              mnc {
+                9,
+                4,
+                1
+              }
+            }
+          },
+          {
+            plmn-Identity {
+              mcc {
+                9,
+                4,
+                1
+              },
+              mnc {
+                9,
+                4
+              }
+            }
+          },
+          {
+            plmn-Identity {
+              mcc {
+                9,
+                4,
+                1
+              },
+              mnc {
+                9,
+                4,
+                1
+              }
+            }
+          }
+        }
+      }
+    },
+    v860NonCriticalExtensions {
+      sysInfoType18-v860ext {
+        idleModePLMNIdentities {
+          multipleplmnsOfIntraFreqCellsList {
+            {
+              multiplePLMN-list {
+                {
+                  mcc {
+                    1,
+                    8,
+                    2
+                  },
+                  mnc {
+                    2,
+                    6
+                  }
+                },
+                {
+                  mcc {
+                    1,
+                    8,
+                    2
+                  },
+                  mnc {
+                    2,
+                    6
+                  }
+                },
+                {
+                  mcc {
+                    1,
+                    8,
+                    2
+                  },
+                  mnc {
+                    2,
+                    6
+                  }
+                },
+                {
+                  mcc {
+                    1,
+                    8,
+                    2
+                  },
+                  mnc {
+                    2,
+                    6
+                  }
+                },
+                {
+                  mcc {
+                    1,
+                    8,
+                    2
+                  },
+                  mnc {
+                    2,
+                    6
+                  }
+                }
+              }
+            },
+            {
+              multiplePLMN-list {
+                {
+                  mcc {
+                    1,
+                    8,
+                    2
+                  },
+                  mnc {
+                    2,
+                    6
+                  }
+                },
+                {
+                  mcc {
+                    1,
+                    8,
+                    2
+                  },
+                  mnc {
+                    2,
+                    6
+                  }
+                }
+              }
+            }
+          },
+          multipleplmnsOfInterFreqCellsList {
+            {
+              multiplePLMN-list {
+                {
+                  mcc {
+                    2,
+                    6,
+                    3
+                  },
+                  mnc {
+                    4,
+                    1
+                  }
+                },
+                {
+                  mcc {
+                    2,
+                    6,
+                    3
+                  },
+                  mnc {
+                    4,
+                    1
+                  }
+                },
+                {
+                  mcc {
+                    2,
+                    6,
+                    3
+                  },
+                  mnc {
+                    4,
+                    1
+                  }
+                },
+                {
+                  mcc {
+                    2,
+                    6,
+                    3
+                  },
+                  mnc {
+                    4,
+                    1,
+                    8
+                  }
+                }
+              }
+            },
+            {
+              multiplePLMN-list {
+                {
+                  mcc {
+                    2,
+                    6,
+                    3
+                  },
+                  mnc {
+                    4,
+                    1
+                  }
+                },
+                {
+                  mcc {
+                    2,
+                    6,
+                    3
+                  },
+                  mnc {
+                    4,
+                    1
+                  }
+                }
+              }
+            }
+          }
+        },
+        connectedModePLMNIdentities {
+          multipleplmnsOfIntraFreqCellsList {
+            {
+              multiplePLMN-list {
+                {
+                  mcc {
+                    3,
+                    0,
+                    9
+                  },
+                  mnc {
+                    9,
+                    4
+                  }
+                }
+              }
+            },
+            {
+              multiplePLMN-list {
+                {
+                  mcc {
+                    3,
+                    0,
+                    9
+                  },
+                  mnc {
+                    9,
+                    4
+                  }
+                },
+                {
+                  mcc {
+                    3,
+                    0,
+                    9
+                  },
+                  mnc {
+                    9,
+                    4,
+                    1
+                  }
+                },
+                {
+                  mcc {
+                    3,
+                    0,
+                    9
+                  },
+                  mnc {
+                    9,
+                    4
+                  }
+                },
+                {
+                  mcc {
+                    3,
+                    0,
+                    9
+                  },
+                  mnc {
+                    9,
+                    4,
+                    1
+                  }
+                },
+                {
+                  mcc {
+                    3,
+                    0,
+                    9
+                  },
+                  mnc {
+                    9,
+                    4
+                  }
+                },
+                {
+                  mcc {
+                    3,
+                    0,
+                    9
+                  },
+                  mnc {
+                    9,
+                    4
+                  }
+                }
+              }
+            },
+            {
+              multiplePLMN-list {
+                {
+                  mcc {
+                    3,
+                    0,
+                    9
+                  },
+                  mnc {
+                    9,
+                    4
+                  }
+                },
+                {
+                  mcc {
+                    3,
+                    0,
+                    9
+                  },
+                  mnc {
+                    9,
+                    4,
+                    1
+                  }
+                },
+                {
+                  mcc {
+                    3,
+                    0,
+                    9
+                  },
+                  mnc {
+                    9,
+                    4
+                  }
+                }
+              }
+            },
+            {
+              multiplePLMN-list {
+                {
+                  mcc {
+                    3,
+                    0,
+                    9
+                  },
+                  mnc {
+                    9,
+                    4
+                  }
+                },
+                {
+                  mcc {
+                    3,
+                    0,
+                    9
+                  },
+                  mnc {
+                    9,
+                    4,
+                    1
+                  }
+                }
+              }
+            }
+          },
+          multipleplmnsOfInterFreqCellsList {
+            {
+              multiplePLMN-list {
+                {
+                  mcc {
+                    8,
+                    2,
+                    6
+                  },
+                  mnc {
+                    8,
+                    2
+                  }
+                }
+              }
+            },
+            {
+              multiplePLMN-list {
+                {
+                  mcc {
+                    8,
+                    2,
+                    6
+                  },
+                  mnc {
+                    8,
+                    2
+                  }
+                },
+                {
+                  mcc {
+                    8,
+                    2,
+                    6
+                  },
+                  mnc {
+                    8,
+                    2,
+                    6
+                  }
+                },
+                {
+                  mcc {
+                    8,
+                    2,
+                    6
+                  },
+                  mnc {
+                    8,
+                    2
+                  }
+                },
+                {
+                  mcc {
+                    8,
+                    2,
+                    6
+                  },
+                  mnc {
+                    8,
+                    2
+                  }
+                },
+                {
+                  mcc {
+                    8,
+                    2,
+                    6
+                  },
+                  mnc {
+                    8,
+                    2
+                  }
+                },
+                {
+                  mcc {
+                    8,
+                    2,
+                    6
+                  },
+                  mnc {
+                    8,
+                    2
+                  }
+                }
+              }
+            },
+            {
+              multiplePLMN-list {
+                {
+                  mcc {
+                    8,
+                    2,
+                    6
+                  },
+                  mnc {
+                    8,
+                    2
+                  }
+                },
+                {
+                  mcc {
+                    8,
+                    2,
+                    6
+                  },
+                  mnc {
+                    8,
+                    2,
+                    6
+                  }
+                },
+                {
+                  mcc {
+                    8,
+                    2,
+                    6
+                  },
+                  mnc {
+                    8,
+                    2
+                  }
+                }
+              }
+            },
+            {
+              multiplePLMN-list {
+                {
+                  mcc {
+                    8,
+                    2,
+                    6
+                  },
+                  mnc {
+                    8,
+                    2
+                  }
+                },
+                {
+                  mcc {
+                    8,
+                    2,
+                    6
+                  },
+                  mnc {
+                    8,
+                    2,
+                    6
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      vc50NonCriticalExtensions {
+        sysInfoType18-vc50ext {
+          idleModePLMNIdentitiesSIB11ter {
+            plmnsOfInterFreqCellsList {
+              {
+                plmn-Identity {
+                  mcc {
+                    9,
+                    4,
+                    1
+                  },
+                  mnc {
+                    1,
+                    8,
+                    2
+                  }
+                }
+              },
+              {
+                plmn-Identity {
+                  mcc {
+                    9,
+                    4,
+                    1
+                  },
+                  mnc {
+                    1,
+                    8
+                  }
+                }
+              },
+              {
+                plmn-Identity {
+                  mcc {
+                    9,
+                    4,
+                    1
+                  },
+                  mnc {
+                    1,
+                    8,
+                    2
+                  }
+                }
+              },
+              {
+                plmn-Identity {
+                  mcc {
+                    9,
+                    4,
+                    1
+                  },
+                  mnc {
+                    1,
+                    8
+                  }
+                }
+              },
+              {
+                plmn-Identity {
+                  mcc {
+                    9,
+                    4,
+                    1
+                  },
+                  mnc {
+                    1,
+                    8
+                  }
+                }
+              },
+              {
+                plmn-Identity {
+                  mcc {
+                    9,
+                    4,
+                    1
+                  },
+                  mnc {
+                    1,
+                    8
+                  }
+                }
+              },
+              {
+                plmn-Identity {
+                  mcc {
+                    9,
+                    4,
+                    1
+                  },
+                  mnc {
+                    1,
+                    8
+                  }
+                }
+              },
+              {
+                plmn-Identity {
+                  mcc {
+                    9,
+                    4,
+                    1
+                  },
+                  mnc {
+                    1,
+                    8
+                  }
+                }
+              }
+            },
+            multipleplmnsOfInterFreqCellsList {
+              {
+                multiplePLMN-list {
+                  {
+                    mcc {
+                      8,
+                      2,
+                      6
+                    },
+                    mnc {
+                      1,
+                      8
+                    }
+                  },
+                  {
+                    mcc {
+                      8,
+                      2,
+                      6
+                    },
+                    mnc {
+                      1,
+                      8
+                    }
+                  },
+                  {
+                    mcc {
+                      8,
+                      2,
+                      6
+                    },
+                    mnc {
+                      1,
+                      8
+                    }
+                  },
+                  {
+                    mcc {
+                      8,
+                      2,
+                      6
+                    },
+                    mnc {
+                      1,
+                      8
+                    }
+                  },
+                  {
+                    mcc {
+                      8,
+                      2,
+                      6
+                    },
+                    mnc {
+                      1,
+                      8
+                    }
+                  }
+                }
+              },
+              {
+                multiplePLMN-list {
+                  {
+                    mcc {
+                      8,
+                      2,
+                      6
+                    },
+                    mnc {
+                      1,
+                      8
+                    }
+                  },
+                  {
+                    mcc {
+                      8,
+                      2,
+                      6
+                    },
+                    mnc {
+                      1,
+                      8
+                    }
+                  }
+                }
+              }
+            }
+          },
+          connectedModePLMNIdentitiesSIB11ter {
+            plmnsOfInterFreqCellsList {
+              {
+                plmn-Identity {
+                  mcc {
+                    8,
+                    2,
+                    6
+                  },
+                  mnc {
+                    3,
+                    0
+                  }
+                }
+              },
+              {
+                plmn-Identity {
+                  mcc {
+                    8,
+                    2,
+                    6
+                  },
+                  mnc {
+                    3,
+                    0
+                  }
+                }
+              },
+              {
+                plmn-Identity {
+                  mcc {
+                    8,
+                    2,
+                    6
+                  },
+                  mnc {
+                    3,
+                    0,
+                    9
+                  }
+                }
+              },
+              {
+                plmn-Identity {
+                  mcc {
+                    8,
+                    2,
+                    6
+                  },
+                  mnc {
+                    3,
+                    0
+                  }
+                }
+              },
+              {
+                plmn-Identity {
+                  mcc {
+                    8,
+                    2,
+                    6
+                  },
+                  mnc {
+                    3,
+                    0,
+                    9
+                  }
+                }
+              },
+              {
+                plmn-Identity {
+                  mcc {
+                    8,
+                    2,
+                    6
+                  },
+                  mnc {
+                    3,
+                    0
+                  }
+                }
+              },
+              {
+                plmn-Identity {
+                  mcc {
+                    8,
+                    2,
+                    6
+                  },
+                  mnc {
+                    3,
+                    0
+                  }
+                }
+              }
+            },
+            multipleplmnsOfInterFreqCellsList {
+              {
+                multiplePLMN-list {
+                  {
+                    mcc {
+                      2,
+                      6,
+                      3
+                    },
+                    mnc {
+                      0,
+                      9,
+                      4
+                    }
+                  },
+                  {
+                    mcc {
+                      2,
+                      6,
+                      3
+                    },
+                    mnc {
+                      0,
+                      9
+                    }
+                  },
+                  {
+                    mcc {
+                      2,
+                      6,
+                      3
+                    },
+                    mnc {
+                      0,
+                      9
+                    }
+                  },
+                  {
+                    mcc {
+                      2,
+                      6,
+                      3
+                    },
+                    mnc {
+                      0,
+                      9
+                    }
+                  },
+                  {
+                    mcc {
+                      2,
+                      6,
+                      3
+                    },
+                    mnc {
+                      0,
+                      9
+                    }
+                  }
+                }
+              },
+              {
+                multiplePLMN-list {
+                  {
+                    mcc {
+                      2,
+                      6,
+                      3
+                    },
+                    mnc {
+                      0,
+                      9,
+                      4
+                    }
+                  },
+                  {
+                    mcc {
+                      2,
+                      6,
+                      3
+                    },
+                    mnc {
+                      0,
+                      9
+                    }
+                  }
+                }
+              },
+              {
+                multiplePLMN-list {
+                  {
+                    mcc {
+                      2,
+                      6,
+                      3
+                    },
+                    mnc {
+                      0,
+                      9,
+                      4
+                    }
+                  },
+                  {
+                    mcc {
+                      2,
+                      6,
+                      3
+                    },
+                    mnc {
+                      0,
+                      9
+                    }
+                  },
+                  {
+                    mcc {
+                      2,
+                      6,
+                      3
+                    },
+                    mnc {
+                      0,
+                      9
+                    }
+                  },
+                  {
+                    mcc {
+                      2,
+                      6,
+                      3
+                    },
+                    mnc {
+                      0,
+                      9
+                    }
+                  }
+                }
+              },
+              {
+                multiplePLMN-list {
+                  {
+                    mcc {
+                      2,
+                      6,
+                      3
+                    },
+                    mnc {
+                      0,
+                      9,
+                      4
+                    }
+                  },
+                  {
+                    mcc {
+                      2,
+                      6,
+                      3
+                    },
+                    mnc {
+                      0,
+                      9
+                    }
+                  }
+                }
+              },
+              {
+                multiplePLMN-list {
+                  {
+                    mcc {
+                      2,
+                      6,
+                      3
+                    },
+                    mnc {
+                      0,
+                      9,
+                      4
+                    }
+                  }
+                }
+              },
+              {
+                multiplePLMN-list {
+                  {
+                    mcc {
+                      2,
+                      6,
+                      3
+                    },
+                    mnc {
+                      0,
+                      9,
+                      4
+                    }
+                  },
+                  {
+                    mcc {
+                      2,
+                      6,
+                      3
+                    },
+                    mnc {
+                      0,
+                      9
+                    }
+                  },
+                  {
+                    mcc {
+                      2,
+                      6,
+                      3
+                    },
+                    mnc {
+                      0,
+                      9
+                    }
+                  },
+                  {
+                    mcc {
+                      2,
+                      6,
+                      3
+                    },
+                    mnc {
+                      0,
+                      9
+                    }
+                  },
+                  {
+                    mcc {
+                      2,
+                      6,
+                      3
+                    },
+                    mnc {
+                      0,
+                      9
+                    }
+                  },
+                  {
+                    mcc {
+                      2,
+                      6,
+                      3
+                    },
+                    mnc {
+                      0,
+                      9
+                    }
+                  }
+                }
+              },
+              {
+                multiplePLMN-list {
+                  {
+                    mcc {
+                      2,
+                      6,
+                      3
+                    },
+                    mnc {
+                      0,
+                      9,
+                      4
+                    }
+                  },
+                  {
+                    mcc {
+                      2,
+                      6,
+                      3
+                    },
+                    mnc {
+                      0,
+                      9
+                    }
+                  },
+                  {
+                    mcc {
+                      2,
+                      6,
+                      3
+                    },
+                    mnc {
+                      0,
+                      9
+                    }
+                  }
+                }
+              },
+              {
+                multiplePLMN-list {
+                  {
+                    mcc {
+                      2,
+                      6,
+                      3
+                    },
+                    mnc {
+                      0,
+                      9,
+                      4
+                    }
+                  },
+                  {
+                    mcc {
+                      2,
+                      6,
+                      3
+                    },
+                    mnc {
+                      0,
+                      9
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        nonCriticalExtensions { }
+      }
+    }
+  }
+}

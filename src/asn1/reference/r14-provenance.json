@@ -1,0 +1,14 @@
+{
+  "standard": "3GPP TS 25.331 V14.5.0 Release 14",
+  "url": "https://www.3gpp.org/ftp/Specs/archive/25_series/25.331/25331-e50.zip",
+  "archive_sha256": "59cdb288cb540224ffbc2f2b0925bc4aecdc12054156c2efc2ae9775935995a5",
+  "asn1_lf_sha256": "7637b28d156baf7e72b4ba7231c365a4b09c140c6179ea102e4fa2c61c484297",
+  "extraction": "Five complete ASN.1 modules from section 11 of 25331-e50.doc, CP1252 text normalized to UTF-8 and LF.",
+  "modules": [
+    "Class-definitions",
+    "PDU-definitions",
+    "InformationElements",
+    "Constant-definitions",
+    "Internode-definitions"
+  ]
+}

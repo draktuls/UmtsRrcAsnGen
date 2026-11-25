@@ -1,0 +1,22 @@
+{
+  "module": "Class-definitions",
+  "type": "BCCH-BCH-Message",
+  "encoding": "UPER",
+  "engine": "compare",
+  "bits": 246,
+  "bytes": 31,
+  "padding_bits": 2,
+  "hex": "0452d000010000000000000000000000000000000000000000000000000000",
+  "match": true,
+  "index": 0,
+  "segment_kind": "complete",
+  "sfn": 68,
+  "sfn_prime": 34,
+  "sib_type": "SysInfoType13",
+  "sib_tag": "systemInformationBlockType13",
+  "bch": 1,
+  "source_bit_offset": 0,
+  "source_fragment_bits": 20,
+  "sib_data_field_bits": 226,
+  "sib_fixed_padding_bits": 206
+}

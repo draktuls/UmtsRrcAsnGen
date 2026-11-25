@@ -1,0 +1,57 @@
+{
+  "previous_release": "generator 1.5.0",
+  "observed_old_profiles": [
+    {
+      "path": "examples/fdd/minimal/RRCConnectionSetup.asn1",
+      "root_extensions_present": false,
+      "activation_time_present": false,
+      "capability_request_present": false,
+      "dl_rate_matching_restriction_present": false,
+      "original_r99_field_and_wire_match": true
+    },
+    {
+      "path": "examples/fdd/normal/RRCConnectionSetup.asn1",
+      "root_extensions_present": false,
+      "activation_time_present": false,
+      "capability_request_present": false,
+      "dl_rate_matching_restriction_present": false,
+      "original_r99_field_and_wire_match": true
+    },
+    {
+      "path": "examples/fdd/extreme/RRCConnectionSetup.asn1",
+      "root_extensions_present": true,
+      "activation_time_present": true,
+      "capability_request_present": true,
+      "dl_rate_matching_restriction_present": true,
+      "original_r99_field_and_wire_match": false
+    },
+    {
+      "path": "examples/tdd/minimal/RRCConnectionSetup.asn1",
+      "root_extensions_present": false,
+      "activation_time_present": false,
+      "capability_request_present": false,
+      "dl_rate_matching_restriction_present": false,
+      "original_r99_field_and_wire_match": true
+    },
+    {
+      "path": "examples/tdd/normal/RRCConnectionSetup.asn1",
+      "root_extensions_present": false,
+      "activation_time_present": false,
+      "capability_request_present": false,
+      "dl_rate_matching_restriction_present": false,
+      "original_r99_field_and_wire_match": true
+    },
+    {
+      "path": "examples/tdd/extreme/RRCConnectionSetup.asn1",
+      "root_extensions_present": true,
+      "activation_time_present": true,
+      "capability_request_present": true,
+      "dl_rate_matching_restriction_present": false,
+      "original_r99_field_and_wire_match": false
+    }
+  ],
+  "latest_ue_log": "DPCH and DL radio-link processing succeed; the subsequent R7 getter messages alone do not show transmitted R7 IEs or a final rejection.",
+  "removed": "R4+ setup generation/conversion, R12 setup examples, noncritical setup extensions, R3-forbidden DL rate restrictions, unrequested feature-rich PHY groups",
+  "retained": "Basic R3 UTRAN DRX coefficient, explicit timing, UE identities and up to four SRB/DCHs",
+  "preserved_user_edited_files": []
+}

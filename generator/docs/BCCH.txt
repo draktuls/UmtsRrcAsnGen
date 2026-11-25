@@ -1,0 +1,115 @@
+BCCH wrapping and segmentation - UMTS RRC Codec 1.7.0
+
+bcch_wrapper.exe is the standalone parent program: one information block in,
+one or more encoded BCCH messages out. generator.exe bcch is equivalent.
+
+From this product directory:
+    bcch_wrapper.exe examples\fdd\normal\SysInfoType5.asn1 --schedule schedules\fdd\schedule.json --out-dir output-bcch
+    generator.exe bcch examples\fdd\normal\SysInfoType5.asn1 --schedule schedules\fdd\schedule.json --out-dir output-bcch
+
+Raw UPER/hex input:
+    bcch_wrapper.exe examples\fdd\normal\SysInfoType5.uper --type SysInfoType5 --start-sfn 100 --out-dir output-bcch
+    bcch_wrapper.exe input.hex --input-format hex --type SysInfoType5 --bits 398 --sfns 100,102 --out-dir output-bcch
+
+Without --bits the tool decodes a binary input to infer its meaningful length.
+Adjacent generator .json metadata can supply type/length too. SIB5/SIB6 binary
+and hex inputs are always decoded and checked against the logical-channel/TFS
+rules, even with --bits or metadata. For other SIB types, explicit --bits
+describes opaque bytes from another encoder; their ASN.1 contents remain the
+upstream encoder's responsibility. The byte length must agree with the bit
+count and the outer octet-padding bits must be zero.
+
+Outputs
+
+bcch_000.bin, bcch_001.bin, ... each contain one encoded BCCH message.
+Each also has .hex, .uint8.h, .uchar.h, .list.py, .bytes.py, .json and .asn1 forms.
+The ASN.1 files show the actual outer container and segment fields.
+messages.bin concatenates the storage buffers; messages.hex has one per line.
+messages.uint8.h / .uchar.h provide two-dimensional C arrays, count and SFNs.
+messages.list.py / .bytes.py provide a Python list of message buffers.
+messages.json records kind, index, SFN, source offset, padding and file names.
+source.uper preserves the input information-block bytes.
+
+--format all prints all text forms. Select one with --format hex / c / char /
+python-list / python-bytes. --format raw emits concatenated binary on stdout
+when no --out-dir is supplied. --name changes the output array's name.
+
+The important bit lengths
+
+Each BCH transport block has 246 meaningful bits. Its storage buffer requires
+31 octets; the final two bits are storage padding, not transmitted BCH bits.
+Do not pass 248 meaningful bits to the PHY. This tool does not add transport
+CRC, channel coding, interleaving or a waveform.
+
+The SIB encoder's outer 0..7 octet-padding bits are removed before segmentation.
+The wrapper uses fixed-size ASN.1 alternatives that fill the BCH transport block:
+
+                      BCH1                    BCH2
+Container             BCCH-BCH-Message        BCCH-BCH2-Message
+Single complete SIB   up to 226 source bits   up to 236 source bits
+Segment data field    222 bits                232 bits
+Maximum segments      16                      16
+Segmented capacity    3552 source bits        3712 source bits
+
+Small inputs use completeSIB / combination10. Larger ones use firstSegment /
+combination2, subsequentSegment / combination3, and lastSegment / combination11.
+The first carries SEG_COUNT. Later messages carry segmentIndex 1..15. The final
+fixed field is zero padded according to TS 25.331 12.1.3. Packing several SIBs
+into one message and short/concatenated segment forms are outside this wrapper.
+
+The normal FDD SIB5 has 398 meaningful bits and produces two messages:
+    First: source bits 0..221, 222 bits, SEG_COUNT=2.
+    Last: source bits 222..397, 176 bits, segmentIndex=1, 46 fixed-field zeros.
+Each encoded message occupies 31 bytes with 246 meaningful transport bits.
+
+Some populated stress SIBs exceed the standard's 16-segment capacity. The tool
+reports the required count and limit and writes nothing. Using indices above
+15 or unrelated first segments cannot make such a payload a valid single SIB;
+reduce the information-block configuration.
+
+Scheduling and SFN
+
+--schedule uses the matching row of schedule.json and checks channel and segment
+count. If an edit changes that count, update MIB/SB scheduling information too.
+--sfns 100,102,104 explicitly supplies all SFNs. Otherwise --start-sfn and --step
+produce a consecutive demonstration: default start 0, offset 2 radio frames.
+SFNs must be even, increasing and in 0..4094. Offsets must be even and in 2..32.
+Segments cannot cross the SFN-cycle boundary. The demonstration does not reserve
+other blocks' slots; use an actual MIB/SB plan for a broadcast stream.
+
+BCH1 carries sfn-Prime = SFN/2. BCH2 has no SFN-prime field, so its transmission
+time stays external metadata. MIB is restricted to BCH1, position 0, consecutive
+segments within its fixed period. FDD uses 8 frames; TDD permits 8/16/32 with
+--duplex tdd --mib-period N. SB3 is restricted to BCH2, position 4, consecutive
+segments inside an 8/16/32/64-frame period (--sb3-period, default 64).
+--bch auto uses BCH1 normally, BCH2 for SB3, or the supplied schedule's channel.
+--bch 2 explicitly selects the second BCH for other supported SIB types.
+
+Newer SIB types on BCH1 use the generic extensionType discriminator. The MIB/SB
+schedule identifies the specific type; no invented type prefix is inserted into
+the data. The manifest flags this dependency. BCH2's SIB-Type2 names these types
+directly. Obsolete SIB8/9/10 dummy tags, invalid channel/type combinations and
+non-information messages such as RRCConnectionSetup are rejected.
+
+Inspect and reassemble
+
+    generator.exe decode output-bcch\bcch_000.bin --type BCCH-BCH-Message
+    generator.exe bcch-reassemble output-bcch\messages.json -o recovered.uper
+
+For BCH2 use --type BCCH-BCH2-Message to inspect a buffer. Reassembly checks kind,
+count, order, indices, SIB tag and padding, removes fixed-field padding using the
+recorded bit length, and compares the recovered bytes with the original.
+It reads this tool's output bundles, not arbitrary short/concatenated air captures.
+
+Ready-made examples
+
+bcch-examples\fdd and bcch-examples\tdd contain all blocks from the normal plans,
+including MIB and scheduling blocks: 80 blocks / 91 BCCH messages. index.json
+lists them. Both UPER encoders, the independent C decoder and byte-exact source
+reassembly were checked for every message. Boundary tests cover single-bit
+payloads, threshold transitions, 16-segment limits, invalid SFNs, raw input,
+changed schedules, padding corruption and missing/reordered segments.
+
+References: supplied TS 25.331 V19.0.1 ASN.1 and sections 10.2.48,
+10.3.8.17-22, 12.1.3 (figures 12.1.3-2/-3).
+https://www.etsi.org/deliver/etsi_ts/125300_125399/125331/19.00.01_60/ts_125331v190001p.pdf

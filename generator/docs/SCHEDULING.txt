@@ -1,0 +1,62 @@
+MIB, scheduling blocks and the time at which a SIB is received
+
+The scheduling information is expressed using SFN, not wall-clock timestamps.
+One radio frame is 10 ms and SFN wraps modulo 4096. For segment i:
+    SFN mod SIB_REP = SIB_POS(i)
+    SIB_POS(i) = SIB_POS(i-1) + SIB_OFF(i)
+
+In SchedulingInformation, the repN CHOICE selects the repetition period in
+frames. Its integer value is half the first segment's SFN position. For example,
+rep1024 : 10 means the first segment starts at SFN 20 modulo 1024, i.e. 200 ms
+after the start of that cycle. sib-PosOffsetInfo supplies subsequent offsets
+as so2, so4, ... values. segCount gives the number of segments.
+
+The concrete plans in schedules/fdd and schedules/tdd describe the shipped normal
+payloads, not the much larger extreme stress payloads. Their reference hierarchy
+is MIB -> direct SIBs + SB1/SB2, with later SIB types in the scheduling blocks'
+extension lists. TDD additionally uses SB3 on the second BCH for remaining
+references. Each individual list remains within the requested eight-entry cap.
+
+The MIB in both plans has two segments at SFN 0 and 2 and repeats every eight
+frames. Its earliest complete reception is 40 ms, assuming the receiver starts
+at the cycle boundary and ignoring processing time. SB1 then starts at SFN 4;
+the first segment of SIB1 starts at SFN 20. The 1024-frame SIB cycle is deliberately
+spacious so the catalog is easy to inspect; it is not an optimized operator
+broadcast plan. TDD SB3 is fixed at position 4 with segment offsets 2 and a
+64-frame repetition, on BCH2. Main-channel MIB slots are reserved in the plan.
+
+schedule.csv and schedule.json give, for each block:
+    bch             Which broadcast channel carries it
+    period_frames   Repetition period in radio frames
+    segment_sfn     Every segment's position within that period
+    first_sfn       First segment's position
+    first_start_ms  First segment start time from the cycle origin
+    complete_at_ms  End of the final 20 ms BCH transmission
+
+Completion time is the earliest possible arrival of the full block given these
+positions, not a guaranteed UE acquisition latency. Tune scheduling after actual
+segmentation/framing and UE processing requirements are known.
+
+The planner measures each referenced ASN.1 payload's meaningful UPER bits and
+uses the fixed BCH data capacities: 226 bits for a single complete block / 222
+bits per segmented block on BCH1, and 236 / 232 bits on BCH2. The final fixed
+segment needs the padding specified by section 12.1 of TS 25.331. It checks the
+16-segment bound, repeated-slot collisions and reference-list constraints.
+The 1.7 FDD plan advances the changed SIB5's reference value tag and the parent
+MIB value tag from 1 to 2. Live system-information modifications still require
+the network's value-tag/modification-time procedure or fresh UE acquisition.
+The .uper files in examples/ and schedules/ are block payloads. Use
+bcch_wrapper.exe with --schedule to turn one into SystemInformation-BCH or
+SystemInformation2-BCH messages. bcch-examples/ contains the wrapped normal
+plans. See BCCH.txt for the 246-bit transport / 31-byte storage distinction.
+
+SIB8/9/10 are not advertised because their current scheduling alternatives are
+obsolete dummy fields. The FDD plan excludes TDD-only SIB5bis/SIB14/SIB17.
+The catalog spans legacy core-network and optional service features; adapt
+the advertised set and PLMN/CN/service information to a real cell. Do not assume
+that all optional SIB services are meaningful in the same deployed cell.
+
+Authoritative definitions used:
+    3GPP TS 25.331 V19.0.1, section 8.1.1.1.5 (scheduling), table 8.1.1,
+    section 12.1 (padding), and the supplied R19 ASN.1 scheduling types.
+    https://www.etsi.org/deliver/etsi_ts/125300_125399/125331/19.00.01_60/ts_125331v190001p.pdf

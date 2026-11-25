@@ -1,0 +1,223 @@
+-- UMTS RRC Codec: SysInfoType15-5; extreme; fdd.
+-- R19 ASN.1 checked; UPER compared with PyCrate and asn1c.
+-- Extreme means populated selected branches, mixed scalar boundaries, lists up to 8.
+-- Fixed-size/minimum-size vectors retain their required length. CHOICE alternatives are exclusive.
+-- RRC setup recipes have at most 4 SRBs/DCHs; TFCS combinations may require 16 entries.
+-- Examples are codec/lab inputs; UE/PHY interoperability is not asserted.
+message InformationElements.SysInfoType15-5 ::= {
+  ue-positioning-OTDOA-AssistanceData-UEB {
+    ue-positioning-OTDOA-ReferenceCellInfo-UEB {
+      sfn 4095,
+      modeSpecificInfo fdd : {
+        primaryCPICH-Info {
+          primaryScramblingCode 1
+        }
+      },
+      frequencyInfo {
+        modeSpecificInfo fdd : {
+          uarfcn-UL 16382,
+          uarfcn-DL 12287
+        }
+      },
+      cellPosition ellipsoidPointWithAltitude : {
+        latitudeSign north,
+        latitude 1,
+        longitude -8388607,
+        altitudeDirection depth,
+        altitude 1
+      },
+      roundTripTime 32766,
+      ue-positioning-IPDL-Paremeters {
+        ip-Spacing e10,
+        ip-Length ipl10,
+        ip-Offset 1,
+        seed 21,
+        burstModeParameters {
+          burstStart 0,
+          burstLength 21,
+          burstFreq 8
+        }
+      }
+    },
+    ue-positioning-OTDOA-NeighbourCellList-UEB {
+      {
+        modeSpecificInfo fdd : {
+          primaryCPICH-Info {
+            primaryScramblingCode 0
+          }
+        },
+        frequencyInfo {
+          modeSpecificInfo fdd : {
+            uarfcn-UL 8191,
+            uarfcn-DL 5461
+          }
+        },
+        ue-positioning-IPDL-Paremeters {
+          ip-Spacing e5,
+          ip-Length ipl5,
+          ip-Offset 2,
+          seed 0,
+          burstModeParameters {
+            burstStart 11,
+            burstLength 24,
+            burstFreq 1
+          }
+        },
+        sfn-SFN-RelTimeDifference {
+          sfn-Offset 0,
+          sfn-sfn-Reltimedifference 38398
+        },
+        sfn-SFN-Drift sfnsfndrift100,
+        searchWindowSize c160,
+        relativeNorth -6667,
+        relativeEast 10000,
+        relativeAltitude 0,
+        fineSFN-SFN 3,
+        roundTripTime 32765
+      },
+      {
+        modeSpecificInfo fdd : {
+          primaryCPICH-Info {
+            primaryScramblingCode 511
+          }
+        },
+        frequencyInfo {
+          modeSpecificInfo fdd : {
+            uarfcn-UL 1,
+            uarfcn-DL 0
+          }
+        },
+        ue-positioning-IPDL-Paremeters {
+          ip-Spacing e50,
+          ip-Length ipl10,
+          ip-Offset 6,
+          seed 63,
+          burstModeParameters {
+            burstStart 5,
+            burstLength 13,
+            burstFreq 16
+          }
+        },
+        sfn-SFN-RelTimeDifference {
+          sfn-Offset 4095,
+          sfn-sfn-Reltimedifference 9599
+        },
+        sfn-SFN-Drift sfnsfndrift1,
+        searchWindowSize c40,
+        relativeNorth -20000,
+        relativeEast -6667,
+        relativeAltitude -3999,
+        fineSFN-SFN 11,
+        roundTripTime 8191
+      },
+      {
+        modeSpecificInfo fdd : {
+          primaryCPICH-Info {
+            primaryScramblingCode 255
+          }
+        },
+        frequencyInfo {
+          modeSpecificInfo fdd : {
+            uarfcn-UL 16382,
+            uarfcn-DL 16383
+          }
+        },
+        ue-positioning-IPDL-Paremeters {
+          ip-Spacing e15,
+          ip-Length ipl5,
+          ip-Offset 3,
+          seed 31,
+          burstModeParameters {
+            burstStart 0,
+            burstLength 21,
+            burstFreq 8
+          }
+        },
+        sfn-SFN-RelTimeDifference {
+          sfn-Offset 2047,
+          sfn-sfn-Reltimedifference 28799
+        },
+        sfn-SFN-Drift sfnsfndrift-80,
+        searchWindowSize c1280,
+        relativeNorth 20000,
+        relativeEast -20000,
+        relativeAltitude 3999,
+        fineSFN-SFN 5,
+        roundTripTime 24574
+      },
+      {
+        modeSpecificInfo fdd : {
+          primaryCPICH-Info {
+            primaryScramblingCode 1
+          }
+        },
+        frequencyInfo {
+          modeSpecificInfo fdd : {
+            uarfcn-UL 4095,
+            uarfcn-DL 8191
+          }
+        },
+        ue-positioning-IPDL-Paremeters {
+          ip-Spacing e7,
+          ip-Length ipl5,
+          ip-Offset 0,
+          seed 1,
+          burstModeParameters {
+            burstStart 15,
+            burstLength 15,
+            burstFreq 2
+          }
+        },
+        sfn-SFN-RelTimeDifference {
+          sfn-Offset 1,
+          sfn-sfn-Reltimedifference 12799
+        },
+        sfn-SFN-Drift sfnsfndrift10,
+        searchWindowSize c40,
+        relativeNorth 0,
+        relativeEast 20000,
+        relativeAltitude -2000,
+        fineSFN-SFN 0,
+        roundTripTime 10922
+      }
+    }
+  },
+  v3a0NonCriticalExtensions {
+    sysInfoType15-5-v3a0ext {
+      sfn-Offset-Validity false
+    },
+    v770NonCriticalExtensions {
+      sysInfoType15-5-v770ext {
+        ue-Positioning-OTDOA-AssistanceData-UEB-ext {
+          ue-positioning-OTDOA-ReferenceCellInfo-UEB-ext {
+            roundTripTimeExtension 35137
+          },
+          ue-positioning-OTDOA-NeighbourCellList-UEB-ext {
+            {
+              roundTripTimeExtension 17568
+            },
+            {
+              roundTripTimeExtension 52705
+            },
+            {
+              roundTripTimeExtension 23424
+            },
+            {
+              roundTripTimeExtension 0
+            },
+            {
+              roundTripTimeExtension 70274
+            },
+            {
+              roundTripTimeExtension 35137
+            },
+            {
+              roundTripTimeExtension 1
+            }
+          }
+        }
+      },
+      nonCriticalExtensions { }
+    }
+  }
+}

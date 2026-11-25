@@ -1,0 +1,4 @@
+message PDU-definitions.SecurityModeFailure ::= {
+  rrc-TransactionIdentifier 1,
+  failureCause configurationUnsupported : NULL
+}

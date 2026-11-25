@@ -1,0 +1,32 @@
+cmake_minimum_required(VERSION 3.20)
+project(umts-rrc-codec DESCRIPTION "UMTS RRC Codec" LANGUAGES C)
+find_package(Python3 COMPONENTS Interpreter REQUIRED)
+set(CMAKE_C_STANDARD 11)
+include("${CMAKE_SOURCE_DIR}/build/sources.cmake")
+add_library(rrc_asn1c STATIC ${ASN1_SOURCES})
+set_target_properties(rrc_asn1c PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(rrc_asn1c PUBLIC "${CMAKE_SOURCE_DIR}/build/asn1c")
+target_include_directories(rrc_asn1c PUBLIC "${CMAKE_SOURCE_DIR}/build")
+target_compile_definitions(rrc_asn1c PUBLIC ASN_DISABLE_OER_SUPPORT _CRT_SECURE_NO_WARNINGS)
+if(MSVC)
+  target_compile_options(rrc_asn1c PRIVATE /w)
+endif()
+add_executable(sib5_asn1c src/native/sib5_asn1c.c)
+target_link_libraries(sib5_asn1c PRIVATE rrc_asn1c)
+add_executable(sib5_pycrate src/native/sib5_pycrate.c)
+target_compile_definitions(sib5_pycrate PRIVATE _CRT_SECURE_NO_WARNINGS
+  PYCRATE_PYTHON="${Python3_EXECUTABLE}" SIB5_SCRIPT="${CMAKE_SOURCE_DIR}/src/sib5_pycrate.py")
+add_executable(asn1_value src/native/sib5_pycrate.c)
+target_compile_definitions(asn1_value PRIVATE _CRT_SECURE_NO_WARNINGS
+  PYCRATE_PYTHON="${Python3_EXECUTABLE}" SIB5_SCRIPT="${CMAKE_SOURCE_DIR}/src/asn1_value.py")
+add_library(codec_bridge SHARED src/native/codec_bridge.c)
+target_link_libraries(codec_bridge PRIVATE rrc_asn1c)
+add_library(codec_bridge_fixed SHARED src/native/codec_bridge.c build/constr_SET_OF-fixed.c build/NativeInteger-fixed.c)
+target_link_libraries(codec_bridge_fixed PRIVATE rrc_asn1c)
+add_library(rrc_boundary_mutator MODULE EXCLUDE_FROM_ALL src/native/rrc_boundary_mutator.c
+  build/constr_SET_OF-fixed.c build/NativeInteger-fixed.c)
+target_link_libraries(rrc_boundary_mutator PRIVATE rrc_asn1c)
+
+add_library(rrc_setup_mutator MODULE EXCLUDE_FROM_ALL src/native/rrc_setup_mutator.c
+  build/constr_SET_OF-fixed.c build/NativeInteger-fixed.c)
+target_link_libraries(rrc_setup_mutator PRIVATE rrc_asn1c)

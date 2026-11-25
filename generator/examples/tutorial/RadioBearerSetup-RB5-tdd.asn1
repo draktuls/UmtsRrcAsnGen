@@ -1,0 +1,61 @@
+-- UMTS RRC Codec: RadioBearerSetup; tutorial; tdd.
+-- R19 ASN.1 checked; UPER compared with PyCrate and asn1c.
+-- Extreme means populated selected branches, mixed scalar boundaries, lists up to 8.
+-- Fixed-size/minimum-size vectors retain their required length. CHOICE alternatives are exclusive.
+-- RRC setup recipes have at most 4 SRBs/DCHs; TFCS combinations may require 16 entries.
+-- Examples are codec/lab inputs; UE/PHY interoperability is not asserted.
+message PDU-definitions.RadioBearerSetup ::= r3 : {
+  radioBearerSetup-r3 {
+    rrc-TransactionIdentifier 0,
+    rrc-StateIndicator cell-DCH,
+    rab-InformationSetupList {
+      {
+        rab-Info {
+          rab-Identity gsm-MAP-RAB-Identity : '01'H,
+          cn-DomainIdentity ps-domain,
+          re-EstablishmentTimer useT315
+        },
+        rb-InformationSetupList {
+          {
+            rb-Identity 5,
+            pdcp-Info {
+              pdcp-PDU-Header present
+            },
+            rlc-InfoChoice rlc-Info : {
+              ul-RLC-Mode ul-AM-RLC-Mode : {
+                transmissionRLC-Discard noDiscard : dat8,
+                transmissionWindowSize tw128,
+                timerRST tr300,
+                max-RST rst4
+              },
+              dl-RLC-Mode dl-AM-RLC-Mode : {
+                inSequenceDelivery TRUE,
+                receivingWindowSize rw128,
+                dl-RLC-StatusInfo {
+                  missingPDU-Indicator FALSE
+                }
+              }
+            },
+            rb-MappingInfo {
+              {
+                ul-LogicalChannelMappings oneLogicalChannel : {
+                  ul-TransportChannelType dch : 1,
+                  logicalChannelIdentity 5,
+                  rlc-SizeList configured : NULL,
+                  mac-LogicalChannelPriority 1
+                },
+                dl-LogicalChannelMappingList {
+                  {
+                    dl-TransportChannelType dch : 1,
+                    logicalChannelIdentity 5
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    modeSpecificPhysChInfo tdd : NULL
+  }
+}

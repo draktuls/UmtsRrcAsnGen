@@ -1,0 +1,164 @@
+Release-3-only RRCConnectionSetup audit - UMTS RRC Codec 1.7.0
+
+Scope
+
+The default setup profile uses the r3 branch and its historical wire audit.
+It applies to raw setup encoding, DL-CCCH-Message, the CCCH wrapper and
+add-srb output. For the R19 HSPA profile see ../hspa-examples/README.md.
+
+A pinned original Release-1999 schema, TS 25.331 V3.21.0 (2004-12), is compiled
+in a separate namespace. Every strict R3 setup is checked against that original schema
+and its UPER bytes. The R19 PyCrate and independent asn1c encoders must also
+agree in compare mode. This is two encoder implementations plus an additional
+historical-schema oracle, not three independent encoder implementations.
+
+Findings and changes
+
+1. Minimal/normal FDD and TDD payloads already matched the historical R99 schema.
+   The latest UE trace reports SUCCESS for the DPCH and radio-link IEs.
+2. The extreme setup populated laterNonCriticalExtensions, including later
+   release paths. These are removed from all authored setup profiles.
+3. Its FDD DL rate-matching restriction was ASN.1-encodable but unsafe for R3:
+   section 8.6.6.28 instructs the R99 UE to set INVALID_CONFIGURATION when this
+   IE is present. It is now absent and rejected on input.
+4. Arbitrary activation times, capability requests, compressed-mode/SSDT and
+   transmit-diversity feature groups are omitted from the initial recipes.
+   Their presence depends on procedure/capability/resource context. R3 support
+   does not make every OPTIONAL ASN.1 field appropriate for this connection.
+5. FDD power control explicitly selects singleTPC and noDiversity. Conditional
+   closed-loop timing is not sent. UL algorithm1 includes its one-dB TPC step.
+6. Default DPCH offset and first-RL frame offset remain explicit and consistent.
+7. All authored setups use SRNC=1, S-RNTI=1, C-RNTI=1 and transaction ID=0 by
+   default. Override them with the identifiers allocated in the live network.
+8. R5 conversion and R12 setup examples are removed. Generation rejects R4/R5/
+   R7/R12 setup branches, later noncritical extensions and setup integrity
+   protection. No silent downgrade or automatic deletion of input IEs occurs.
+9. Minimal and normal setup recipes can have identical bytes: both use the
+   complete conservative initial plan. Extreme adds four SRBs/DCHs and all
+   required TFC combinations, while retaining R3-safe control/PHY settings.
+10. The 1.6 setup still violated a cross-field LC/TFS rule despite the original
+    R99 schema/byte match. In 1.7 the RB rlc-SizeList selects configured and
+    its DCH TFS logicalChannelList retains allSizes. Generation now checks
+    8.6.4.8/8.6.5.1 and rejects both all/all and configured/configured. The
+    separate SIB5 RACH issue is also fixed. Read TRANSPORT.txt and its audit.
+
+All base setup IEs (R99 table 10.2.40)
+
+MP means mandatory present. MD means omission invokes the specified default;
+it need not be encoded. OP means optional, subject to the actual procedure.
+These are the tabular requirements, not just ASN.1 OPTIONAL flags.
+
+    IE                                      Need   Authored initial plan
+    initialUE-Identity                       MP     IMSI; configurable
+    rrc-TransactionIdentifier                 MP     0; configurable
+    activationTime                           MD     omitted; now
+    new-U-RNTI                               MP     SRNC 1 / S-RNTI 1
+    new-c-RNTI                               OP     explicit 1
+    rrc-StateIndicator                       MP     cell-DCH
+    utran-DRX-CycleLengthCoeff                MP     6; basic R3 DRX
+    capabilityUpdateRequirement              MD     omitted; standard default
+    srb-InformationSetupList                 MP     3 or 4 SRBs
+    ul-CommonTransChInfo                     OP     explicit TFCS
+    ul-AddReconfTransChInfoList               MP     1 or 4 DCHs
+    dl-CommonTransChInfo                     OP     explicit TFCS
+    dl-AddReconfTransChInfoList               MP     1 or 4 DCHs
+    frequencyInfo                           OP     FDD supplied; TDD omitted
+    maxAllowedUL-TX-Power                    MD     FDD 21; TDD existing value
+    ul-ChannelRequirement                   OP     explicit UL DPCH/CCTrCH
+    dl-CommonInformation                    OP     explicit common PHY/timing
+    dl-InformationPerRL-List                 OP     one explicit serving RL
+
+In particular, both Added/Reconfigured transport lists remain mandatory in
+the R3 message even if a later message version makes them optional. Optional
+PHY groups are supplied for this initial CELL_DCH plan. TDD common timeslot
+and timeslot/code allocations are explicit; no old allocation is assumed.
+Nested feature conditions and their section references are in R3-AUDIT.json.
+
+What the remaining UE logs mean
+
+getDtxDrxTiming/getDtxDrxInfo saying that they support only R7 does not prove
+that R7 DTX/DRX IEs were received. A caller may invoke a release-specific getter
+for an older message. This product's normal setup has no enhanced R7 DTX/DRX
+fields, as verified by decoding/encoding the complete value with the original
+R99 schema. The actual transmitted PDU was not provided. Vendor source would
+be needed to establish exactly why it logs the
+internal protocol value 0. There is no standalone integer protocol-version IE
+in this R3 setup; the ASN.1 branch and RRC transaction ID are different things.
+
+utran-DRX-CycleLengthCoeff is a mandatory R3 setup IE (10.2.40, 10.3.3.49). It is
+retained. Removing basic R3 DRX to silence an enhanced-R7 getter would be wrong.
+Normal R99 DTX is also distinct from later enhanced packet DTX/DRX features.
+
+The supplied latest excerpt has no final FAILURE/reject result after those
+getters; it shows DPCH/RL success. It therefore cannot establish that these
+lines caused a subsequent connection failure. Successful whole-connection UE
+interoperability remains unverified without the later result and actual RF/
+RLC/MAC/network context.
+
+Cell identity and the 0xffffffff log value
+
+A base R3 DL-InformationPerRL has no cell-id field. Adding v4b0 cell-id-PerRL-
+List is a later extension, so --cell-identity is rejected for strict R3 setups.
+The UE must obtain the serving-cell identity through its broadcast/camped-cell
+context, including SIB3. The 32-bit 0xffffffff log value is wider than the 28-bit
+SIB3 CellIdentity and appears to be an internal unknown-cell sentinel, not a
+field value to insert into RRCConnectionSetup.
+
+Inspect the actual SIB3 payload, PLMN and PSC-to-cell association. Cell identity
+is independent of U-RNTI/S-RNTI/C-RNTI. Edit the SIB3 ASN.1 value with the actual
+28-bit cellIdentity if needed, then re-encode and broadcast it with the matching
+MIB/SB scheduling/value-tag policy. RRC identity flags do not update BCCH or the
+RNC's UE/cell database.
+
+Usage
+
+From the generator directory (use your actual IMSI and allocated identities):
+
+    .\ccch_wrapper.exe examples\fdd\normal\RRCConnectionSetup.asn1 --rrc-release r3 --imsi 001010123456789 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --dpch-offset-chips 0 --out-dir output-r3
+
+For the raw inner message, use generator.exe encode with the same arguments.
+Use the tdd source for TDD; --dpch-offset-chips is FDD-only and must be omitted
+for TDD. The offset must match the NodeB's physical timing. Zero is the example
+plan, not a measurement or an instruction that reconfigures the transmitter.
+
+    .\generator.exe decode output-r3\DL-CCCH-Message.bin --type DL-CCCH-Message
+    .\generator.exe downlink-unwrap output-r3\DL-CCCH-Message.bin --channel ccch --out-dir recovered-r3
+    .\generator.exe validate --all
+
+Auditable output
+
+R3-AUDIT.json records the historical reference, all setup/CCCH cases, byte/bit
+agreement, manually reviewed presence rules and verification limits.
+R3-FIELDS.csv enumerates every transmitted node in each shipped setup and
+container: path, type, ASN.1 presence, value and nearest R99 group reference.
+ASN.1 presence in that CSV is not a claim that an OPTIONAL IE is appropriate
+for every procedure; the separate contextual rules explain exclusions.
+R3-CHANGES.json records the earlier profiles that contained the removed groups.
+rrc_release_audit in output JSON reports the per-message historical check.
+
+The new catalog contains 475 examples, including 12 setup payload examples and
+12 matching CCCH containers across FDD/TDD/mixed profiles. All are r3. There are
+no advanced later-release setup examples in the portable product.
+
+Deployment parameters that still require the real network
+
+The FDD plan uses PSC 100, UL/DL UARFCN 9750/10700, UL scrambling code 0x1234,
+SF32, DL OVSF code 8, explicit TFS/TFCS and RLC/MAC mappings. These must match
+actual NodeB resources, UE capability and receiver/RLC configuration. The
+encoder does not reserve codes, allocate a live UE context, or implement the
+RNC transaction state machine. The initial identity must match the UE request.
+
+Source and validation
+
+The original R99 schema and extraction provenance are in source.zip/reference.
+scripts/prepare_r3.py verifies its hash and compiles the isolated oracle. scripts/build_r3_audit.py
+regenerates the field and presence audit. Runtime checks cover original-schema
+membership/wire identity, forbidden later setup branches/extensions, no setup
+integrity protection, R3 DL rate restrictions, conditional closed-loop timing
+and explicit initial FDD timing. These are not a complete radio-stack proof.
+LC/TFS procedure rules are additionally checked by src/generator_pkg/transport.py;
+this closes the gap in the earlier audit's schema-membership checks.
+
+Reference: ETSI TS 125 331 V3.21.0, 3GPP TS 25.331 Release 1999; sections 8.1.3,
+8.6.4.1, 8.6.6.14, 8.6.6.28, 10.2.40, and referenced 10.3 RLC/MAC/PHY tables.
+https://www.etsi.org/deliver/etsi_ts/125300_125399/125331/03.21.00_60/ts_125331v032100p.pdf

@@ -1,0 +1,114 @@
+-- UMTS RRC Codec: SysInfoType15; extreme; fdd.
+-- R19 ASN.1 checked; UPER compared with PyCrate and asn1c.
+-- Extreme means populated selected branches, mixed scalar boundaries, lists up to 8.
+-- Fixed-size/minimum-size vectors retain their required length. CHOICE alternatives are exclusive.
+-- RRC setup recipes have at most 4 SRBs/DCHs; TFCS combinations may require 16 entries.
+-- Examples are codec/lab inputs; UE/PHY interoperability is not asserted.
+message InformationElements.SysInfoType15 ::= {
+  ue-positioning-GPS-CipherParameters {
+    cipheringKeyFlag '0'B,
+    cipheringSerialNumber 65535
+  },
+  ue-positioning-GPS-ReferenceLocation {
+    ellipsoidPointAltitudeEllipsoide {
+      latitudeSign north,
+      latitude 0,
+      longitude 8388607,
+      altitudeDirection height,
+      altitude 24575,
+      uncertaintySemiMajor 42,
+      uncertaintySemiMinor 42,
+      orientationMajorAxis 29,
+      uncertaintyAltitude 1,
+      confidence 99
+    }
+  },
+  ue-positioning-GPS-ReferenceTime {
+    gps-Week 1022,
+    gps-tow-1msec 1,
+    utran-GPSReferenceTime {
+      utran-GPSTimingOfCell {
+        ms-part 1,
+        ls-part 3221225471
+      },
+      modeSpecificInfo fdd : {
+        referenceIdentity {
+          primaryScramblingCode 1
+        }
+      },
+      sfn 3071
+    },
+    sfn-tow-Uncertainty lessThan10,
+    utran-GPS-DriftRate utran-GPSDrift-5,
+    gps-TOW-AssistList {
+      {
+        satID 31,
+        tlm-Message '00000000000000'B,
+        tlm-Reserved '11'B,
+        alert FALSE,
+        antiSpoof FALSE
+      },
+      {
+        satID 1,
+        tlm-Message '11111111111111'B,
+        tlm-Reserved '00'B,
+        alert FALSE,
+        antiSpoof TRUE
+      },
+      {
+        satID 62,
+        tlm-Message '00000000000000'B,
+        tlm-Reserved '00'B,
+        alert FALSE,
+        antiSpoof FALSE
+      },
+      {
+        satID 15,
+        tlm-Message '00000000000000'B,
+        tlm-Reserved '10'B,
+        alert TRUE,
+        antiSpoof TRUE
+      }
+    }
+  },
+  ue-positioning-GPS-Real-timeIntegrity {
+    21,
+    0,
+    63,
+    31,
+    1,
+    62,
+    15,
+    47
+  },
+  v4b0NonCriticalExtensions {
+    sysInfoType15-v4b0ext {
+      up-Ipdl-Parameters-TDD {
+        ip-Spacing e40,
+        ip-slot 13,
+        ip-Start 1023,
+        ip-PCCPCG FALSE,
+        burstModeParameters {
+          burstStart 15,
+          burstLength 11,
+          burstFreq 1
+        }
+      }
+    },
+    v770NonCriticalExtensions {
+      sysInfoType15-v770ext {
+        ue-Positioning-GPS-ReferenceTime {
+          ue-Positioning-GPS-ReferenceTimeUncertainty 31
+        }
+      },
+      va40NonCriticalExtensions {
+        sysInfoType15-va40ext {
+          ue-Positioning-GPS-ReferenceTime {
+            gps-Week-Cycle-Number 2
+          }
+        },
+        nonCriticalExtensions { }
+      }
+    }
+  }
+}

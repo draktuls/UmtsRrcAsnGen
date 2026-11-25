@@ -1,0 +1,13 @@
+message PDU-definitions.MeasurementReport ::= {
+  measurementIdentity 1,
+  measuredResults intraFreqMeasuredResultsList : {
+    {
+      modeSpecificInfo fdd : {
+        primaryCPICH-Info {
+          primaryScramblingCode 100
+        },
+        cpich-RSCP 70
+      }
+    }
+  }
+}

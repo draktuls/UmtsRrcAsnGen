@@ -1,0 +1,57 @@
+message Class-definitions.DL-DCCH-Message ::= {
+  message radioBearerSetup : r3 : {
+    radioBearerSetup-r3 {
+      rrc-TransactionIdentifier 0,
+      rrc-StateIndicator cell-DCH,
+      rab-InformationSetupList {
+        {
+          rab-Info {
+            rab-Identity gsm-MAP-RAB-Identity : '01'H,
+            cn-DomainIdentity ps-domain,
+            re-EstablishmentTimer useT315
+          },
+          rb-InformationSetupList {
+            {
+              rb-Identity 5,
+              pdcp-Info {
+                pdcp-PDU-Header present
+              },
+              rlc-InfoChoice rlc-Info : {
+                ul-RLC-Mode ul-AM-RLC-Mode : {
+                  transmissionRLC-Discard noDiscard : dat8,
+                  transmissionWindowSize tw128,
+                  timerRST tr300,
+                  max-RST rst4
+                },
+                dl-RLC-Mode dl-AM-RLC-Mode : {
+                  inSequenceDelivery TRUE,
+                  receivingWindowSize rw128,
+                  dl-RLC-StatusInfo {
+                    missingPDU-Indicator FALSE
+                  }
+                }
+              },
+              rb-MappingInfo {
+                {
+                  ul-LogicalChannelMappings oneLogicalChannel : {
+                    ul-TransportChannelType dch : 1,
+                    logicalChannelIdentity 5,
+                    rlc-SizeList configured : NULL,
+                    mac-LogicalChannelPriority 1
+                  },
+                  dl-LogicalChannelMappingList {
+                    {
+                      dl-TransportChannelType dch : 1,
+                      logicalChannelIdentity 5
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      modeSpecificPhysChInfo fdd : { }
+    }
+  }
+}

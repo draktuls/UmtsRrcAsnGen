@@ -1,0 +1,48 @@
+message PDU-definitions.RadioBearerSetup ::= r3 : {
+  radioBearerSetup-r3 {
+    rrc-TransactionIdentifier 0,
+    rrc-StateIndicator cell-DCH,
+    rab-InformationSetupList {
+      {
+        rab-Info {
+          rab-Identity gsm-MAP-RAB-Identity : '01'H,
+          cn-DomainIdentity ps-domain,
+          re-EstablishmentTimer useT315
+        },
+        rb-InformationSetupList {
+          {
+            rb-Identity 5,
+            pdcp-Info {
+              pdcp-PDU-Header present
+            },
+            rlc-InfoChoice rlc-Info : {
+              ul-RLC-Mode ul-TM-RLC-Mode : {
+                segmentationIndication FALSE
+              },
+              dl-RLC-Mode dl-TM-RLC-Mode : {
+                segmentationIndication FALSE
+              }
+            },
+            rb-MappingInfo {
+              {
+                ul-LogicalChannelMappings oneLogicalChannel : {
+                  ul-TransportChannelType dch : 1,
+                  logicalChannelIdentity 5,
+                  rlc-SizeList configured : NULL,
+                  mac-LogicalChannelPriority 1
+                },
+                dl-LogicalChannelMappingList {
+                  {
+                    dl-TransportChannelType dch : 1,
+                    logicalChannelIdentity 5
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    modeSpecificPhysChInfo fdd : { }
+  }
+}
