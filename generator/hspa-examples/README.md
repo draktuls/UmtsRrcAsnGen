@@ -29,24 +29,23 @@ The [SIB5 payload](common-hsdsch/SysInfoType5.uper) contains 513 meaningful bits
 
 To reproduce the [SIB5 BCCH segments](common-hsdsch/sib5-bcch/messages.json) and [MIB BCCH segments](common-hsdsch/mib-bcch/messages.json), run these commands from the portable `generator` directory.
 
-```powershell
-$profileDir = '.\hspa-examples\common-hsdsch'
-.\generator.exe bcch "$profileDir\SysInfoType5.asn1" --schedule "$profileDir\schedule.json" --out-dir .\output\hs-sib5
-.\generator.exe bcch "$profileDir\MasterInformationBlock.asn1" --schedule "$profileDir\schedule.json" --out-dir .\output\hs-mib
-.\generator.exe bcch-reassemble .\output\hs-sib5\messages.json -o .\output\hs-sib5.uper
+```text
+./generator bcch "./hspa-examples/common-hsdsch/SysInfoType5.asn1" --schedule "./hspa-examples/common-hsdsch/schedule.json" --out-dir ./output/hs-sib5
+./generator bcch "./hspa-examples/common-hsdsch/MasterInformationBlock.asn1" --schedule "./hspa-examples/common-hsdsch/schedule.json" --out-dir ./output/hs-mib
+./generator bcch-reassemble ./output/hs-sib5/messages.json -o ./output/hs-sib5.uper
 ```
 
 ## Encode and decode
 
-From the portable `generator` directory in PowerShell, run
+Run these commands from the portable `generator/` directory.
 
-```powershell
-.\generator.exe ccch .\hspa-examples\RRCConnectionSetup.asn1 --rrc-release r19 --out-dir .\output\hspa-setup
-.\generator.exe dcch .\hspa-examples\RadioBearerSetup.asn1 --out-dir .\output\hspa-bearers
-.\generator.exe dcch .\hspa-examples\cs-tm\RadioBearerSetup.asn1 --out-dir .\output\tm-bearer
-.\generator.exe decode .\output\hspa-setup\DL-CCCH-Message.bin --type DL-CCCH-Message
-.\generator.exe decode .\output\hspa-bearers\DL-DCCH-Message.bin --type DL-DCCH-Message
-.\generator.exe decode .\output\tm-bearer\DL-DCCH-Message.bin --type DL-DCCH-Message
+```text
+./generator ccch ./hspa-examples/RRCConnectionSetup.asn1 --rrc-release r19 --out-dir ./output/hspa-setup
+./generator dcch ./hspa-examples/RadioBearerSetup.asn1 --out-dir ./output/hspa-bearers
+./generator dcch ./hspa-examples/cs-tm/RadioBearerSetup.asn1 --out-dir ./output/tm-bearer
+./generator decode ./output/hspa-setup/DL-CCCH-Message.bin --type DL-CCCH-Message
+./generator decode ./output/hspa-bearers/DL-DCCH-Message.bin --type DL-DCCH-Message
+./generator decode ./output/tm-bearer/DL-DCCH-Message.bin --type DL-DCCH-Message
 ```
 
 The reference files contain raw UPER. Meaningful bits exclude final octet padding.

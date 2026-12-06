@@ -46,7 +46,7 @@ The 1.7 FDD plan advances the changed SIB5's reference value tag and the parent
 MIB value tag from 1 to 2. Live system-information modifications still require
 the network's value-tag/modification-time procedure or fresh UE acquisition.
 The .uper files in examples/ and schedules/ are block payloads. Use
-bcch_wrapper.exe with --schedule to turn one into SystemInformation-BCH or
+bcch_wrapper with --schedule to turn one into SystemInformation-BCH or
 SystemInformation2-BCH messages. bcch-examples/ contains the wrapped normal
 plans. See BCCH.txt for the 246-bit transport / 31-byte storage distinction.
 

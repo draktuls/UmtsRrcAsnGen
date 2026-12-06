@@ -4,7 +4,7 @@ Quick start for SRNC=1, S-RNTI=1 and transaction ID=0
 
 From the generator directory, if the allocated C-RNTI is also 1:
 
-    .\ccch_wrapper.exe examples\fdd\normal\RRCConnectionSetup.asn1 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --out-dir output-ccch-ids
+    ./ccch_wrapper examples/fdd/normal/RRCConnectionSetup.asn1 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --out-dir output-ccch-ids
 
 Append --imsi with the actual initial identity from the UE's connection request
 if the template's IMSI differs. All overrides can be combined. FDD, TDD and
@@ -12,7 +12,7 @@ mixed R3 setup examples accept the same options. Use --rrc-release r19 with the 
 
 For raw RRCConnectionSetup output instead of a complete CCCH container:
 
-    .\generator.exe encode examples\fdd\normal\RRCConnectionSetup.asn1 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --out-dir output-setup-ids
+    ./generator encode examples/fdd/normal/RRCConnectionSetup.asn1 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --out-dir output-setup-ids
 
 The resulting setup contains:
 
@@ -41,9 +41,9 @@ in decimal numbers remain decimal, so 0001 means 1. Values outside their bit
 widths are rejected; they are never truncated or masked into range. A value of
 zero is encodable, although an RNC may reserve it as an unallocated sentinel.
 
-Use the same flags with generator.exe encode, generator.exe ccch / dcch, the
-standalone ccch_wrapper.exe / dcch_wrapper.exe, and generator.exe add-srb. The
-original asn1_value.exe encode C frontend accepts them too. A particular flag
+Use the same flags with generator encode, generator ccch / dcch, the
+standalone ccch_wrapper / dcch_wrapper, and generator add-srb. The
+source-build asn1_value encode frontend accepts them too. A particular flag
 requires a matching field in the selected message; it is not silently ignored.
 
 New allocations versus current addressing
@@ -58,7 +58,7 @@ U-RNTI = (SRNC identity << 20) | S-RNTI
 For SRNC=1 and S-RNTI=1, U-RNTI is 0x00100001 (decimal 1048577), not integer 1.
 The equivalent command is:
 
-    .\ccch_wrapper.exe examples\fdd\normal\RRCConnectionSetup.asn1 --u-rnti 0x00100001 --c-rnti 1 --transaction-id 0 --out-dir output-combined-id
+    ./ccch_wrapper examples/fdd/normal/RRCConnectionSetup.asn1 --u-rnti 0x00100001 --c-rnti 1 --transaction-id 0 --out-dir output-combined-id
 
 Do not supply --u-rnti together with --srnc-identity/--s-rnti. This combination
 is rejected rather than resolving conflicting values implicitly.
@@ -84,7 +84,7 @@ Input forms, metadata and verification
 ASN.1, raw UPER and hex payload inputs to the wrappers accept these overrides.
 --bits describes the original input length. Adding an optional C-RNTI can change
 the encoded length; payload and outer-container bit counts are recalculated.
-An existing ASN.1 DL-CCCH-Message can be edited with generator.exe encode using
+An existing ASN.1 DL-CCCH-Message can be edited with generator encode using
 the same flags. All raw/hex/C/Python representations describe the updated PDU.
 
 JSON output includes:
@@ -101,8 +101,8 @@ modified payload. Both UPER encoders compare the complete updated message.
 
 Inspect the ASN.1 container or decode the bytes after generating it:
 
-    .\generator.exe decode output-ccch-ids\DL-CCCH-Message.bin --type DL-CCCH-Message
-    .\generator.exe downlink-unwrap output-ccch-ids\DL-CCCH-Message.bin --channel ccch --out-dir recovered-ids
+    ./generator decode output-ccch-ids/DL-CCCH-Message.bin --type DL-CCCH-Message
+    ./generator downlink-unwrap output-ccch-ids/DL-CCCH-Message.bin --channel ccch --out-dir recovered-ids
 
 Investigating a UE rejection
 

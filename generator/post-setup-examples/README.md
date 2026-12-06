@@ -25,16 +25,15 @@ These are independent codec examples. Success and failure responses illustrate a
 
 ## Decode, wrap and extract
 
-From the directory containing `generator.exe`, inspect the shipped UE setup completion, wrap its ASN.1 payload again, then extract the inner payload. The supplied completion has 49 meaningful bits. Its UL-DCCH PDU has 55 meaningful bits in seven storage bytes.
+From the portable `generator/` directory, inspect the shipped UE setup completion, wrap its ASN.1 payload again, then extract the inner payload. The supplied completion has 49 meaningful bits. Its UL-DCCH PDU has 55 meaningful bits in seven storage bytes.
 
-```powershell
-$sample = '.\post-setup-examples\RRCConnectionSetupComplete'
-.\generator.exe decode "$sample\UL-DCCH-Message.uper" --type UL-DCCH-Message
-.\ul_dcch_wrapper.exe "$sample\RRCConnectionSetupComplete.asn1" --out-dir .\output\setup-complete --format hex
-.\generator.exe unwrap .\output\setup-complete\UL-DCCH-Message.bin --channel ul-dcch -o .\output\recovered.uper --format raw
+```text
+./generator decode "./post-setup-examples/RRCConnectionSetupComplete/UL-DCCH-Message.uper" --type UL-DCCH-Message
+./ul_dcch_wrapper "./post-setup-examples/RRCConnectionSetupComplete/RRCConnectionSetupComplete.asn1" --out-dir ./output/setup-complete --format hex
+./generator unwrap ./output/setup-complete/UL-DCCH-Message.bin --channel ul-dcch -o ./output/recovered.uper --format raw
 ```
 
-Use `ccch_wrapper.exe` for DL-CCCH, `dcch_wrapper.exe` for DL-DCCH and `ul_dcch_wrapper.exe` for UL-DCCH. The corresponding `generator.exe` subcommands are `ccch`, `dcch` and `ul-dcch`. For raw payload input, pass the inner ASN.1 type with `--type`. For a complete PDU, pass its outer container type to `decode`, or its channel to `unwrap`.
+Use `ccch_wrapper` for DL-CCCH, `dcch_wrapper` for DL-DCCH and `ul_dcch_wrapper` for UL-DCCH. The corresponding `generator` subcommands are `ccch`, `dcch` and `ul-dcch`. For raw payload input, pass the inner ASN.1 type with `--type`. For a complete PDU, pass its outer container type to `decode`, or its channel to `unwrap`.
 
 The Security Mode Command and Complete PDUs include fixed example integrity fields. Their MACs are `11223344` and `55667788` respectively, both with sequence number zero. To reproduce either PDU, pass its `--integrity-mac` and `--integrity-sequence 0` to the wrapper. A live connection needs a MAC calculated from its security context. The remaining examples omit the optional outer integrity field.
 

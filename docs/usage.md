@@ -1,56 +1,60 @@
 # Using UMTS RRC Codec
 
-UMTS RRC Codec encodes and decodes Radio Resource Control (RRC) messages for UMTS networks. It converts between ASN.1 value notation and binary Unaligned Packed Encoding Rules (UPER). The Windows x64 release includes two encoders, a decoder, channel wrappers and 475 editable examples. By default, `generator.exe encode` checks that PyCrate and asn1c produce identical bytes **and** meaningful bit counts before exporting a value.
+UMTS RRC Codec encodes and decodes Radio Resource Control (RRC) messages for UMTS networks. The Windows and Linux releases include the same two encoders, decoder, channel wrappers and editable examples. By default, `./generator encode` checks that PyCrate and asn1c produce identical UPER bytes **and** meaningful bit counts before exporting a value.
 
-## Run on Linux
+## Install the portable release
 
-Follow the [Linux source build](build.md#build-and-test-on-linux). From the project root run `python3 src/generator.py --help`. For the PowerShell examples below, start in `generator/`, use `python3 ../src/generator.py` in place of `.\generator.exe`, and write paths with forward slashes. Each channel wrapper also has a Python entry point, for example `python3 ../src/ccch_wrapper.py --help`.
+Use the ZIP for your platform. Each includes the runtime and runs without a Python installation. [Build a portable release](build.md#build-and-verify-the-portable-release)
 
-## Install on Windows x64
+**Windows x64, in PowerShell**
 
-1. Get `umts-rrc-codec-windows-x64.zip` from a [portable release build](build.md#build-and-verify-the-portable-release). The archive includes its runtime. PowerShell and a writable directory are all you need to run it.
-2. Open PowerShell in the directory containing the ZIP. Extract it into a new folder and enter the included `generator` directory.
+```powershell
+Expand-Archive -LiteralPath ./umts-rrc-codec-windows-x64.zip -DestinationPath ./umts-rrc-codec
+cd ./umts-rrc-codec/generator
+```
 
-   ```powershell
-   Expand-Archive -LiteralPath .\umts-rrc-codec-windows-x64.zip -DestinationPath .\umts-rrc-codec-1.7.0
-   Set-Location .\umts-rrc-codec-1.7.0\generator
-   .\generator.exe --version
-   ```
+**Linux x64, in a shell**
 
-   Expected output is `UMTS RRC Codec 1.7.0 / UMTS R19 / PyCrate 0.8.1`.
+```sh
+unzip umts-rrc-codec-linux-x64.zip -d umts-rrc-codec
+cd ./umts-rrc-codec/generator
+```
 
-If you already have this project with its built executables, run `Set-Location .\generator` from the project root and start below. Keep the catalog, examples and schedules beside the executables. For a source-only checkout or the included `source.zip`, follow the [source build guide](build.md).
+The commands below work in both shells. PowerShell resolves `./generator` to `generator.exe` and resolves the wrapper names the same way. Run `./generator --version` to verify the installation. Keep the catalog and examples beside the executables. If you built from source, run these commands from the checkout's `generator/` directory.
 
 ## Encode and decode your first value
 
-Run the following commands **from the directory containing `generator.exe`**. The input declares one ASN.1 value and its type.
+Save the following ASN.1 value as `blocks.asn1` in the extracted `generator/` directory.
 
-```powershell
-'blocks NumberOfTransportBlocks ::= large : 512' | Set-Content -Encoding ascii .\blocks.asn1
-.\generator.exe encode .\blocks.asn1 --out-dir .\output\blocks --format hex
-Get-Content .\output\blocks\blocks.json
-.\generator.exe decode .\output\blocks\blocks.bin --type NumberOfTransportBlocks
+```asn1
+blocks NumberOfTransportBlocks ::= large : 512
 ```
 
-The encoder prints **`fdc0`**. The JSON records `"bits": 11`, `"bytes": 2`, `"padding_bits": 5` and `"match": true`. The decoder prints an ASN.1 assignment containing `large : 512`. Raw UPER carries no type name, so pass the type of the encoded value to `decode`.
+```text
+./generator encode blocks.asn1 --out-dir output/blocks --format hex
+./generator decode output/blocks/blocks.bin --type NumberOfTransportBlocks
+```
+
+The encoder prints **`fdc0`**. The output metadata in `output/blocks/blocks.json` records `"bits": 11`, `"bytes": 2`, `"padding_bits": 5` and `"match": true`. The decoder prints an ASN.1 assignment containing `large : 512`. Raw UPER carries no type name, so pass the type of the encoded value to `decode`.
 
 | To get | Encode option |
 | --- | --- |
-| A binary file for another program | `-o .\blocks.uper --format raw` |
+| A binary file for another program | `-o blocks.uper --format raw` |
 | Hex or source code on stdout | `--format hex`, `c`, `char`, `python-list` or `python-bytes` |
-| All seven output files | `--out-dir .\output\blocks` writes binary, hex, two C headers, two Python forms and JSON |
+| All seven output files | `--out-dir output/blocks` writes binary, hex, two C headers, two Python forms and JSON |
 | A specific C or Python variable name | `--name blocks` sets the symbol. Filenames use the input stem. |
 
-Use `-o` for binary data in PowerShell. Include the meaningful bit count when passing a non-byte-aligned buffer to another protocol layer.
+Use `-o` to save binary data directly. Include the meaningful bit count when passing a non-byte-aligned buffer to another protocol layer.
 
 ## Work with a message from the catalog
 
-```powershell
-.\generator.exe list --duplex fdd --profile normal
-Copy-Item .\examples\fdd\normal\SysInfoType5.asn1 .\my-sib5.asn1
-.\generator.exe validate .\my-sib5.asn1
-.\generator.exe encode .\my-sib5.asn1 --name sib5 --format hex --out-dir .\output\sib5
-.\generator.exe decode .\output\sib5\my-sib5.bin --type SysInfoType5 -o .\output\sib5\decoded.asn1
+Copy `examples/fdd/normal/SysInfoType5.asn1` to `my-sib5.asn1` in the current directory.
+
+```text
+./generator list --duplex fdd --profile normal
+./generator validate my-sib5.asn1
+./generator encode my-sib5.asn1 --name sib5 --format hex --out-dir output/sib5
+./generator decode output/sib5/my-sib5.bin --type SysInfoType5 -o output/sib5/decoded.asn1
 ```
 
 Edit your copy and repeat validation and encoding. A bare value needs `--type`. A qualified assignment such as `value InformationElements.SysInfoType5 ::= { ... }` supplies both type and module. The catalog includes FDD, TDD and mixed sets with minimal, normal and extreme profiles. Use `list --json` for machine-readable paths, or `validate --all` to compare the complete shipped catalog against its reference vectors.
@@ -59,15 +63,15 @@ Edit your copy and repeat validation and encoding. A bare value needs `--type`. 
 
 These examples use the shipped normal FDD schedule and payloads.
 
-```powershell
-.\generator.exe bcch .\examples\fdd\normal\SysInfoType5.asn1 --schedule .\schedules\fdd\schedule.json --out-dir .\output\bcch
-.\generator.exe bcch-reassemble .\output\bcch\messages.json -o .\output\recovered-sib5.uper
+```text
+./generator bcch ./examples/fdd/normal/SysInfoType5.asn1 --schedule ./schedules/fdd/schedule.json --out-dir ./output/bcch
+./generator bcch-reassemble ./output/bcch/messages.json -o ./output/recovered-sib5.uper
 
-.\generator.exe ccch .\examples\fdd\normal\RRCConnectionSetup.asn1 --out-dir .\output\ccch
-.\generator.exe downlink-unwrap .\output\ccch\DL-CCCH-Message.bin --channel ccch --out-dir .\output\setup
+./generator ccch ./examples/fdd/normal/RRCConnectionSetup.asn1 --out-dir ./output/ccch
+./generator downlink-unwrap ./output/ccch/DL-CCCH-Message.bin --channel ccch --out-dir ./output/setup
 
-.\generator.exe dcch .\examples\tutorial\RadioBearerSetup-RB5-fdd.asn1 --out-dir .\output\dcch
-.\generator.exe downlink-unwrap .\output\dcch\DL-DCCH-Message.bin --channel dcch --out-dir .\output\bearer
+./generator dcch ./examples/tutorial/RadioBearerSetup-RB5-fdd.asn1 --out-dir ./output/dcch
+./generator downlink-unwrap ./output/dcch/DL-DCCH-Message.bin --channel dcch --out-dir ./output/bearer
 ```
 
 The normal SIB5 produces two BCCH messages of 246 meaningful bits each. Keep the per-message files with `messages.json` for reassembly. CCCH and DCCH produce variable-length RRC PDUs.
@@ -82,29 +86,29 @@ For enhanced downlink access on CCCH, the [common HS-DSCH broadcast example](../
 
 The [FDD HSPA configuration](../generator/hspa-examples/README.md) includes an initial connection setup with uplink E-DCH and downlink HS-DSCH, a packet-switched bearer setup for UM and AM traffic, and a circuit-switched bearer setup for TM traffic. To encode the three channel PDUs from the portable directory, run
 
-```powershell
-.\generator.exe ccch .\hspa-examples\RRCConnectionSetup.asn1 --rrc-release r19 --out-dir .\output\hspa-setup
-.\generator.exe dcch .\hspa-examples\RadioBearerSetup.asn1 --out-dir .\output\hspa-bearers
-.\generator.exe dcch .\hspa-examples\cs-tm\RadioBearerSetup.asn1 --out-dir .\output\tm-bearer
+```text
+./generator ccch ./hspa-examples/RRCConnectionSetup.asn1 --rrc-release r19 --out-dir ./output/hspa-setup
+./generator dcch ./hspa-examples/RadioBearerSetup.asn1 --out-dir ./output/hspa-bearers
+./generator dcch ./hspa-examples/cs-tm/RadioBearerSetup.asn1 --out-dir ./output/tm-bearer
 ```
 
 ### Messages after connection setup
 
 Use `ccch` for the network's `RRCConnectionSetup`, `dcch` for subsequent network commands, and `ul-dcch` for dedicated messages from the UE. The [connected-mode examples](../generator/post-setup-examples/README.md) include editable ASN.1 and raw UPER for 16 payloads and their channel PDUs. To wrap and extract the UE's setup completion from the portable directory, run
 
-```powershell
-$example = '.\post-setup-examples\RRCConnectionSetupComplete'
-.\ul_dcch_wrapper.exe "$example\RRCConnectionSetupComplete.asn1" --out-dir .\output\uplink --format hex
-.\generator.exe unwrap .\output\uplink\UL-DCCH-Message.bin --channel ul-dcch -o .\output\recovered-complete.uper --format raw
+```text
+./ul_dcch_wrapper post-setup-examples/RRCConnectionSetupComplete/RRCConnectionSetupComplete.asn1 --out-dir output/uplink --format hex
+./generator unwrap output/uplink/UL-DCCH-Message.bin --channel ul-dcch -o output/recovered-complete.uper --format raw
 ```
 
-Use `add-srb` to edit signalling bearers in a setup recipe and `data-bearer` to create a RadioBearerSetup value. Run `.\generator.exe <command> --help` for options. The [full command guide](../generator/README.md) includes worked bearer examples, identity and transaction overrides, raw and hex input, output formats and error diagnosis.
+Use `add-srb` to edit signalling bearers in a setup recipe and `data-bearer` to create a RadioBearerSetup value. Run `./generator <command> --help` for options. The [full command guide](../generator/README.md) includes worked bearer examples, identity and transaction overrides, raw and hex input, output formats and error diagnosis.
 
 ## Troubleshooting
 
 | Symptom | Next step |
 | --- | --- |
-| PowerShell cannot find the executable | Run `Get-ChildItem .\generator.exe` to check your directory. Use `.\generator.exe` or invoke a quoted absolute path with `&`. |
+| The shell cannot find the executable | Enter the extracted `generator/` directory and run `./generator`. On Windows you can also run `./generator.exe`. |
+| Linux reports permission denied | Extract with `unzip` to preserve executable permissions. If needed, run `chmod +x generator *_wrapper` from the extracted `generator/` directory. |
 | `list` cannot open `catalog.json` | Extract the entire release into a fresh folder and launch the executable there. |
 | A bare value needs a type, or a name is ambiguous | Supply `--type` and, if needed, `--module`. The input file should contain one message value. |
 | A type is absent from the C catalog | Use `--engine pycrate` for a concrete R19 type outside the native bridge. |

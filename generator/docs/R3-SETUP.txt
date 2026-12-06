@@ -114,16 +114,16 @@ Usage
 
 From the generator directory (use your actual IMSI and allocated identities):
 
-    .\ccch_wrapper.exe examples\fdd\normal\RRCConnectionSetup.asn1 --rrc-release r3 --imsi 001010123456789 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --dpch-offset-chips 0 --out-dir output-r3
+    ./ccch_wrapper examples/fdd/normal/RRCConnectionSetup.asn1 --rrc-release r3 --imsi 001010123456789 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --dpch-offset-chips 0 --out-dir output-r3
 
-For the raw inner message, use generator.exe encode with the same arguments.
+For the raw inner message, use generator encode with the same arguments.
 Use the tdd source for TDD; --dpch-offset-chips is FDD-only and must be omitted
 for TDD. The offset must match the NodeB's physical timing. Zero is the example
 plan, not a measurement or an instruction that reconfigures the transmitter.
 
-    .\generator.exe decode output-r3\DL-CCCH-Message.bin --type DL-CCCH-Message
-    .\generator.exe downlink-unwrap output-r3\DL-CCCH-Message.bin --channel ccch --out-dir recovered-r3
-    .\generator.exe validate --all
+    ./generator decode output-r3/DL-CCCH-Message.bin --type DL-CCCH-Message
+    ./generator downlink-unwrap output-r3/DL-CCCH-Message.bin --channel ccch --out-dir recovered-r3
+    ./generator validate --all
 
 Auditable output
 

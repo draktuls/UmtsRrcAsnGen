@@ -2,11 +2,15 @@
 import json
 import os
 from pathlib import Path
+import shlex
 import shutil
 import subprocess
+import sys
 import tempfile
 
 from generator_pkg import PRODUCT_NAME, VERSION
+from generator_pkg.bridge import EXE_SUFFIX, NATIVE
+from package_generator import RELEASE_PLATFORM
 
 ROOT = Path(__file__).resolve().parents[2]
 PRODUCT = ROOT / 'generator'
@@ -43,17 +47,30 @@ int main(void) {
     return 0;
 }
 ''')
-    subprocess.run(['cmd.exe', '/d', '/c', r'debug\scripts\build_format_smoke.cmd'], cwd=ROOT, check=True, timeout=60)
-    executable = PRODUCT / 'generator.exe'
+    if sys.platform == 'win32':
+        subprocess.run(['cmd.exe', '/d', '/c', r'debug\scripts\build_format_smoke.cmd'], cwd=ROOT, check=True, timeout=60)
+    else:
+        check = format_folder / 'check'
+        cc = shlex.split(os.environ.get('CC', 'cc'))
+        subprocess.run([*cc, '-std=c11', str(format_folder / 'check.c'), '-o', str(check)],
+                       cwd=ROOT, check=True, timeout=60)
+        subprocess.run([str(check)], cwd=ROOT, check=True, timeout=60)
+    executable = PRODUCT / ('generator' + EXE_SUFFIX)
     env = dict(os.environ)
-    env['PATH'] = str(Path(os.environ.get('SystemRoot', 'C:/Windows')) / 'System32')
     for name in ('PYTHONPATH', 'PYTHONHOME', 'SIB5_PYTHON'):
         env.pop(name, None)
-    with tempfile.TemporaryDirectory(dir=ROOT / 'debug', prefix='generator standalone ') as tmp:
+    with tempfile.TemporaryDirectory(prefix='generator standalone ') as tmp:
         directory = Path(tmp).resolve()
-        assert directory.is_relative_to((ROOT / 'debug').resolve())
-        isolated = directory / 'generator.exe'
-        shutil.copyfile(executable, isolated)
+        env['PATH'] = str(directory)
+        isolated = directory / executable.name
+        shutil.copy2(executable, isolated)
+        wrappers = {name: directory / (name + '_wrapper' + EXE_SUFFIX)
+                    for name in ('bcch', 'ccch', 'dcch', 'ul_dcch')}
+        for wrapper in wrappers.values():
+            shutil.copy2(PRODUCT / wrapper.name, wrapper)
+            help_text = subprocess.run([str(wrapper), '--help'], cwd=directory, env=env,
+                                       capture_output=True, text=True, check=True, timeout=60).stdout
+            assert help_text.startswith(f'usage: {wrapper.name} ')
         hspa = PRODUCT / 'hspa-examples'
         for folder, channel, message, container, flags in (
             (hspa, 'ccch', 'RRCConnectionSetup', 'DL-CCCH-Message', ['--rrc-release', 'r19']),
@@ -71,8 +88,7 @@ int main(void) {
                             *flags, '-o', str(out), '--format', 'raw'],
                            cwd=directory, env=env, check=True, timeout=60)
             assert out.read_bytes() == (folder / out.name).read_bytes()
-        uplink_wrapper = directory / 'ul_dcch_wrapper.exe'
-        shutil.copyfile(PRODUCT / uplink_wrapper.name, uplink_wrapper)
+        uplink_wrapper = wrappers['ul_dcch']
         uplink = PRODUCT / 'post-setup-examples/RRCConnectionSetupComplete'
         pdu = directory / 'uplink.uper'
         subprocess.run([str(uplink_wrapper), str(uplink / 'RRCConnectionSetupComplete.asn1'),
@@ -98,8 +114,7 @@ int main(void) {
                                   '--type', 'NumberOfTransportBlocks'], cwd=directory, env=env,
                                  capture_output=True, text=True, check=True, timeout=60)
         assert 'large : 512' in decoded.stdout
-        parent = directory / 'bcch_wrapper.exe'
-        shutil.copyfile(PRODUCT / 'bcch_wrapper.exe', parent)
+        parent = wrappers['bcch']
         sib = directory / 'information block.asn1'
         sib.write_text((PRODUCT / 'examples/fdd/normal/SysInfoType5.asn1').read_text())
         bcch_folder = directory / 'BCCH buffers'
@@ -120,8 +135,7 @@ int main(void) {
         for channel, relative, payload_type in (
                 ('ccch', 'examples/fdd/normal/RRCConnectionSetup.asn1', 'RRCConnectionSetup'),
                 ('dcch', 'examples/tutorial/RadioBearerSetup-RB5-tdd.asn1', 'RadioBearerSetup')):
-            wrapper = directory / (channel + '_wrapper.exe')
-            shutil.copyfile(PRODUCT / wrapper.name, wrapper)
+            wrapper = wrappers[channel]
             original = PRODUCT / relative
             local_source = directory / (payload_type + ' value.asn1')
             local_source.write_bytes(original.read_bytes())
@@ -163,7 +177,7 @@ int main(void) {
         subprocess.run([str(isolated), 'encode', str(setup_source), '--imsi', requested_imsi,
                         '--out-dir', str(imsi_raw), '--format', 'hex'], cwd=directory, env=env,
                        capture_output=True, text=True, check=True, timeout=60)
-        subprocess.run([str(directory / 'ccch_wrapper.exe'), str(setup_source), '--imsi', requested_imsi,
+        subprocess.run([str(wrappers['ccch']), str(setup_source), '--imsi', requested_imsi,
                         '--out-dir', str(imsi_ccch), '--format', 'hex'], cwd=directory, env=env,
                        capture_output=True, text=True, check=True, timeout=60)
         imsi_meta = json.loads((imsi_ccch / 'DL-CCCH-Message.json').read_text())
@@ -185,7 +199,7 @@ int main(void) {
         subprocess.run([str(isolated), 'encode', str(setup_source), '--imsi', '000001',
                         '-o', str(raw_short), '--format', 'hex'], cwd=directory, env=env,
                        capture_output=True, text=True, check=True, timeout=60)
-        raw_override = subprocess.run([str(directory / 'ccch_wrapper.exe'), str(raw_short),
+        raw_override = subprocess.run([str(wrappers['ccch']), str(raw_short),
                                       '--type', 'RRCConnectionSetup', '--imsi', requested_imsi, '--format', 'raw'],
                                      cwd=directory, env=env, capture_output=True, check=True, timeout=60)
         assert raw_override.stdout == encoded_ccch
@@ -210,7 +224,7 @@ int main(void) {
         assert setup_source.read_bytes() == (PRODUCT / 'examples/fdd/normal/RRCConnectionSetup.asn1').read_bytes()
         radio_args = ['--srnc-identity', '1', '--s-rnti', '1', '--c-rnti', '1', '--transaction-id', '0']
         radio_out = directory / 'SRNC and RNTI override'
-        subprocess.run([str(directory / 'ccch_wrapper.exe'), str(setup_source), '--imsi', requested_imsi,
+        subprocess.run([str(wrappers['ccch']), str(setup_source), '--imsi', requested_imsi,
                         *radio_args, '--out-dir', str(radio_out), '--format', 'hex'], cwd=directory, env=env,
                        capture_output=True, text=True, check=True, timeout=60)
         radio_bytes = (radio_out / 'DL-CCCH-Message.bin').read_bytes()
@@ -233,7 +247,7 @@ int main(void) {
                         '-o', str(radio_recovered), '--format', 'hex'], cwd=directory, env=env,
                        capture_output=True, text=True, check=True, timeout=60)
         assert radio_recovered.read_bytes() == radio_raw.read_bytes()
-        combined = subprocess.run([str(directory / 'ccch_wrapper.exe'), str(imsi_raw / 'RRCConnectionSetup value.bin'),
+        combined = subprocess.run([str(wrappers['ccch']), str(imsi_raw / 'RRCConnectionSetup value.bin'),
                                    '--type', 'RRCConnectionSetup', '--u-rnti', '0x00100001', '--c-rnti', '1',
                                    '--transaction-id', '0', '--format', 'raw'], cwd=directory, env=env,
                                   capture_output=True, check=True, timeout=60)
@@ -254,7 +268,7 @@ int main(void) {
         old_setup = directory / 'old setup missing DOFF.asn1'
         old_setup.write_text(assignment('RRCConnectionSetup', old_value))
         fixed_folder = directory / 'explicit DPCH timing'
-        subprocess.run([str(directory / 'ccch_wrapper.exe'), str(old_setup), '--dpch-offset-chips', '0',
+        subprocess.run([str(wrappers['ccch']), str(old_setup), '--dpch-offset-chips', '0',
                         *radio_args, '--out-dir', str(fixed_folder), '--format', 'hex'], cwd=directory, env=env,
                        capture_output=True, text=True, check=True, timeout=60)
         timing_meta = json.loads((fixed_folder / 'DL-CCCH-Message.json').read_text())
@@ -267,7 +281,7 @@ int main(void) {
         assert fixed_body['dl-CommonInformation']['modeSpecificInfo'][1]['defaultDPCH-OffsetValue'] == 0
         assert fixed_body['dl-InformationPerRL-List'][0]['dl-DPCH-InfoPerRL'][1]['dpch-FrameOffset'] == 0
         r3_folder = directory / 'R3 timing and release audit'
-        subprocess.run([str(directory / 'ccch_wrapper.exe'), str(setup_source), '--rrc-release', 'r3',
+        subprocess.run([str(wrappers['ccch']), str(setup_source), '--rrc-release', 'r3',
                         '--dpch-offset-chips', '512', *radio_args,
                         '--out-dir', str(r3_folder), '--format', 'hex'], cwd=directory, env=env,
                        capture_output=True, text=True, check=True, timeout=60)
@@ -286,7 +300,7 @@ int main(void) {
         assert r3_body['dl-InformationPerRL-List'][0]['dl-DPCH-InfoPerRL'][1]['dpch-FrameOffset'] == 2
         for invalid_flags in (['--rrc-release', 'r5'], ['--cell-identity', '0x0012345']):
             bad = directory / 'forbidden release options'
-            rejected = subprocess.run([str(directory / 'ccch_wrapper.exe'), str(setup_source), *invalid_flags,
+            rejected = subprocess.run([str(wrappers['ccch']), str(setup_source), *invalid_flags,
                                       '--out-dir', str(bad)], cwd=directory, env=env,
                                      capture_output=True, text=True, timeout=60)
             assert rejected.returncode != 0 and not bad.exists()
@@ -301,7 +315,7 @@ int main(void) {
             later_file = directory / (release + ' negative test.asn1')
             later_file.write_text(assignment('RRCConnectionSetup', later))
             bad = directory / (release + ' rejected setup')
-            rejected = subprocess.run([str(directory / 'ccch_wrapper.exe'), str(later_file), '--out-dir', str(bad)],
+            rejected = subprocess.run([str(wrappers['ccch']), str(later_file), '--out-dir', str(bad)],
                                      cwd=directory, env=env, capture_output=True, text=True, timeout=60)
             assert rejected.returncode != 0 and 'Release 3 only' in rejected.stderr and not bad.exists()
         # Reproduce the exact two 1.6 LC-list mistakes through the frozen CLI.
@@ -315,10 +329,10 @@ int main(void) {
             if kind == 'RRCConnectionSetup':
                 for rb in value[1]['rrcConnectionSetup-r3']['srb-InformationSetupList']:
                     rb['rb-MappingInfo'][0]['ul-LogicalChannelMappings'][1]['rlc-SizeList'] = ('allSizes', 0)
-                wrapper = directory / 'ccch_wrapper.exe'
+                wrapper = wrappers['ccch']
             else:
                 value['prach-SystemInformationList'][0]['rach-TransportFormatSet'][1]['tti'][1][0]['logicalChannelList'] = ('allSizes', 0)
-                wrapper = directory / 'bcch_wrapper.exe'
+                wrapper = wrappers['bcch']
             text = assignment(kind, value)
             old, oldmeta = encode_value(text, engine='compare', _transport_validation=False)
             bad_asn = directory / (kind + ' invalid LC.asn1')
@@ -343,14 +357,16 @@ int main(void) {
         all_examples = subprocess.run([str(executable), 'validate', '--all'], cwd=directory, env=env,
                                       capture_output=True, text=True, check=True, timeout=180)
         print(all_examples.stdout.strip(), flush=True)
-    findings = json.loads((PRODUCT / 'docs/ASN1C-DER-FINDINGS.json').read_text())
+    findings_file = NATIVE / 'ASN1C-DER-FINDINGS.json'
+    findings = json.loads(findings_file.read_text())
     catalog = json.loads((PRODUCT / 'catalog.json').read_text())
     bcch_report = json.loads((PRODUCT / 'docs/BCCH-VALIDATION.json').read_text())
     downlink_report = json.loads((PRODUCT / 'docs/DOWNLINK-VALIDATION.json').read_text())
     r3_report = json.loads((PRODUCT / 'docs/R3-AUDIT.json').read_text())
     transport_report = json.loads((PRODUCT / 'docs/TRANSPORT-AUDIT.json').read_text())
     assert r3_report['setup_and_ccch_examples_checked'] == 24 and r3_report['all_three_encodings_match']
-    report = {'product': f'{PRODUCT_NAME} {VERSION}', 'standalone_windows_x64': True,
+    report = {'product': f'{PRODUCT_NAME} {VERSION}',
+              f'standalone_{RELEASE_PLATFORM.replace("-", "_")}': True,
               'tested_without_python_on_path': True, 'tested_outside_checkout': True,
               'all_output_formats_preserve_bytes': True,
               'c_array_outputs_compiled_and_executed': True,
@@ -395,6 +411,7 @@ int main(void) {
                         'Strict R3 profile, original R99 reference, 512/256 chip units and later-branch rejection',
                         'R19 single-cell HSPA connection setup and UM/AM/TM radio bearer setup',
                         'LC/TFS cross-field validation in encode, CCCH and BCCH with raw/hex/ASN.1 inputs']}
+    shutil.copyfile(findings_file, PRODUCT / 'docs/ASN1C-DER-FINDINGS.json')
     (PRODUCT / 'docs/VALIDATION.json').write_text(json.dumps(report, indent=2) + '\n')
     print(json.dumps(report, indent=2))
 

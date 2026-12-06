@@ -12,9 +12,9 @@ import sys
 
 from sib5_pycrate import ROOT, rrc, fixture, transport, tfcs
 from pycrate_asn1dir import RRC3G
+from generator_pkg.bridge import NATIVE, bridge_filename, native_executable
 
 OUT = ROOT / 'debug/results'
-NATIVE = ROOT / 'build/ninja'
 LABELS = ['minimal-control', 'rach-fach-one-tb', 'zero-and-one-tb', 'all-tb-count-choices',
           'rlc-size-type2', 'rlc-size-type3', 'explicit-logical-channel', 'multiple-dynamic-tfs',
           'full-fdd-configuration']
@@ -45,9 +45,7 @@ def trace_rows(node, offset=0, path=''):
 
 class Bridge:
     def __init__(self, fixed=False):
-        stem = 'codec_bridge_fixed' if fixed else 'codec_bridge'
-        libname = stem + '.dll' if os.name == 'nt' else 'lib' + stem + '.so'
-        self.lib = ct.CDLL(str(NATIVE / libname))
+        self.lib = ct.CDLL(str(NATIVE / bridge_filename(fixed)))
         self.buf = ct.create_string_buffer(262144)
         self.bits = ct.c_size_t()
         self.length = ct.c_size_t()
@@ -72,7 +70,6 @@ class Bridge:
 
 def main():
     OUT.mkdir(exist_ok=True)
-    exe = '.exe' if os.name == 'nt' else ''
     env = dict(os.environ, SIB5_PYTHON=sys.executable)
     rows, failures, checks, decoder_findings = [], [], [], []
     bridge = Bridge()
@@ -82,7 +79,7 @@ def main():
         results = {}
         for encoder in ('asn1c', 'pycrate'):
             target = OUT / f'{case:02d}-{label}.{encoder}.uper'
-            run = subprocess.run([str(NATIVE / ('sib5_' + encoder + exe)), str(case), str(target)],
+            run = subprocess.run([str(native_executable('sib5_' + encoder)), str(case), str(target)],
                                  check=True, capture_output=True, text=True, env=env)
             results[encoder] = json.loads(run.stdout)
         same = results['asn1c'] == results['pycrate']
@@ -97,7 +94,7 @@ def main():
         data = bytes.fromhex(results['asn1c']['hex'])
         sib.from_uper(data)
         assert normalized(sib, sib.get_val()) == expected
-        decoded = subprocess.run([str(NATIVE / ('sib5_asn1c' + exe)), '--decode',
+        decoded = subprocess.run([str(native_executable('sib5_asn1c')), '--decode',
                                   str(OUT / f'{case:02d}-{label}.pycrate.uper')],
                                  capture_output=True, text=True, check=True)
         (OUT / f'{case:02d}-{label}.asn1c-decoded.xer').write_text(decoded.stdout)

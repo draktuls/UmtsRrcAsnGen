@@ -2,14 +2,14 @@ Downlink CCCH and DCCH wrappers - UMTS RRC Codec 1.7.0
 
 Run from the generator directory, or use absolute input/output paths:
 
-    ccch_wrapper.exe examples\fdd\normal\RRCConnectionSetup.asn1 --out-dir output-ccch
-    generator.exe ccch examples\tdd\extreme\RRCConnectionSetup.asn1 --format c
-    dcch_wrapper.exe examples\tutorial\RadioBearerSetup-RB5-fdd.asn1 --out-dir output-dcch
-    generator.exe dcch examples\tutorial\RadioBearerSetup-RB5-tdd.asn1 --format python-bytes
+    ./ccch_wrapper examples/fdd/normal/RRCConnectionSetup.asn1 --out-dir output-ccch
+    ./generator ccch examples/tdd/extreme/RRCConnectionSetup.asn1 --format c
+    ./dcch_wrapper examples/tutorial/RadioBearerSetup-RB5-fdd.asn1 --out-dir output-dcch
+    ./generator dcch examples/tutorial/RadioBearerSetup-RB5-tdd.asn1 --format python-bytes
 
 The two dedicated executables are standalone. They include Python, PyCrate,
 the R19 schema and the asn1c reference codec; no separate runtime is required.
-generator.exe ccch / dcch provides exactly the same functions.
+generator ccch / dcch provides exactly the same functions.
 
 Inputs and message selection
 
@@ -23,8 +23,8 @@ wrong logical channel, or supplying an already wrapped message, is rejected.
 Use a typed ASN.1 value assignment, or --type for a bare ASN.1 value. Binary
 and hexadecimal UPER payloads are accepted too:
 
-    ccch_wrapper.exe examples\fdd\normal\RRCConnectionSetup.uper --type RRCConnectionSetup --out-dir output-ccch
-    dcch_wrapper.exe payload.hex --type RadioBearerSetup --input-format hex --out-dir output-dcch
+    ./ccch_wrapper examples/fdd/normal/RRCConnectionSetup.uper --type RRCConnectionSetup --out-dir output-ccch
+    ./dcch_wrapper payload.hex --type RadioBearerSetup --input-format hex --out-dir output-dcch
 
 --input-format auto recognizes .asn1/.asn/.txt, .hex, and otherwise binary.
 Hex input contains contiguous or whitespace-separated hexadecimal bytes, with
@@ -34,14 +34,14 @@ decoded R19 value. Inputs must contain exactly one canonical UPER value.
 
 Set the subscriber IMSI
 
-    .\ccch_wrapper.exe examples\fdd\normal\RRCConnectionSetup.asn1 --imsi 001010123456789 --out-dir output-ccch-imsi
-    .\generator.exe encode examples\fdd\normal\RRCConnectionSetup.asn1 --imsi 001010123456789 --out-dir output-setup-imsi
-    .\generator.exe encode examples\fdd\normal\DL-CCCH-Message.asn1 --imsi 001010123456789 --out-dir output-existing-ccch
+    ./ccch_wrapper examples/fdd/normal/RRCConnectionSetup.asn1 --imsi 001010123456789 --out-dir output-ccch-imsi
+    ./generator encode examples/fdd/normal/RRCConnectionSetup.asn1 --imsi 001010123456789 --out-dir output-setup-imsi
+    ./generator encode examples/fdd/normal/DL-CCCH-Message.asn1 --imsi 001010123456789 --out-dir output-existing-ccch
 
 --imsi takes 6..15 ASCII decimal digits and preserves leading zeros. It selects
 InitialUE-Identity.imsi in the actual message, replacing any previous initial
 identity choice. It supports R3 RRCConnectionSetup and
-RRCConnectionReject, including a container encoded with generator.exe encode.
+RRCConnectionReject, including a container encoded with generator encode.
 add-srb also accepts --imsi when creating an edited ASN.1 setup recipe.
 
 The original file stays intact. Channels, U-RNTIs and PLMN fields keep their
@@ -65,7 +65,7 @@ https://www.etsi.org/deliver/etsi_ts/123000_123099/123003/14.07.00_60/ts_123003v
 
 Set SRNC, RNTIs and transaction ID
 
-    .\ccch_wrapper.exe examples\fdd\normal\RRCConnectionSetup.asn1 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --out-dir output-ccch-ids
+    ./ccch_wrapper examples/fdd/normal/RRCConnectionSetup.asn1 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --out-dir output-ccch-ids
 
 Use the allocated C-RNTI. --srnc-identity / --srnc-id (12 bits) and --s-rnti
 (20 bits) set new-U-RNTI. Alternatively use --u-rnti (32 bits); for SRNC=1 and
@@ -75,7 +75,7 @@ RRC transaction identifier 0..3, including an explicit zero.
 
 --address-u-rnti sets the current addressing u-RNTI separately. New allocation
 options never change the current addressing identity automatically. These flags
-also work with generator.exe encode, add-srb, and the DCCH wrapper when its
+also work with generator encode, add-srb, and the DCCH wrapper when its
 selected message contains the corresponding fields. Values are decimal or
 0x-prefixed hexadecimal and are range checked. They can be combined with --imsi
 on CCCH. See RNTI.txt for metadata, optional IEs and OpenBTS rejection checks.
@@ -120,8 +120,8 @@ default compare mode stops before exporting if bytes or bit counts differ.
 
 Extraction and verification
 
-    generator.exe downlink-unwrap output-ccch\DL-CCCH-Message.bin --channel ccch --out-dir recovered
-    generator.exe downlink-unwrap output-dcch\DL-DCCH-Message.bin --channel dcch -o recovered.uper --format hex
+    ./generator downlink-unwrap output-ccch/DL-CCCH-Message.bin --channel ccch --out-dir recovered
+    ./generator downlink-unwrap output-dcch/DL-DCCH-Message.bin --channel dcch -o recovered.uper --format hex
 
 Extraction accepts wrapped ASN.1, binary or hex. Its --bits refers to the outer
 PDU. It verifies the wrapper with the selected encoders, recovers the inner
@@ -130,15 +130,15 @@ The recovered bytes/meaningful lengths equal those of the original payload.
 
 Ready-made examples and validation
 
-downlink-examples\ccch contains the minimal/normal/extreme RRCConnectionSetup
+downlink-examples/ccch contains the minimal/normal/extreme RRCConnectionSetup
 R3 recipes for FDD, TDD and mixed. No later-release setup examples are shipped. The mixed
 policy remains paired FDD/TDD where mode CHOICEs are exclusive. These wrappers
 also match the pre-existing DL-CCCH catalog reference bytes exactly.
 
-downlink-examples\dcch contains RadioBearerSetup for AM/UM/TM RLC in FDD/TDD,
+downlink-examples/dcch contains RadioBearerSetup for AM/UM/TM RLC in FDD/TDD,
 and mode-independent DownlinkDirectTransfer samples for CS/PS domains. The
 NAS bytes are illustrative opaque data, not a complete NAS attach procedure.
-index.json locates all bundles. docs\DOWNLINK-VALIDATION.json records independent
+downlink-examples/index.json locates all bundles. docs\DOWNLINK-VALIDATION.json records independent
 C decoding, PyCrate/asn1c equality and exact extraction, including a test of
 each of the 36 active downlink message alternatives.
 
@@ -152,7 +152,7 @@ the outer logical-channel wrapper has no separate serving-mode selection.
 
 integrityCheckInfo is absent by default. To serialize a caller-computed MAC:
 
-    dcch_wrapper.exe payload.asn1 --integrity-mac 89abcdef --integrity-sequence 15 --out-dir protected-fields
+    ./dcch_wrapper payload.asn1 --integrity-mac 89abcdef --integrity-sequence 15 --out-dir protected-fields
 
 The MAC must be exactly eight hexadecimal digits and the sequence number 0..15.
 Supply both options together. This program serializes those fields; it neither
@@ -162,8 +162,7 @@ your stack; initial RRCConnectionSetup examples keep this field absent.
 
 Rebuilding
 
-Source entry points are src/ccch_wrapper.py / src/dcch_wrapper.py; the implementation
-is src/generator_pkg/downlink.py. scripts/build_generator.ps1 rebuilds both codecs, bundles
-the executables, generates examples, runs tests and verifies isolated operation.
-The source archive includes this implementation and all rebuild dependencies
-already provided for the main generator.
+The source CLI provides the ccch and dcch subcommands in src/generator.py.
+The implementation is in src/generator_pkg/downlink.py. The shared build in
+scripts/build_generator.py bundles both wrappers on Windows and Linux.
+See docs/build.md in the extracted source archive for build prerequisites.

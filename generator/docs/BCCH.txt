@@ -1,15 +1,15 @@
 BCCH wrapping and segmentation - UMTS RRC Codec 1.7.0
 
-bcch_wrapper.exe is the standalone parent program: one information block in,
-one or more encoded BCCH messages out. generator.exe bcch is equivalent.
+bcch_wrapper is the standalone parent program: one information block in,
+one or more encoded BCCH messages out. generator bcch is equivalent.
 
 From this product directory:
-    bcch_wrapper.exe examples\fdd\normal\SysInfoType5.asn1 --schedule schedules\fdd\schedule.json --out-dir output-bcch
-    generator.exe bcch examples\fdd\normal\SysInfoType5.asn1 --schedule schedules\fdd\schedule.json --out-dir output-bcch
+    ./bcch_wrapper examples/fdd/normal/SysInfoType5.asn1 --schedule schedules/fdd/schedule.json --out-dir output-bcch
+    ./generator bcch examples/fdd/normal/SysInfoType5.asn1 --schedule schedules/fdd/schedule.json --out-dir output-bcch
 
 Raw UPER/hex input:
-    bcch_wrapper.exe examples\fdd\normal\SysInfoType5.uper --type SysInfoType5 --start-sfn 100 --out-dir output-bcch
-    bcch_wrapper.exe input.hex --input-format hex --type SysInfoType5 --bits 398 --sfns 100,102 --out-dir output-bcch
+    ./bcch_wrapper examples/fdd/normal/SysInfoType5.uper --type SysInfoType5 --start-sfn 100 --out-dir output-bcch
+    ./bcch_wrapper input.hex --input-format hex --type SysInfoType5 --bits 398 --sfns 100,102 --out-dir output-bcch
 
 Without --bits the tool decodes a binary input to infer its meaningful length.
 Adjacent generator .json metadata can supply type/length too. SIB5/SIB6 binary
@@ -93,8 +93,8 @@ non-information messages such as RRCConnectionSetup are rejected.
 
 Inspect and reassemble
 
-    generator.exe decode output-bcch\bcch_000.bin --type BCCH-BCH-Message
-    generator.exe bcch-reassemble output-bcch\messages.json -o recovered.uper
+    ./generator decode output-bcch/bcch_000.bin --type BCCH-BCH-Message
+    ./generator bcch-reassemble output-bcch/messages.json -o recovered.uper
 
 For BCH2 use --type BCCH-BCH2-Message to inspect a buffer. Reassembly checks kind,
 count, order, indices, SIB tag and padding, removes fixed-field padding using the

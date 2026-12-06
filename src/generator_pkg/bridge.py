@@ -5,19 +5,23 @@ import sys
 
 
 BUILD = Path(__file__).resolve().parents[2] / 'build'
-NATIVE = BUILD / 'ninja-linux' if sys.platform == 'linux' and (BUILD / 'ninja-linux').is_dir() else BUILD / 'ninja'
+NATIVE = BUILD / ('ninja-linux' if sys.platform == 'linux' else 'ninja')
+EXE_SUFFIX = '.exe' if sys.platform == 'win32' else ''
 
 
 def native_executable(name):
-    return NATIVE / (name + '.exe' if sys.platform == 'win32' else name)
+    return NATIVE / (name + EXE_SUFFIX)
+
+
+def bridge_filename(fixed=False):
+    stem = 'codec_bridge_fixed' if fixed else 'codec_bridge'
+    return stem + '.dll' if sys.platform == 'win32' else 'lib' + stem + '.so'
 
 
 class Bridge:
     def __init__(self, fixed=False):
-        stem = 'codec_bridge_fixed' if fixed else 'codec_bridge'
-        name = stem + '.dll' if sys.platform == 'win32' else 'lib' + stem + '.so'
         root = Path(sys._MEIPASS) if getattr(sys, 'frozen', False) else NATIVE
-        self.lib = ct.CDLL(str(root / name))
+        self.lib = ct.CDLL(str(root / bridge_filename(fixed)))
         self.buf = ct.create_string_buffer(2 * 1024 * 1024)
         self.bits, self.length = ct.c_size_t(), ct.c_size_t()
         self.lib.ber_to_uper.argtypes = [ct.c_char_p, ct.c_char_p, ct.c_size_t, ct.c_void_p,

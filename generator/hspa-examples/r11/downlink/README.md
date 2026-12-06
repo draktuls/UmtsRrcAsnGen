@@ -37,17 +37,16 @@ In the mixed profiles, SRB1 and SRB4 use DCH 1 uplink while SRB2 and SRB3 use E-
 
 From the portable `generator` directory, choose a file and run the following commands. Substitute the initial identity from the UE's request. The example uses an IMSI. Match all identifiers, frequencies, codes and timing to the cell's allocations before relying on the setup.
 
-```powershell
-$setup = '.\hspa-examples\r11\downlink\mixed-mac-ehs.asn1'
-.\ccch_wrapper.exe $setup --rrc-release r11 --imsi 001010123456789 --out-dir .\output\selected-setup
-.\generator.exe decode .\output\selected-setup\DL-CCCH-Message.bin --type DL-CCCH-Message --rrc-release r11
+```text
+./ccch_wrapper ./hspa-examples/r11/downlink/mixed-mac-ehs.asn1 --rrc-release r11 --imsi 001010123456789 --out-dir ./output/selected-setup
+./generator decode ./output/selected-setup/DL-CCCH-Message.bin --type DL-CCCH-Message --rrc-release r11
 ```
 
 In the decoded value, follow `specificationMode.complete.srb-InformationSetupList` to the bearer, then read `rb-MappingInfo` and `dl-LogicalChannelMappingList`. For HS-DSCH, check the matching entry in `dl-AddReconfTransChInfoList`. MAC-hs maps to MAC-d flow 0 served by queue 0. Its size index 0 represents a 192-bit RLC PDU plus the 4-bit C/T header. MAC-ehs maps directly to reordering queue 0. E-DCH uses uplink flow 0 and distinct DDIs. Where a DPCH is retained with no user of its DCH in one direction, that direction's DCH has only the zero-block transport format.
 
 ## Choose your own SRB combination
 
-From the **source checkout** or the extracted **source.zip** root, run the included Python authoring script. The source bundle includes the compiled Python schemas and PyCrate. The portable executable accepts the resulting ASN.1 in the same way as a preset.
+From the **source checkout** or the extracted **source.zip** root, run the included Python authoring script. Use `python3` on Linux. The source bundle includes the compiled Python schemas and PyCrate. The portable executable accepts the resulting ASN.1 in the same way as a preset.
 
 ```powershell
 python scripts/r11_downlink_setup.py --header mac-ehs --downlink hs both dch hs --uplink dch e-dch dch e-dch --two-dl-lch 2 --output chosen.asn1

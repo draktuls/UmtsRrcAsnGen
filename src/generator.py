@@ -16,8 +16,8 @@ WRAPPER_COMMANDS = {'bcch_wrapper': 'bcch', 'ccch_wrapper': 'ccch', 'dcch_wrappe
                     'ul_dcch_wrapper': 'ul-dcch'}
 
 
-def wrapper_name():
-    return Path(sys.executable if getattr(sys, 'frozen', False) else sys.argv[0]).stem.lower()
+def program_path():
+    return Path(sys.executable if getattr(sys, 'frozen', False) else sys.argv[0])
 
 
 def product_root():
@@ -72,9 +72,10 @@ def main(argv=None):
     rb.add_argument('--transport', type=int, default=1)
     rb.add_argument('--mode', choices=['am', 'um', 'tm'], default='am')
     rb.add_argument('--duplex', choices=['fdd', 'tdd'], default='fdd')
-    parent_alias = wrapper_name() == 'bcch_wrapper'
+    program = program_path()
+    alias = WRAPPER_COMMANDS.get(program.stem.lower())
     bcch = commands.add_parser('bcch', help='Wrap an information block in one or more 246-bit BCCH/BCH messages',
-                              **({'prog': 'bcch_wrapper.exe' if getattr(sys, 'frozen', False) else 'bcch_wrapper.py'} if parent_alias else {}))
+                              **({'prog': program.name} if alias == 'bcch' else {}))
     bcch.add_argument('input', type=Path)
     bcch.add_argument('--rrc-release', choices=['r11', 'r14'], help='Check the complete SIB and each BCCH envelope against the selected release')
     bcch.add_argument('--type', dest='type_name', help='Required for raw input without generator metadata')
@@ -97,9 +98,8 @@ def main(argv=None):
     assemble.add_argument('manifest', type=Path)
     assemble.add_argument('-o', '--output', type=Path, required=True)
     for channel, container in CONTAINERS.items():
-        alias = WRAPPER_COMMANDS.get(wrapper_name()) == channel
         wrapper = commands.add_parser(channel, help=f'Wrap a payload in {container}',
-            **({'prog': wrapper_name() + ('.exe' if getattr(sys, 'frozen', False) else '.py')} if alias else {}))
+            **({'prog': program.name} if alias == channel else {}))
         wrapper.add_argument('input', type=Path)
         wrapper.add_argument('--type', dest='type_name', help='Payload type, required for bare/raw input without metadata')
         if channel != 'ul-dcch':
@@ -299,7 +299,7 @@ def _pdu_arguments(parser):
 
 if __name__ == '__main__':
     arguments = sys.argv[1:]
-    command = WRAPPER_COMMANDS.get(wrapper_name())
+    command = WRAPPER_COMMANDS.get(program_path().stem.lower())
     if getattr(sys, 'frozen', False) and command and arguments != ['--version'] and arguments[:1] != [command]:
         arguments = [command, *arguments]
     main(arguments)

@@ -51,13 +51,15 @@ Pass `rrc_release='r14'` to `encode_value`, `decode_value`, `wrap_payload`, `wra
 
 For the [Release 19 HSPA setup](../generator/hspa-examples/README.md), pass `rrc_release='r19'` to `encode_value` and `wrap_payload` for the connection setup. This selects the schema for the supplied critical extension. Both companion `RadioBearerSetup` messages use the regular R19 message encoder.
 
-After the [Linux source build](build.md#build-and-test-on-linux), start Python from the source root with `PYTHONPATH=src python3`. To run the round-trip example directly, use `PYTHONPATH=src python3 docs/examples/sib5_roundtrip.py`.
-
-On Windows, use 64-bit CPython after the [codecs-only build](build.md#build-the-codecs-for-python-or-native-use). From the source root, make the modules importable in the current PowerShell session.
+Use the [codecs-only build](build.md#build-the-codecs-for-python-or-native-use) for both encoders. From the source root, start Python with the codec modules on its import path.
 
 ```powershell
-$env:PYTHONPATH = (Resolve-Path .\src).Path
+$env:PYTHONPATH = "src"
 python
+```
+
+```sh
+PYTHONPATH=src python3
 ```
 
 For PyCrate-only use, the extracted `source.zip` already includes the generated schema modules and the PyCrate runtime. You can use the same import setup immediately and call `encode_value(value)` or `decode_value(...)`. The example below uses both encoders and requires the native build.
@@ -96,11 +98,12 @@ Applications can also invoke the portable executable directly. This Python examp
 
 ```python
 import json
+import os
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
-exe = Path("generator.exe").resolve()
+exe = Path("generator.exe" if os.name == "nt" else "generator").resolve()
 with TemporaryDirectory() as temp:
     folder = Path(temp)
     source = folder / "blocks.asn1"
@@ -118,11 +121,15 @@ On failure, `subprocess.run(..., check=True)` raises `CalledProcessError`. Inspe
 
 ## SIB5 round trip
 
-The [Python SIB5 round-trip example](examples/sib5_roundtrip.py) reads the [editable SIB5 message](examples/sib5.asn1), prints the encoded hex and decoded ASN.1, then re-encodes the value to check the bytes and meaningful bit count. Run it from the root of the extracted `source.zip` or a prepared source checkout with 64-bit Python 3.13. It uses the PyCrate engine.
+The round-trip example reads the editable SIB5 message, prints the encoded hex and decoded ASN.1, then re-encodes the value to check the bytes and meaningful bit count. Run it from the root of the extracted `source.zip` or a prepared source checkout. It uses the PyCrate engine. [Python example](examples/sib5_roundtrip.py) · [SIB5 input](examples/sib5.asn1)
 
 ```powershell
-$env:PYTHONPATH = (Resolve-Path .\src).Path
-python .\docs\examples\sib5_roundtrip.py
+$env:PYTHONPATH = "src"
+python docs/examples/sib5_roundtrip.py
+```
+
+```sh
+PYTHONPATH=src python3 docs/examples/sib5_roundtrip.py
 ```
 
 The supplied fixture encodes to **398 meaningful bits in 50 bytes**. The last line should read `Round trip verified.`

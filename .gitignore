@@ -3,8 +3,13 @@ build/
 __pycache__/
 .build-deps/
 generator/*.exe
+generator/generator
+generator/bcch_wrapper
+generator/ccch_wrapper
+generator/dcch_wrapper
+generator/ul_dcch_wrapper
 generator/source.zip
-umts-rrc-codec-windows-x64.zip
+umts-rrc-codec-*.zip
 generator/output/
 output/
 debug/artifacts/

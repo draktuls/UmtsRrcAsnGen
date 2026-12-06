@@ -10,7 +10,7 @@ offset. The generator rejects a known incomplete/inconsistent initial pair;
 
 From the generator directory, with your actual UE identity and assigned IDs:
 
-    .\ccch_wrapper.exe examples\fdd\normal\RRCConnectionSetup.asn1 --rrc-release r3 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --dpch-offset-chips 0 --out-dir output-r3
+    ./ccch_wrapper examples/fdd/normal/RRCConnectionSetup.asn1 --rrc-release r3 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --dpch-offset-chips 0 --out-dir output-r3
 
 Append your --imsi argument when required. Zero is the authored example, not
 an automatic measurement or adjustment of the physical transmitter.

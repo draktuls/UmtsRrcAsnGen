@@ -46,12 +46,9 @@ not automatically require a new spreading code or a new timeslot.
 The minimal/normal setup has three SRBs on DCH1. This command adds SRB4 without
 changing transport formats or PHY resources:
 
-    generator.exe add-srb examples\fdd\normal\RRCConnectionSetup.asn1 ^
-        --id 4 --transport 1 --mode am -o setup-four-srbs.asn1
-    generator.exe encode setup-four-srbs.asn1 --out-dir output-four-srbs
+    ./generator add-srb examples/fdd/normal/RRCConnectionSetup.asn1 --id 4 --transport 1 --mode am -o setup-four-srbs.asn1
+    ./generator encode setup-four-srbs.asn1 --out-dir output-four-srbs
 
-The ^ characters above are cmd.exe line continuation; in PowerShell, put each
-command on one line or use PowerShell's backtick continuation instead.
 For TDD use the TDD input and --duplex tdd. Reusing --id replaces that SRB.
 
 The r3 SRB-InformationSetupList2 is SIZE(3..4). A fifth SRB is not a valid way
@@ -85,8 +82,8 @@ See TRANSPORT.txt for the setup and SIB5/6 rules and validation diagnostics.
 After connection establishment, RadioBearerSetup is the relevant procedure.
 Start from the included complete example or generate one:
 
-    generator.exe data-bearer --id 5 --logical-id 5 --transport 1 --mode am -o rb5.asn1
-    generator.exe encode rb5.asn1 --out-dir output-rb5
+    ./generator data-bearer --id 5 --logical-id 5 --transport 1 --mode am -o rb5.asn1
+    ./generator encode rb5.asn1 --out-dir output-rb5
 
 For UM use --mode um; for transparent mode use --mode tm. For a TDD serving
 connection add --duplex tdd. The generated RadioBearerSetup reuses an existing
@@ -166,8 +163,8 @@ actual transmitter offset, --dpch-offset-chips updates both IEs in their proper
 units. Setup generation now requires R3 and is checked with the original R99
 schema. See R3-SETUP.txt for the complete field/presence audit and UE log analysis.
 
-    generator.exe validate edited.asn1
-    generator.exe encode edited.asn1 --engine compare --out-dir output-edited
+    ./generator validate edited.asn1
+    ./generator encode edited.asn1 --engine compare --out-dir output-edited
 
 The tool detects ASN.1 shape, range and size errors and mismatched encoder bytes.
 It cannot infer all state-dependent presence rules, resource collisions, RAB/CN
@@ -176,14 +173,14 @@ R19 procedure/IE definitions before using a recipe on a live protocol stack.
 
 7. Wrap the downlink message for its logical channel
 
-    ccch_wrapper.exe edited.asn1 --out-dir output-ccch
-    dcch_wrapper.exe bearer.asn1 --out-dir output-dcch
+    ./ccch_wrapper edited.asn1 --out-dir output-ccch
+    ./dcch_wrapper bearer.asn1 --out-dir output-dcch
 
 Use CCCH for RRCConnectionSetup and DCCH for RadioBearerSetup. Each command
 exports the complete RRC PDU in every buffer format and compares PyCrate with
 asn1c. See DOWNLINK.txt for raw inputs, extraction and lower-layer integration.
 
 Pass --imsi 001010123456789 to add-srb to set the initial UE identity in the
-edited setup, or to ccch_wrapper.exe when encoding it. The IMSI is 6..15 ASCII
+edited setup, or to ccch_wrapper when encoding it. The IMSI is 6..15 ASCII
 decimal digits, with leading zeros preserved. Match the InitialUE-Identity used
 in the UE's connection request; this override explicitly selects the IMSI choice.

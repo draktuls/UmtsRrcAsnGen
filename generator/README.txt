@@ -5,39 +5,39 @@ docs\TRANSPORT.txt and docs\TRANSPORT-AUDIT.json. Invalid combinations are
 rejected in encoding and wrapping, including raw/hex SIB5 BCCH inputs.
 Use the regenerated FDD MIB/SIB5 bundle with value tags advanced to 2.
 
-START HERE: README.md is the step-by-step usage guide. Its commands are ready
-to copy into PowerShell, including the required .\ prefix for executables.
-It covers every command, output format, wrapper, channel recipe and rebuild.
+README.md is the step-by-step usage guide for Windows and Linux. It covers
+every command, output format, wrapper, channel recipe and rebuild.
 
 Start here
 
 For connection setup and connected-mode messages, see post-setup-examples/README.md.
-Use ul_dcch_wrapper.exe or generator.exe ul-dcch for uplink dedicated control.
-Use generator.exe unwrap --channel ul-dcch to recover its payload.
+Use ul_dcch_wrapper or generator ul-dcch for uplink dedicated control.
+Use generator unwrap --channel ul-dcch to recover its payload.
 
-generator.exe is a self-contained Windows x64 executable. It includes Python,
-PyCrate, the compiled R19 schema and the asn1c reference codec. Installing Python
-or setting PATH is not required to run the delivered executable.
+The portable Windows and Linux executables include Python, PyCrate, the compiled
+R19 schema and the asn1c reference codec. Run the same commands in PowerShell or
+a Linux shell without installing Python. PowerShell resolves the .exe suffix on
+Windows. Run from the extracted generator directory.
 
-    .\generator.exe --help
-    .\generator.exe list --duplex fdd --profile normal
-    .\generator.exe encode examples\fdd\normal\SysInfoType5.asn1 --out-dir output
-    .\generator.exe encode examples\tdd\normal\RRCConnectionSetup.asn1 --format c
-    .\generator.exe decode output\SysInfoType5.bin --type SysInfoType5 -o decoded.asn1
-    .\generator.exe validate --all
-    .\bcch_wrapper.exe examples\fdd\normal\SysInfoType5.asn1 --schedule schedules\fdd\schedule.json --out-dir output-bcch
-    .\ccch_wrapper.exe examples\fdd\normal\RRCConnectionSetup.asn1 --out-dir output-ccch
-    .\dcch_wrapper.exe examples\tutorial\RadioBearerSetup-RB5-fdd.asn1 --out-dir output-dcch
+    ./generator --help
+    ./generator list --duplex fdd --profile normal
+    ./generator encode examples/fdd/normal/SysInfoType5.asn1 --out-dir output
+    ./generator encode examples/tdd/normal/RRCConnectionSetup.asn1 --format c
+    ./generator decode output/SysInfoType5.bin --type SysInfoType5 -o decoded.asn1
+    ./generator validate --all
+    ./bcch_wrapper examples/fdd/normal/SysInfoType5.asn1 --schedule schedules/fdd/schedule.json --out-dir output-bcch
+    ./ccch_wrapper examples/fdd/normal/RRCConnectionSetup.asn1 --out-dir output-ccch
+    ./dcch_wrapper examples/tutorial/RadioBearerSetup-RB5-fdd.asn1 --out-dir output-dcch
 
 Run these commands from this product directory, or use absolute paths.
-bcch_wrapper.exe is the dedicated information-block -> BCCH parent program.
-generator.exe bcch provides the same function. See docs\BCCH.txt for inputs,
+bcch_wrapper is the dedicated information-block -> BCCH parent program.
+generator bcch provides the same function. See docs\BCCH.txt for inputs,
 segmentation, per-message/combined arrays, SFNs and reassembly. bcch-examples
 contains 80 scheduled information blocks wrapped into 91 ready-made buffers.
-ccch_wrapper.exe / dcch_wrapper.exe wrap downlink payloads in DL-CCCH-Message /
-DL-DCCH-Message. generator.exe ccch / dcch provides the same functions. Both
+ccch_wrapper / dcch_wrapper wrap downlink payloads in DL-CCCH-Message /
+DL-DCCH-Message. generator ccch / dcch provides the same functions. Both
 accept ASN.1 or raw UPER, export every buffer format, and recover the exact
-inner payload with generator.exe downlink-unwrap. See docs\DOWNLINK.txt for
+inner payload with generator downlink-unwrap. See docs\DOWNLINK.txt for
 examples, all 36 active message choices, integrity fields and transport context.
 The encoding command defaults to comparing both UPER encoders before output.
 --engine pycrate / asn1c / compare selects the encoder. PyCrate parses the value
@@ -66,13 +66,13 @@ unsigned char and no extra NUL terminator, preserving bytes above 0x7F.
 
 Examples
 
-examples\fdd\{minimal,normal,extreme}
-examples\tdd\{minimal,normal,extreme}
-examples\mixed\{minimal,normal,extreme}
+examples/fdd/{minimal,normal,extreme}
+examples/tdd/{minimal,normal,extreme}
+examples/mixed/{minimal,normal,extreme}
 
-Every set covers all 41 SIB payload types defined by the supplied R19 schema,
-plus the three scheduling-block types, MIB, RRCConnectionSetup and its DL-CCCH
-wrapper. .asn1 files are editable; matching .uper files are reference outputs.
+These sets cover all 41 SIB payload types defined by the supplied R19 schema,
+plus the three scheduling-block types and MIB. The same folders hold RRCConnectionSetup and its wrapper.
+Edit the .asn1 files or use the matching .uper reference outputs.
 catalog.json records expected bytes, meaningful lengths, hashes and provenance.
 
 Minimal: mandatory fields, smallest ASN.1 values and list lengths. Connection
@@ -141,8 +141,8 @@ add-srb and data-bearer commands and separate RadioBearerSetup examples.
 
 Set the subscriber IMSI
 
-    .\ccch_wrapper.exe examples\fdd\normal\RRCConnectionSetup.asn1 --imsi 001010123456789 --out-dir output-ccch-imsi
-    .\generator.exe encode examples\fdd\normal\RRCConnectionSetup.asn1 --imsi 001010123456789 --out-dir output-setup-imsi
+    ./ccch_wrapper examples/fdd/normal/RRCConnectionSetup.asn1 --imsi 001010123456789 --out-dir output-ccch-imsi
+    ./generator encode examples/fdd/normal/RRCConnectionSetup.asn1 --imsi 001010123456789 --out-dir output-setup-imsi
 
 --imsi takes 6..15 ASCII decimal digits, including leading zeros. It sets the
 selected InitialUE-Identity to imsi and leaves the source file intact. It also
@@ -154,7 +154,7 @@ README.md and docs\DOWNLINK.txt for details and metadata fields.
 
 Set SRNC, RNTIs and transaction ID
 
-    .\ccch_wrapper.exe examples\fdd\normal\RRCConnectionSetup.asn1 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --out-dir output-ccch-ids
+    ./ccch_wrapper examples/fdd/normal/RRCConnectionSetup.asn1 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --out-dir output-ccch-ids
 
 Use the C-RNTI actually allocated to the UE. SRNC=1/S-RNTI=1 gives U-RNTI
 0x00100001. The normal template already has those SRNC/S-RNTI values, but uses
@@ -165,26 +165,22 @@ ranges, combined --u-rnti, separate --address-u-rnti, and rejection diagnostics.
 RRC setup release selection
 
 For a Release 11 UE, use --rrc-release r11 and the setup and bearer inputs
-under hspa-examples\r11. That directory's README.md includes the commands.
+under hspa-examples/r11. That directory's README.md includes the commands.
 
-    .\ccch_wrapper.exe examples\fdd\normal\RRCConnectionSetup.asn1 --rrc-release r3 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --dpch-offset-chips 0 --out-dir output-r3
+    ./ccch_wrapper examples/fdd/normal/RRCConnectionSetup.asn1 --rrc-release r3 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --dpch-offset-chips 0 --out-dir output-r3
 
 The default R3 profile checks each setup against the original R99 schema.
-Use --rrc-release r14 with the inputs in hspa-examples\r14\README.md for
+Use --rrc-release r14 with the inputs in hspa-examples/r14/README.md for
 Release 14 HSPA. That guide also covers the shared connection setup and SIB5.
 Use --rrc-release r19 for the Release 19 FDD HSPA configuration. See
-hspa-examples\README.md for all three messages and commands. For R3, see docs\R3-SETUP.txt,
+hspa-examples/README.md for all three messages and commands. For R3, see docs\R3-SETUP.txt,
 docs\R3-AUDIT.json and docs\R3-FIELDS.csv for the full audit. Basic R3 DRX
 is retained; the R7 getter log messages alone do not show R7 fields on the wire.
 
 Rebuilding
 
-The source archive and its scripts/build_generator.ps1 recreate the executable/catalog.
-64-bit Python 3.13, Visual Studio 2022 C++, LLVM clang-cl, Ninja and CMake are
-build requirements. The installed executable has none of those requirements.
-Schema/compiler hashes are in catalog.json. See docs\VALIDATION.json for the
-executed release checks, source.zip for code, and licenses for dependency terms.
-After extracting source.zip, a self-contained source rebuild can use:
-    .\scripts\build_generator.ps1
-The vendored input bundle is verified before use. The source build uses Python's
--S mode for packaging so unrelated system site packages do not affect PyInstaller.
+After extracting source.zip, see its docs/build.md for prerequisites. Run
+python scripts/build_generator.py on Windows or python3 scripts/build_generator.py
+on Linux from the extracted source root. Add --codecs-only for the source API.
+Schema and compiler hashes are in catalog.json. See docs/VALIDATION.json for
+release checks and licenses/ for dependency terms.

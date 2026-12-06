@@ -9,23 +9,22 @@ Use `--rrc-release r14` to validate the selected ASN.1 fields, alternatives and 
 | [Circuit-switched bearer setup](cs-tm/RadioBearerSetup.asn1) | The `r13` body adds RB7 in TM on DCH. The DL-DCCH PDU is 401 bits. |
 | [Common HS-DSCH SIB5](../common-hsdsch/SysInfoType5.asn1) and [MIB](../common-hsdsch/MasterInformationBlock.asn1) | Both profiles encode SIB5 in 513 bits and the MIB in 254 bits. Use the shared schedule for this example cell. |
 
-From the portable `generator` directory, run the following PowerShell commands. Match the initial UE identity to the connection request and the identifiers and channel assignments to the cell.
+From the portable `generator` directory, run these commands in PowerShell or a Linux shell. Match the initial UE identity to the connection request and the identifiers and channel assignments to the cell.
 
-```powershell
-.\ccch_wrapper.exe .\hspa-examples\RRCConnectionSetup.asn1 --rrc-release r14 --imsi 001010123456789 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --dpch-offset-chips 0 --out-dir .\output\r14-setup
-.\dcch_wrapper.exe .\hspa-examples\r14\RadioBearerSetup.asn1 --rrc-release r14 --out-dir .\output\r14-ps
-.\dcch_wrapper.exe .\hspa-examples\r14\cs-tm\RadioBearerSetup.asn1 --rrc-release r14 --out-dir .\output\r14-cs
+```text
+./ccch_wrapper ./hspa-examples/RRCConnectionSetup.asn1 --rrc-release r14 --imsi 001010123456789 --srnc-identity 1 --s-rnti 1 --c-rnti 1 --transaction-id 0 --dpch-offset-chips 0 --out-dir ./output/r14-setup
+./dcch_wrapper ./hspa-examples/r14/RadioBearerSetup.asn1 --rrc-release r14 --out-dir ./output/r14-ps
+./dcch_wrapper ./hspa-examples/r14/cs-tm/RadioBearerSetup.asn1 --rrc-release r14 --out-dir ./output/r14-cs
 
-$p = '.\hspa-examples\common-hsdsch'
-.\generator.exe bcch "$p\SysInfoType5.asn1" --rrc-release r14 --schedule "$p\schedule.json" --out-dir .\output\r14-sib5
-.\generator.exe bcch "$p\MasterInformationBlock.asn1" --rrc-release r14 --schedule "$p\schedule.json" --out-dir .\output\r14-mib
+./generator bcch "./hspa-examples/common-hsdsch/SysInfoType5.asn1" --rrc-release r14 --schedule "./hspa-examples/common-hsdsch/schedule.json" --out-dir ./output/r14-sib5
+./generator bcch "./hspa-examples/common-hsdsch/MasterInformationBlock.asn1" --rrc-release r14 --schedule "./hspa-examples/common-hsdsch/schedule.json" --out-dir ./output/r14-mib
 ```
 
 To check an edited message or inspect an existing PDU, run
 
-```powershell
-.\generator.exe validate .\hspa-examples\r14\RadioBearerSetup.asn1 --rrc-release r14
-.\generator.exe decode .\output\r14-setup\DL-CCCH-Message.bin --type DL-CCCH-Message --rrc-release r14
+```text
+./generator validate ./hspa-examples/r14/RadioBearerSetup.asn1 --rrc-release r14
+./generator decode ./output/r14-setup/DL-CCCH-Message.bin --type DL-CCCH-Message --rrc-release r14
 ```
 
 The release selector checks compatibility and preserves the supplied value. Use the two bearer inputs linked above when selecting R14. The `r15` alternatives in the parent directory fail the R14 check. For BCCH, use the complete SIB as the wrapper input so the check covers its contents and the segment envelopes. Opaque RRC extension bits cannot establish Release 14 compatibility. NAS payloads have their own protocol definitions. UE acceptance also depends on its advertised capabilities and the cell configuration.

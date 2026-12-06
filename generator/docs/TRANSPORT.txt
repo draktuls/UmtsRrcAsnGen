@@ -72,7 +72,7 @@ For the RACH TFS in an older SIB5, change each dynamic entry to:
 
     logicalChannelList configured : NULL
 
-Retain allSizes in FACH/PCH TFSs. Run generator.exe validate on each edited file,
+Retain allSizes in FACH/PCH TFSs. Run generator validate on each edited file,
 then encode/wrap with the actual UE identities and radio-resource values.
 
 The normal FDD SIB5 remains 398 bits and still needs two BCCH messages. The
