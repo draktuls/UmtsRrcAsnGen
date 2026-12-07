@@ -12,5 +12,4 @@ generator/source.zip
 umts-rrc-codec-*.zip
 generator/output/
 output/
-debug/artifacts/
-debug/format-check/
+/debug/

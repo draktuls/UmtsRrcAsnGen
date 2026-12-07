@@ -10,10 +10,10 @@ It accepts one ASN.1 value in the compiled R19 schema. For example:
     blocks NumberOfTransportBlocks ::= large : 512
 
 Encode the editable SIB5 example and require matching PyCrate/asn1c output:
-    .\build\ninja\asn1_value.exe encode .\docs\examples\sib5.asn1 -o .\debug\results\sib5-from-text.uper --engine compare
+    .\build\ninja\asn1_value.exe encode .\docs\examples\sib5.asn1 -o .\build\sib5-from-text.uper --engine compare
 
 Decode the bytes back to an ASN.1 value:
-    .\build\ninja\asn1_value.exe decode .\debug\results\sib5-from-text.uper --type SysInfoType5 -o .\debug\results\sib5-roundtrip.asn1
+    .\build\ninja\asn1_value.exe decode .\build\sib5-from-text.uper --type SysInfoType5 -o .\build\sib5-roundtrip.asn1
 
 For a file containing only { ... }, select its type explicitly:
     .\build\ninja\asn1_value.exe encode input.asn1 --type SysInfoType5 -o output.uper
@@ -41,10 +41,10 @@ zero padding/canonical re-encoding. It does not process BCCH framing.
 BUILD AND ORIGINAL COMPARISON
 
 Run from PowerShell:
-    .\debug\scripts\run.ps1
+    ./scripts/compare_codecs.ps1
 
 Optional interpreter override:
-    .\debug\scripts\run.ps1 -Python C:\path\to\python.exe
+    ./scripts/compare_codecs.ps1 -Python C:\path\to\python.exe
 
 Requires Python 3, CMake, Ninja and Visual Studio 2022 with its C/C++
 toolchain. scripts/build.cmd initializes the installed VS environment and uses clang-cl.
@@ -52,18 +52,18 @@ The pinned PyCrate 0.8.1 dependency is installed under .deps, not system-wide.
 Preparation reads the R19 inputs from src/asn1 in this project.
 
 Results:
-    debug/results/REPORT.txt        Readable findings, exact bits and limitations.
-    debug/results/comparison.json   Machine-readable provenance and all test results.
-    debug/results/*.uper           Actual bytes emitted by each C frontend.
-    debug/results/*.bits.tsv       Zero-based bit positions for every fixture field.
+    build/comparison/REPORT.txt        Readable findings, exact bits and limitations.
+    build/comparison/comparison.json   Machine-readable provenance and all test results.
+    build/comparison/*.uper           Actual bytes emitted by each C frontend.
+    build/comparison/*.bits.tsv       Zero-based bit positions for every fixture field.
 
 Individual encoders (case 8 is the fuller FDD example):
-    .\build\ninja\sib5_asn1c.exe 8 debug\results\c-sib5.bin
-    .\build\ninja\sib5_pycrate.exe 8 debug\results\py-sib5.bin
+    .\build\ninja\sib5_asn1c.exe 8 build\c-sib5.bin
+    .\build\ninja\sib5_pycrate.exe 8 build\py-sib5.bin
 
 Decode either output:
-    .\build\ninja\sib5_asn1c.exe --decode debug\results\py-sib5.bin
-    .\build\ninja\sib5_pycrate.exe --decode debug\results\c-sib5.bin
+    .\build\ninja\sib5_asn1c.exe --decode build\py-sib5.bin
+    .\build\ninja\sib5_pycrate.exe --decode build\c-sib5.bin
 
 sib5_asn1c.c constructs the ASN.1 value in C and calls the asn1c UPER encoder.
 sib5_pycrate.c is a C entry point which invokes sib5_pycrate.py in Python,
@@ -83,5 +83,5 @@ new asn1c compiler executable. Compiler/schema hashes are recorded in provenance
 codec_bridge.c provides a BER/CER value bridge for bulk differential tests.
 The independent C fixtures do not use this bridge to construct their values.
 The baseline generated codec is unmodified. codec_bridge_fixed is a separate
-build for verifying the decoder-only patch in debug/patches/; it is never used as
+build for verifying the decoder-only patch in build/patches/; it is never used as
 the reference encoder. No PyCrate patch is applied.

@@ -132,7 +132,7 @@ class TransportTests(unittest.TestCase):
         value['prach-SystemInformationList'][0]['rach-TransportFormatSet'][1]['tti'][1][0]['logicalChannelList'] = ('allSizes', 0)
         text = assignment('SysInfoType5', value)
         raw, meta = encode_value(text, engine='compare', _transport_validation=False)
-        with tempfile.TemporaryDirectory(dir=ROOT / 'debug') as temp:
+        with tempfile.TemporaryDirectory(dir=ROOT / 'build') as temp:
             folder = Path(temp)
             for suffix, content in (('.asn1', text.encode()), ('.uper', raw), ('.hex', raw.hex().encode())):
                 path = folder / ('invalid' + suffix); path.write_bytes(content)
@@ -158,7 +158,7 @@ class TransportTests(unittest.TestCase):
         bad_setup = assignment('RRCConnectionSetup', setup_value('allSizes', 'allSizes'))
         bad_sib = sib_value()
         bad_sib['prach-SystemInformationList'][0]['rach-TransportFormatSet'][1]['tti'][1][0]['logicalChannelList'] = ('allSizes', 0)
-        with tempfile.TemporaryDirectory(dir=ROOT / 'debug') as temp:
+        with tempfile.TemporaryDirectory(dir=ROOT / 'build') as temp:
             folder = Path(temp)
             setup_path = folder / 'setup.asn1'; setup_path.write_text(bad_setup)
             sib_path = folder / 'sib5.asn1'; sib_path.write_text(assignment('SysInfoType5', bad_sib))

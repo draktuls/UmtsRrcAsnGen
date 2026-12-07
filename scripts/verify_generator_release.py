@@ -12,14 +12,14 @@ from generator_pkg import PRODUCT_NAME, VERSION
 from generator_pkg.bridge import EXE_SUFFIX, NATIVE
 from package_generator import RELEASE_PLATFORM
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 PRODUCT = ROOT / 'generator'
 
 
 def main():
     from generator_pkg.formats import render
     from generator_pkg.bcch import pack_bits, render_packets, wrap_block
-    format_folder = ROOT / 'debug/format-check'
+    format_folder = ROOT / 'build/format-check'
     format_folder.mkdir(exist_ok=True)
     (format_folder / 'u8.h').write_text(render(bytes(range(256)), 2048, 'u8')['c'])
     (format_folder / 'chars.h').write_text(render(bytes(range(256)), 2048, 'chars')['char'])
@@ -36,7 +36,7 @@ def main():
 int main(void) {
     size_t i;
     unsigned char expected[3][31];
-    FILE *f = fopen("debug/format-check/expected.bin", "rb");
+    FILE *f = fopen("build/format-check/expected.bin", "rb");
     if(!f || fread(expected, 1, sizeof(expected), f) != sizeof(expected)) return 3;
     fclose(f);
     if(memcmp(multi_u8, expected, sizeof(expected)) || memcmp(multi_chars, expected, sizeof(expected))) return 4;
@@ -48,7 +48,7 @@ int main(void) {
 }
 ''')
     if sys.platform == 'win32':
-        subprocess.run(['cmd.exe', '/d', '/c', r'debug\scripts\build_format_smoke.cmd'], cwd=ROOT, check=True, timeout=60)
+        subprocess.run(['cmd.exe', '/d', '/c', r'scripts\build_format_smoke.cmd'], cwd=ROOT, check=True, timeout=60)
     else:
         check = format_folder / 'check'
         cc = shlex.split(os.environ.get('CC', 'cc'))

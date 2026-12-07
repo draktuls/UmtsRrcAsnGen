@@ -54,7 +54,7 @@ message can be checked; stored/broadcast TFS dependencies are reported.
 
 Encoding and downlink JSON include transport_config_audit. TRANSPORT-AUDIT.json records all
 affected catalog examples and reproduces rejection of both old mistakes.
-debug/tests/test_transport.py and the frozen-executable verifier cover negative cases.
+tests/test_transport.py and the frozen-executable verifier cover negative cases.
 
 decode and downlink-unwrap still permit inspection/extraction of invalid
 captures. There is no CLI option that disables generation validation. Internal

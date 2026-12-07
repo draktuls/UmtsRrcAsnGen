@@ -82,7 +82,7 @@ class BCCHTests(unittest.TestCase):
 
     def test_raw_payload_bit_length_inference_and_metadata(self):
         expected, result = encode_value('v SysInfoType20 ::= { hNBName \'554D5453204C4142\'H }')
-        with tempfile.TemporaryDirectory(dir=ROOT / 'debug') as tmp:
+        with tempfile.TemporaryDirectory(dir=ROOT / 'build') as tmp:
             path = Path(tmp) / 'sib.uper'
             path.write_bytes(expected)
             data, bits, name, _ = load_block(path, 'SysInfoType20')
@@ -97,7 +97,7 @@ class BCCHTests(unittest.TestCase):
             namespace = {}
             exec(forms[key], namespace)
             self.assertEqual([bytes(v) for v in namespace['bcch_messages']], [p['data'] for p in packets])
-        with tempfile.TemporaryDirectory(dir=ROOT / 'debug') as tmp:
+        with tempfile.TemporaryDirectory(dir=ROOT / 'build') as tmp:
             write_packets(tmp, packets, manifest)
             self.assertEqual(reassemble_manifest(Path(tmp) / 'messages.json')[0], pack_bits(0x12345, 30))
 

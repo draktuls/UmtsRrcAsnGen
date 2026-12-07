@@ -1,4 +1,4 @@
-"""Run the C frontends and differential UPER tests; save all evidence in debug/results/."""
+"""Run the C frontends and differential UPER tests; save all evidence in build/comparison/."""
 import copy
 import ctypes as ct
 import hashlib
@@ -14,7 +14,7 @@ from sib5_pycrate import ROOT, rrc, fixture, transport, tfcs
 from pycrate_asn1dir import RRC3G
 from generator_pkg.bridge import NATIVE, bridge_filename, native_executable
 
-OUT = ROOT / 'debug/results'
+OUT = ROOT / 'build/comparison'
 LABELS = ['minimal-control', 'rach-fach-one-tb', 'zero-and-one-tb', 'all-tb-count-choices',
           'rlc-size-type2', 'rlc-size-type3', 'explicit-logical-channel', 'multiple-dynamic-tfs',
           'full-fdd-configuration']
@@ -284,8 +284,8 @@ def main():
               'failures': failures, 'asn1c_decoder_findings': decoder_findings,
               'windows_ber_finding': ber_finding}
     (OUT / 'comparison.json').write_text(json.dumps(report, indent=2) + '\n')
-    from report import write_report
-    write_report(report, oracle_report, boundary_rows)
+    from report_comparison import write_report
+    write_report(OUT / 'REPORT.txt', report, oracle_report, boundary_rows)
     print(f'{len(rows)} independent C fixtures; {len(checks)} differential vectors; {len(failures)} mismatches')
     print(f'{len(decoder_findings)} separate asn1c decoder failures (identical encoder output)')
     if failures:

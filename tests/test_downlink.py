@@ -80,7 +80,7 @@ class DownlinkTests(unittest.TestCase):
     def test_raw_hex_asn1_inputs_and_all_exported_forms(self):
         source = PRODUCT / 'examples/fdd/normal/RRCConnectionSetup.asn1'
         expected, meta, _ = wrap_file(source, 'ccch')
-        with tempfile.TemporaryDirectory(dir=ROOT / 'debug') as tmp:
+        with tempfile.TemporaryDirectory(dir=ROOT / 'build') as tmp:
             folder = Path(tmp)
             raw = folder / 'payload.uper'
             raw.write_bytes(source.with_suffix('.uper').read_bytes())
@@ -140,7 +140,7 @@ class DownlinkTests(unittest.TestCase):
                        {'integrity_mac': b'1234', 'integrity_sequence': 16}]:
             with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
                 wrap_payload(payload, 'DownlinkDirectTransfer', 'dcch', **kwargs)
-        with tempfile.TemporaryDirectory(dir=ROOT / 'debug') as tmp:
+        with tempfile.TemporaryDirectory(dir=ROOT / 'build') as tmp:
             raw = Path(tmp) / 'DL-CCCH-Message.bin'
             data, result, text = wrap_file(source, 'ccch')
             raw.write_bytes(data)

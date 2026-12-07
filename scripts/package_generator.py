@@ -61,8 +61,7 @@ def sources():
     pyinstaller_license = BUILD_DEPS / 'pyinstaller-6.22.3.dist-info/licenses/COPYING.txt'
     shutil.copyfile(pyinstaller_license, licenses / 'PyInstaller.txt')
     own = ['README.md', 'CHANGELOG.md', 'CMakeLists.txt', 'requirements.txt', 'requirements-build.txt',
-           'src', 'scripts', 'docs', 'debug/comparison.txt', 'debug/scripts', 'debug/tests',
-           'debug/results', 'debug/patches',
+           'src', 'scripts', 'docs', 'tests',
            'generator/README.md', 'generator/README.txt', 'generator/docs', 'generator/post-setup-examples',
            'generator/hspa-examples', 'generator/licenses/asn1c.txt', 'generator/examples/fdd/normal/SysInfoType5.asn1',
            '.deps/pycrate_asn1dir/__init__.py', '.deps/pycrate_asn1dir/RRC3G.py']

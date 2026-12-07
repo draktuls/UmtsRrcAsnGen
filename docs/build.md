@@ -50,14 +50,14 @@ Run these from the source root after building the codecs and generating the exam
 
 ```powershell
 $env:PYTHONPATH = "src;scripts"
-python -m unittest discover -s debug/tests -v
+python -m unittest discover -s tests -v
 ```
 
 ```sh
-PYTHONPATH=src:scripts python3 -m unittest discover -s debug/tests -v
+PYTHONPATH=src:scripts python3 -m unittest discover -s tests -v
 ```
 
-For the original differential comparison, Windows users can run `./debug/scripts/run.ps1`. On Linux, run `PYTHONPATH=src:scripts python3 debug/scripts/compare.py` after building the codecs. The comparison writes its results under `debug/results/`. [Comparison guide](../debug/comparison.txt)
+For the original differential comparison, Windows users can run `./scripts/compare_codecs.ps1`. On Linux, run `PYTHONPATH=src:scripts python3 scripts/compare_codecs.py` after building the codecs. The comparison writes its results under `build/comparison/`. [Comparison guide](codec-comparison.txt)
 
 ## Build errors
 
@@ -75,12 +75,12 @@ For the original differential comparison, Windows users can run `./debug/scripts
 | --- | --- |
 | [generator/](../generator/) | Portable runtime, command guide, editable catalog, schedules and dependency licenses |
 | [src/](../src/) | Python CLI and codec API, native C code and ASN.1 reference schemas |
-| [scripts/](../scripts/) | Codec preparation, build, catalog generation and packaging |
+| [scripts/](../scripts/) | Codec preparation, catalog generation, packaging and release checks |
 | [docs/](./) | Usage, build and API guides |
-| [debug/](../debug/) | Regression tests, comparison and release checks, recorded results and native patch files |
+| [tests/](../tests/) | Regression tests and reference fixtures |
 
-The build uses local working directories under `build/`, `.deps/` and `.build-deps/`. Historical logs and scratch files are under `debug/artifacts/`.
+The build uses local working directories under `build/`, `.deps/` and `.build-deps/`. Generated codec patches and comparison reports are written under `build/`.
 
 ## Codec validation
 
-The public `decode` command uses PyCrate. For native integrations, the original asn1c decoder has a known failure on long TFCS lists, and its Windows DER export can mishandle large unsigned integers. The source build provides a separate corrected bridge for cross-decoding. The comparison suite checks encoding agreement and the corrected decoder. [Reproduction results](../debug/results/REPORT.txt) · [Affected catalog entries](../generator/docs/ASN1C-DER-FINDINGS.json)
+The public `decode` command uses PyCrate. For native integrations, the original asn1c decoder has a known failure on long TFCS lists, and its Windows DER export can mishandle large unsigned integers. The source build provides a separate corrected bridge for cross-decoding. The comparison suite checks encoding agreement and the corrected decoder. [Comparison guide](codec-comparison.txt) · [Affected catalog entries](../generator/docs/ASN1C-DER-FINDINGS.json)

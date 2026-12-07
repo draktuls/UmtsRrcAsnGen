@@ -106,8 +106,8 @@ class SetupTests(unittest.TestCase):
             encode_value(assignment('DL-CCCH-Message',value))
 
     def test_cli_r3_raw_wrapped_and_channel_editing(self):
-        with tempfile.TemporaryDirectory(dir=ROOT/'debug') as tmp:
-            folder=Path(tmp).resolve();self.assertTrue(folder.is_relative_to((ROOT/'debug').resolve()))
+        with tempfile.TemporaryDirectory(dir=ROOT/'build') as tmp:
+            folder=Path(tmp).resolve();self.assertTrue(folder.is_relative_to((ROOT/'build').resolve()))
             source=folder/'source.asn1';source.write_text(self.source())
             options=['--rrc-release','r3','--dpch-offset-chips','0','--imsi','001010123456789',
                      '--srnc-identity','1','--s-rnti','1','--c-rnti','1','--transaction-id','0']

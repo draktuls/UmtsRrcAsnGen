@@ -104,7 +104,7 @@ def main():
     if fixed == original or fixed.count('size_t moved_before = pd->moved;') != 1:
         raise RuntimeError('Unexpected asn1c SET OF source; review patch')
     (build / 'constr_SET_OF-fixed.c').write_text(fixed, encoding='utf-8')
-    patches = ROOT / 'debug/patches'
+    patches = build / 'patches'
     patches.mkdir(parents=True, exist_ok=True)
     (patches / 'asn1c-0.9.29-set-of-progress.patch').write_text(''.join(difflib.unified_diff(
         original.splitlines(True), fixed.splitlines(True),

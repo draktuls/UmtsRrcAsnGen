@@ -101,9 +101,9 @@ class IdentityTests(unittest.TestCase):
         expected, after = encode_value(source_text, engine='compare', imsi=IMSI)
         self.assertNotEqual(before['bits'], after['bits'])
         from asn1_value import decode_value
-        with tempfile.TemporaryDirectory(dir=ROOT / 'debug') as tmp:
+        with tempfile.TemporaryDirectory(dir=ROOT / 'build') as tmp:
             folder = Path(tmp).resolve()
-            self.assertTrue(folder.is_relative_to((ROOT / 'debug').resolve()))
+            self.assertTrue(folder.is_relative_to((ROOT / 'build').resolve()))
             raw, hexfile, asn = (folder / ('source' + s) for s in ('.uper', '.hex', '.asn1'))
             raw.write_bytes(source)
             hexfile.write_text(source.hex(' '))
@@ -137,9 +137,9 @@ class IdentityTests(unittest.TestCase):
     def test_cli_encode_ccch_add_srb_and_errors_before_output(self):
         source = PRODUCT / 'examples/fdd/normal/RRCConnectionSetup.asn1'
         original = source.read_bytes()
-        with tempfile.TemporaryDirectory(dir=ROOT / 'debug') as tmp:
+        with tempfile.TemporaryDirectory(dir=ROOT / 'build') as tmp:
             folder = Path(tmp).resolve()
-            self.assertTrue(folder.is_relative_to((ROOT / 'debug').resolve()))
+            self.assertTrue(folder.is_relative_to((ROOT / 'build').resolve()))
             with contextlib.redirect_stdout(io.StringIO()):
                 main(['encode', str(source), '--imsi', IMSI, '--out-dir', str(folder / 'raw')])
                 main(['ccch', str(source), '--imsi', IMSI, '--out-dir', str(folder / 'ccch')])
@@ -167,9 +167,9 @@ class IdentityTests(unittest.TestCase):
         if not native.is_file():
             self.skipTest('Build the original C value frontend first')
         source = PRODUCT / 'examples/fdd/normal/RRCConnectionSetup.asn1'
-        with tempfile.TemporaryDirectory(dir=ROOT / 'debug') as tmp:
+        with tempfile.TemporaryDirectory(dir=ROOT / 'build') as tmp:
             folder = Path(tmp).resolve()
-            self.assertTrue(folder.is_relative_to((ROOT / 'debug').resolve()))
+            self.assertTrue(folder.is_relative_to((ROOT / 'build').resolve()))
             output = folder / 'setup with IMSI.uper'
             env = {**os.environ, 'SIB5_PYTHON': sys.executable}
             result = subprocess.run([str(native), 'encode', str(source), '--imsi', IMSI,

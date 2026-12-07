@@ -1,9 +1,5 @@
 """Render the measured results into a compact, reproducible text report."""
-from pathlib import Path
-
-
-def write_report(report, oracle, boundaries):
-    out = Path(__file__).resolve().parents[1] / 'results'
+def write_report(destination, report, oracle, boundaries):
     fixture_table = '\n'.join(f"{r['case']:>2}  {r['name']:<30} {r['bits']:>5}  MATCH" for r in report['fixtures'])
     boundary_table = '\n'.join(f"{r['count']:>5}  {r['branch']:<5}  {r['bits']:<11}  {r['hex']:<4}  {r['padding_bits']}" for r in boundaries)
     offset = oracle['sib5_bit_offset']
@@ -126,7 +122,7 @@ the nested SEQUENCE decoder returns rv.consumed=0 after successfully advancing
 the shared PER bit cursor. The guard therefore rejects legitimate TFCS lists.
 It also rejects asn1c's own output; it is not evidence of invalid PyCrate UPER.
 
-debug/patches/asn1c-0.9.29-set-of-progress.patch records the small correction:
+build/patches/asn1c-0.9.29-set-of-progress.patch records the small correction:
 save pd->moved before decoding each member and check whether pd->moved changed.
 The no-progress guard remains in place. A separate codec_bridge_fixed library
 was built from that corrected file while the baseline codec remained intact.
@@ -160,4 +156,4 @@ https://github.com/pycrate-org/pycrate
 https://github.com/vlm/asn1c
 https://www.itu.int/rec/T-REC-X.691/en
 '''
-    (out / 'REPORT.txt').write_text(text, encoding='utf-8')
+    destination.write_text(text, encoding='utf-8')

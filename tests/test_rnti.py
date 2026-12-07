@@ -123,9 +123,9 @@ class RNTITests(unittest.TestCase):
     def test_wrapping_raw_hex_and_existing_ccch_with_all_overrides(self):
         source = PRODUCT / 'examples/fdd/normal/RRCConnectionSetup.asn1'
         expected, _ = encode_value(source.read_text(), engine='compare', imsi='001010123456789', **SETTINGS)
-        with tempfile.TemporaryDirectory(dir=ROOT / 'debug') as tmp:
+        with tempfile.TemporaryDirectory(dir=ROOT / 'build') as tmp:
             folder = Path(tmp).resolve()
-            self.assertTrue(folder.is_relative_to((ROOT / 'debug').resolve()))
+            self.assertTrue(folder.is_relative_to((ROOT / 'build').resolve()))
             raw, hexf = folder / 'setup.uper', folder / 'setup.hex'
             raw.write_bytes(source.with_suffix('.uper').read_bytes())
             hexf.write_text(raw.read_bytes().hex())
@@ -156,9 +156,9 @@ class RNTITests(unittest.TestCase):
     def test_cli_aliases_edited_recipe_native_frontend_and_invalid_output(self):
         source = PRODUCT / 'examples/fdd/normal/RRCConnectionSetup.asn1'
         options = ['--srnc-id', '1', '--s-rnti', '0x1', '--c-rnti', '0001', '--rrc-transaction-id', '0']
-        with tempfile.TemporaryDirectory(dir=ROOT / 'debug') as tmp:
+        with tempfile.TemporaryDirectory(dir=ROOT / 'build') as tmp:
             folder = Path(tmp).resolve()
-            self.assertTrue(folder.is_relative_to((ROOT / 'debug').resolve()))
+            self.assertTrue(folder.is_relative_to((ROOT / 'build').resolve()))
             edited = folder / 'edited.asn1'
             with contextlib.redirect_stdout(io.StringIO()):
                 main(['encode', str(source), *options, '--out-dir', str(folder / 'raw')])

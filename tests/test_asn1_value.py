@@ -7,14 +7,14 @@ import unittest
 
 from asn1_value import ROOT, encode_value, decode_value
 from generator_pkg.bridge import native_executable
-from debug.scripts.compare import LABELS
+from compare_codecs import LABELS
 
 
 class ValueNotationTests(unittest.TestCase):
     def test_historical_codec_only_fixtures_match_independent_c_bytes(self):
         for case, label in enumerate(LABELS):
             with self.subTest(case=case):
-                name = ROOT / 'debug/results' / f'{case:02d}-{label}'
+                name = ROOT / 'tests/fixtures/sib5' / f'{case:02d}-{label}'
                 text = name.with_suffix('.asn1.txt').read_text()
                 # Preserve the original differential corpus, including values
                 # now rejected by the public procedure-level validator.
@@ -36,10 +36,10 @@ class ValueNotationTests(unittest.TestCase):
         self.assertEqual(encode_value('InformationElements.NumberOfTransportBlocks ::= one : NULL')[0], b'\x40')
 
     def test_accepts_comments_and_binary_bit_strings(self):
-        text = (ROOT / 'debug/results/00-minimal-control.asn1.txt').read_text()
+        text = (ROOT / 'tests/fixtures/sib5/00-minimal-control.asn1.txt').read_text()
         text = text.replace("'FFFF'H", "'1111111111111111'B")
         data, _ = encode_value('-- message\n' + text + '\n-- done', 'SysInfoType5')
-        self.assertEqual(data, (ROOT / 'debug/results/00-minimal-control.asn1c.uper').read_bytes())
+        self.assertEqual(data, (ROOT / 'tests/fixtures/sib5/00-minimal-control.asn1c.uper').read_bytes())
 
     def test_rejects_invalid_or_ambiguous_input(self):
         for text, selected in [
@@ -61,7 +61,7 @@ class ValueNotationTests(unittest.TestCase):
 
     def test_native_cli_handles_paths_with_spaces_and_preserves_output_on_error(self):
         exe = native_executable('asn1_value')
-        with tempfile.TemporaryDirectory(dir=ROOT / 'debug', prefix='text codec ') as directory:
+        with tempfile.TemporaryDirectory(dir=ROOT / 'build', prefix='text codec ') as directory:
             folder = Path(directory)
             source, output = folder / 'input message.asn1', folder / 'output bytes.uper'
             source.write_text('blocks NumberOfTransportBlocks ::= one : NULL')

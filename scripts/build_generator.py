@@ -45,12 +45,12 @@ def main():
     install('requirements-build.txt', BUILD_DEPS, 'pyinstaller-6.22.3.dist-info')
     for script in ('scripts/build_generator_examples.py', 'scripts/build_bcch_examples.py',
                    'scripts/build_downlink_examples.py', 'scripts/build_post_setup_examples.py',
-                   'debug/scripts/build_r3_audit.py', 'debug/scripts/build_transport_audit.py'):
+                   'scripts/build_r3_audit.py', 'scripts/build_transport_audit.py'):
         subprocess.run([sys.executable, '-u', script], cwd=ROOT, env=env, check=True)
-    subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-v', '-s', 'debug/tests'],
+    subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-v', '-s', 'tests'],
                    cwd=ROOT, env=env, check=True)
     subprocess.run([sys.executable, '-S', 'scripts/package_generator.py'], cwd=ROOT, env=env, check=True)
-    subprocess.run([sys.executable, 'debug/scripts/verify_generator_release.py'],
+    subprocess.run([sys.executable, 'scripts/verify_generator_release.py'],
                    cwd=ROOT, env=env, check=True)
     subprocess.run([sys.executable, '-S', 'scripts/package_generator.py', '--finalize'],
                    cwd=ROOT, env=env, check=True)
